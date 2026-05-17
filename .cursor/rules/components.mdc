@@ -1,0 +1,74 @@
+---
+description: Component structure, naming, and patterns
+globs:
+  - src/components/**
+  - src/app/**
+alwaysApply: false
+---
+
+# Component rules
+
+## Structure
+```tsx
+// Props interface above component, always
+interface HeroProps {
+  headline: string
+  subline?: string
+}
+
+// Named export, never default (except pages)
+export const Hero = ({ headline, subline }: HeroProps) => {
+  return (...)
+}
+```
+
+## Import order
+```ts
+// 1. React
+import { useState, useEffect, useRef } from 'react'
+// 2. Next.js
+import { useRouter } from 'next/navigation'
+// 3. Third-party
+import { gsap } from 'gsap'
+import { motion } from 'framer-motion'
+// 4. Internal (absolute paths only)
+import { Tag } from '@/components/ui/Tag'
+import { useMousePosition } from '@/hooks/useMousePosition'
+// 5. Types
+import type { Project } from '@/types'
+// 6. Styles
+import styles from './Hero.module.css'
+```
+
+## Atoms reference
+| Component | Behavior |
+|-----------|----------|
+| `<Tag>` | Mono text, 1px border, --color-signal on hover |
+| `<Label>` | 10px mono, 0.05em tracking, muted |
+| `<Line>` | 1px rule, scaleX 0→1 on scroll entry |
+| `<Reveal>` | overflow:hidden wrapper, child translates Y on entry |
+| `<Magnetic>` | Pulls children toward cursor within 80px |
+| `<NavDots>` | 7 dots right rail, active = --color-signal pill |
+
+## Section art direction
+| Section | Tone |
+|---------|------|
+| Hero | Void, dark, silent — name resolves from noise |
+| About | Warm editorial, serif, reads like a letter |
+| Work | Full-bleed cinematic, horizontal scroll |
+| Skills | Generative, force-directed nodes |
+| Employment | Typographic, mono dates, display company names |
+| Writing | Editorial grid, magazine feel |
+| Contact | Void returns, one line, one email |
+
+## Performance
+```tsx
+// Lazy load heavy components — always ssr: false for WebGL
+const HeroScene = dynamic(() => import('@/components/gl/HeroScene'), {
+  ssr: false,
+  loading: () => <HeroFallback />
+})
+
+// All images through next/image
+// All fonts through next/font/local
+```

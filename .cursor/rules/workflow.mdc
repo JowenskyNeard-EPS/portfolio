@@ -1,0 +1,79 @@
+---
+description: Feature workflow, branch naming, and commit message format
+alwaysApply: true
+---
+
+# Feature workflow — follow this sequence exactly, every time
+
+## 1. Branch
+```
+git checkout -b feature/[name]
+```
+
+## 2. Overview
+One paragraph: what this feature is, what it does, what files it touches.
+
+## 3. Permission
+Wait for explicit "go ahead" or "execute" before writing any code.
+
+## 4. Tasks
+Small, sequential, one focused change each.
+After each task, provide a commit message:
+```
+type(scope): description
+```
+
+## 5. Feature summary
+When all tasks complete:
+- What was built
+- Files created or modified
+- Decisions made and why
+
+## 6. Feature commit
+```
+feat(scope): complete [feature name]
+```
+
+## 7. Repeat on next feature.
+
+---
+
+# Branch naming
+```
+feature/[name]    new feature
+fix/[name]        bug fix
+refactor/[name]   no behavior change
+perf/[name]       performance improvement
+chore/[name]      tooling, config, deps
+```
+
+# Commit format
+```
+type(scope): short description (max 72 chars)
+```
+Types: `feat` `fix` `style` `refactor` `perf` `chore` `docs`
+Scopes: `hero` `about` `work` `skills` `employment` `writing` `contact` `cursor` `scroll` `motion` `gl` `tokens` `layout`
+
+---
+
+# Build sequence — do not skip ahead
+```
+01  chore/scaffold       Next.js, TypeScript, folder structure
+02  chore/tokens         CSS custom properties, fonts, reset
+03  feat/layout          Root layout, providers, smooth scroll
+04  feat/cursor          Custom cursor, all states, magnetic
+05  feat/hero            Hero section, WebGL shader, particles
+06  feat/about           About section, scroll reveal, tonal shift
+07  feat/work            Work section, horizontal scroll, FLIP
+08  feat/skills          Force-directed graph, physics, interaction
+09  feat/employment      Typography timeline, scroll reveals
+10  feat/writing         Editorial grid, hover behaviors
+11  feat/contact         Contact section, copy interaction, pulse
+12  feat/transitions     Curtain transitions, FLIP
+13  feat/sound           Tone.js, ambient, interaction sounds
+14  feat/easter-eggs     All 7 hidden interactions
+15  feat/mobile          Mobile adaptations, touch behaviors
+16  perf/optimization    Bundle, lazy loading, Core Web Vitals
+17  chore/accessibility  Full audit, skip links, focus states
+18  chore/seo            Metadata, OG images, sitemap
+```

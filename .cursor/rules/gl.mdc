@@ -1,0 +1,92 @@
+---
+description: WebGL shaders, Three.js, React Three Fiber setup
+globs:
+  - src/components/gl/**
+  - src/shaders/**
+  - "**/*.glsl"
+alwaysApply: false
+---
+
+# WebGL rules
+
+## Canvas setup
+```tsx
+<Canvas
+  gl={{
+    antialias: true,
+    alpha: true,
+    powerPreference: 'high-performance',
+    stencil: false,
+    depth: false,
+  }}
+  dpr={[1, 1.5]}
+  camera={{ fov: 75, near: 0.1, far: 100, position: [0, 0, 5] }}
+  style={{ position: 'fixed', inset: 0, zIndex: 0 }}
+>
+  <Suspense fallback={null}>
+    <HeroScene />
+  </Suspense>
+</Canvas>
+```
+
+## Always gate WebGL on GPU tier
+```ts
+const useWebGL = () => {
+  const gpu = getGPUTier()
+  if (gpu.tier < 2) return false
+  if (prefersReducedMotion) return false
+  return true
+}
+```
+
+## Always dispose on unmount — no exceptions
+```ts
+useEffect(() => {
+  return () => {
+    geometry.dispose()
+    material.dispose()
+    texture.dispose()
+    renderer.dispose()
+  }
+}, [])
+```
+
+## Hero shader uniforms
+```glsl
+uniform float uTime;
+uniform float uProgress;  // 0→1, GSAP driven on load
+uniform vec2  uMouse;     // normalized, lerped 0.05 per frame
+uniform vec2  uResolution;
+```
+
+## Mouse lerp in useFrame — always
+```ts
+useFrame(({ clock }) => {
+  mat.current.uTime = clock.getElapsedTime()
+  mat.current.uMouse[0] += (mouse.x - mat.current.uMouse[0]) * 0.05
+  mat.current.uMouse[1] += (mouse.y - mat.current.uMouse[1]) * 0.05
+})
+```
+
+## CSS fallback — always provide one
+```css
+.hero-bg {
+  background: radial-gradient(
+    ellipse at var(--mouse-x) var(--mouse-y),
+    #1a1a1a 0%, #050505 60%
+  );
+  transition: background 0.8s ease;
+}
+```
+
+## Three scenes total
+| Scene | Section | Complexity |
+|-------|---------|------------|
+| Noise field | Hero | High — full WebGL |
+| Ambient drift | About, Contact | Low — CSS fallback exists |
+| Skills nodes | Skills | Medium — D3 or R3F |
+
+## Particle counts
+- Desktop: 800 (hero), 40 (about)
+- Mobile: 200 (hero), skip about particles
+- Always scale with `devicePixelRatio` and GPU tier

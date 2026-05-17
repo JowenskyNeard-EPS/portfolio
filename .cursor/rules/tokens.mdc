@@ -1,0 +1,110 @@
+---
+description: Design tokens, CSS custom properties, and typography
+globs:
+  - src/styles/**
+  - "**/*.css"
+alwaysApply: false
+---
+
+# Design tokens
+
+## Colors — never use raw hex values outside this file
+```css
+:root {
+  --color-void:    #050505;
+  --color-ink:     #0A0A0A;
+  --color-paper:   #F5F2ED;
+  --color-mist:    #8A8A8A;
+  --color-signal:  #C8FF00;
+  --color-text:    #E8E8E0;
+}
+```
+
+## --color-signal rules
+- Used sparingly — one element per viewport maximum
+- Always feels emitting, never flat
+- Scarcity is what makes it electric
+
+## Typography
+```css
+:root {
+  --font-display: 'Editorial New', 'Freight Display', serif;
+  --font-sans:    'Söhne', 'ABC Diatype', sans-serif;
+  --font-mono:    'Departure Mono', 'Berkeley Mono', monospace;
+}
+```
+
+## Type scale (fluid, clamp-based)
+```css
+--text-hero:    clamp(56px, 8vw, 120px);
+--text-section: clamp(32px, 4vw, 64px);
+--text-body:    clamp(15px, 1.2vw, 17px);
+--text-label:   10px;
+--text-mono:    13px;
+```
+
+## Type rules
+- Hero leading: 0.9
+- Body leading: 1.75
+- Display tracking: -0.02em
+- UI tracking: 0
+- Mono tracking: 0.05em
+- Never center-align body text
+
+## Easing tokens
+```css
+:root {
+  --ease-enter:     cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit:      cubic-bezier(0.7, 0, 1, 1);
+  --ease-cinematic: cubic-bezier(0.87, 0, 0.13, 1);
+}
+```
+
+## Duration tokens
+```css
+:root {
+  --duration-micro:      150ms;
+  --duration-fast:       300ms;
+  --duration-medium:     600ms;
+  --duration-slow:       900ms;
+  --duration-cinematic:  1200ms;
+}
+```
+
+## Spacing scale (8pt base — use only these values)
+```css
+:root {
+  --space-1:   4px;   --space-2:   8px;
+  --space-3:  12px;   --space-4:  16px;
+  --space-6:  24px;   --space-8:  32px;
+  --space-12: 48px;   --space-16: 64px;
+  --space-24: 96px;   --space-32: 128px;
+}
+```
+
+## Grid
+```css
+:root {
+  --grid-cols: 12;
+  --gutter:    clamp(16px, 3vw, 48px);
+  --margin:    clamp(24px, 6vw, 120px);
+}
+```
+
+## Z-index scale — never exceed 100
+```ts
+export const Z = {
+  base:    0,
+  raised:  10,
+  overlay: 20,
+  modal:   30,
+  cursor:  40,
+  toast:   50,
+} as const
+```
+
+## CSS rules
+- Never hardcode hex values outside globals.css
+- Never use !important
+- Use clamp() for all fluid values
+- BEM only when CSS Modules aren't available

@@ -1,0 +1,121 @@
+---
+description: GSAP, Framer Motion, scroll animation, and motion system
+globs:
+  - src/lib/motion.ts
+  - src/lib/gsap.ts
+  - src/hooks/use*.ts
+  - src/components/core/**
+alwaysApply: false
+---
+
+# Animation rules
+
+## GSAP — always context + cleanup
+```ts
+useEffect(() => {
+  const ctx = gsap.context(() => {
+    gsap.fromTo(ref.current,
+      { yPercent: 100, opacity: 0 },
+      { yPercent: 0, opacity: 1, duration: 0.9, ease: 'power3.out' }
+    )
+  }, ref)
+  return () => ctx.revert()
+}, [])
+```
+
+## GSAP owns scroll. Framer Motion owns component transitions.
+Never use both on the same element.
+
+## Easing
+```ts
+export const easings = {
+  enter:     [0.16, 1, 0.3, 1],   // confident, fast out
+  exit:      [0.7, 0, 1, 1],       // decisive, fast in
+  cinematic: [0.87, 0, 0.13, 1],   // slow build
+}
+
+export const spring = {
+  default:  { mass: 1, stiffness: 100, damping: 15 },
+  magnetic: { mass: 1, stiffness: 200, damping: 20 },
+  snappy:   { mass: 1, stiffness: 300, damping: 25 },
+}
+```
+
+## Duration scale
+```
+micro:      150ms  hover states
+fast:       300ms  UI feedback
+medium:     600ms  element entry
+slow:       900ms  section transitions
+cinematic: 1200ms  hero, full-page moments
+```
+
+## Framer Motion variants (define outside components)
+```ts
+export const fadeUp = {
+  hidden: { opacity: 0, y: 24 },
+  visible: { opacity: 1, y: 0,
+    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] }
+  }
+}
+
+export const staggerContainer = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.08, delayChildren: 0.2 } }
+}
+
+export const revealMask = {
+  hidden: { yPercent: 105 },
+  visible: { yPercent: 0,
+    transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] }
+  }
+}
+```
+
+## Section entry choreography
+```
+0ms    Label fades in
+150ms  Headline mask slides up
+400ms  Subtext fades in
+600ms  Supporting elements stagger (80ms gap)
+800ms  Interactive elements become active
+```
+
+## Hero load sequence
+```
+0ms    Void — nothing
+400ms  Particle noise begins
+1200ms Name resolves from noise
+1800ms Tagline fades in
+2400ms Scroll indicator pulses once
+3000ms Settles to idle loop
+```
+
+## Lenis config
+```ts
+{
+  duration: 1.2,
+  easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+  orientation: 'vertical',
+  smoothWheel: true,
+  touchMultiplier: 2,
+}
+```
+
+## Reduced motion — always check first
+```ts
+const reducedMotion = useReducedMotion()
+// If true: instant opacity only, no transforms, no scroll-jacking
+// gsap.globalTimeline.timeScale(100) to make everything instant
+// Disable Lenis, use native scroll
+```
+
+## Parallax limits
+| Element | Speed | Max offset |
+|---------|-------|------------|
+| Hero background | 0.3× | 120px |
+| About visual | 0.15× | 60px |
+| Project bg | 0.2× horizontal | 80px |
+| Section eyebrows | 0.05× | 20px |
+
+Zero parallax on mobile. Zero parallax on body text. Always.

@@ -1,0 +1,170 @@
+---
+description: Full project plan — creative direction, UX, sections, motion, and personality. Reference when starting a new feature or needing context on any design decision.
+alwaysApply: false
+---
+
+# Portfolio — Full Project Plan
+
+## The premise
+This portfolio is not a document. It is the project.
+The craftsmanship of the site is the argument for capability.
+Every decision communicates: "This person builds things at an unusually high level."
+
+---
+
+## Narrative arc
+| Act | Sections | Emotional target |
+|-----|----------|-----------------|
+| I — Presence | Hero | "Who is this?" |
+| II — Depth | About → Work → Skills | "This person is serious." |
+| III — Connection | Employment → Writing → Contact | "I want to reach out." |
+
+Emotional escalation:
+```
+Entry → Curiosity
+Hero resolve → Intrigue
+About → Warmth
+Work → Respect
+Skills → Fascination
+Employment → Trust
+Writing → Connection
+Contact → Desire to reach out
+Exit → Memory. "I'm telling someone about this."
+```
+
+---
+
+## Scroll map
+```
+0vh    Hero: void, name resolves from noise
+100vh  Tagline + ambient motion begins
+200vh  About: warm tonal shift, serif enters
+350vh  Work: dark return, horizontal scroll
+550vh  Skills: force-directed graph activates
+650vh  Employment: typographic timeline
+750vh  Writing: editorial grid
+850vh  Contact: one line, one email
+```
+
+---
+
+## Section specs
+
+### Hero
+- 400ms silence → particle noise → name resolves (all at once, like focus pulling) → tagline 1800ms → scroll indicator pulses once at 2400ms
+- Copy: `"I build things that feel inevitable."`
+- WebGL: simplex noise field, uProgress uniform driven by GSAP
+- Mouse-tracking radial light: 800ms lerp lag
+
+### About
+- 2-panel scroll-pinned: 5/12 text fragments, 7/12 drifting visual
+- Background warms: #050505 → #0F0E0B on entry
+- Copy in fragments — not bio paragraphs
+- Easter egg: click right panel visual → hidden personal layer reveals
+
+### Work
+- Horizontal scroll: 100vw × 100vh per slide, max 5 projects
+- Each slide: full-bleed visual at 70% brightness, display serif title with mix-blend-mode: difference, one sentence, year, tech tags
+- Cursor → project state (80px circle, "VIEW")
+- Click → FLIP expand to full-page detail
+- Detail: hero visual, name, one paragraph, technical highlights, live link
+
+### Skills
+- Force-directed node graph (D3 or custom spring)
+- Nodes: fall with spring physics on entry, slow drift idle
+- Hover: expands node, related highlight, unrelated dim to 20%
+- Drag: nodes are draggable, graph reorganizes
+- Categories (invisible gravity wells): Frontend / Backend / Infrastructure / Design / Systems
+- Mobile: static SVG, tap-to-reveal
+
+### Employment
+```
+COMPANY NAME                         YEAR → YEAR
+Role title
+────────────────────────────────────────────────
+One sentence. Impact, not responsibilities.
+```
+- Rule line: scaleX 0→1 on scroll entry
+- Hover: hovered company brightens, others dim
+- Copy rule: what it meant, not what was done
+
+### Writing
+- Asymmetric editorial grid: one featured large + 3 small
+- Hover: piece expands, others dim, cursor → text beam
+- Long hover (4s): crossed-out earlier draft appears
+- Tone test: "Would a smart person find this interesting without knowing my work?"
+
+### Contact
+```
+          Let's talk.
+
+     [name@email.com]
+```
+- Click → clipboard copy, silent
+- *"copied"* appears in mono, fades over 1200ms
+- Cursor → contact state (breathing pulse, 3s cycle)
+- Slowest particle drift on the site
+- Single --color-signal dot, bottom center, breathing
+
+---
+
+## Cursor states
+| Context | Behavior |
+|---------|----------|
+| Default | 6px dot, --color-signal, mix-blend-mode: exclusion |
+| Text hover | Text-select beam |
+| Project hover | 80px circle, "VIEW" |
+| Hero | Light smear trail, 600ms lag |
+| Contact | Breathing pulse, 3s cycle |
+
+Cursor lag: default 0.15, hero 0.08, project 0.12
+
+---
+
+## Page transitions
+- Primary: curtain rises from bottom (--color-ink, 400ms cinematic ease), route changes at 50%, curtain exits top (500ms)
+- Any → Project: FLIP expand from card
+- Project → Back: reverse FLIP
+- Any → Contact: 800ms fade, no curtain
+- Max total: 900ms
+
+---
+
+## Easter eggs
+1. Konami code → 3s inversion + *"nice."* in mono
+2. Logo hold 2s → mark deconstructs, reassembles differently
+3. Cursor idle 8s → particle trail appears
+4. Skills center drag → hidden personal node reveals
+5. Mobile lay flat → particles form a shape briefly
+6. DevTools open → styled console ASCII box + GitHub link
+7. Writing long hover 4s → crossed-out earlier draft appears
+
+---
+
+## Wow moments
+1. The Resolve — name from noise, 400ms silence before it
+2. The Tonal Shift — warmth entering at About
+3. The Horizontal Reveal — scroll direction breaks at Work
+4. The Living Graph — skills graph as living system
+5. The Contact Silence — after everything, one line
+
+---
+
+## Copywriting voice
+- Never resume language, never LinkedIn language
+- Specific over general, impact over responsibility
+- Test: "Could a recruiter have written this?" → rewrite
+
+---
+
+## Performance budget
+LCP < 1.2s · FID < 50ms · CLS 0 · Bundle < 180kb gzipped · 60fps
+
+---
+
+## Accessibility
+- prefers-reduced-motion: all animations → instant opacity, no scroll-jacking
+- Full keyboard navigation, skip links
+- All interactive elements have visible focus (2px --color-signal ring)
+- Semantic HTML beneath all visual layers
+- WebGL always has CSS fallback
