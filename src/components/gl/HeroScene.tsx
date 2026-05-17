@@ -5,10 +5,11 @@ import { useEffect, useMemo, useRef, type RefObject } from 'react'
 import * as THREE from 'three'
 
 import { useMousePosition } from '@/hooks/useMousePosition'
+import { getShaderSource } from '@/lib/shaderSource'
 
-import noiseGlsl from '@/shaders/noise.glsl'
-import fragmentGlsl from '@/shaders/hero.frag.glsl'
-import vertexGlsl from '@/shaders/hero.vert.glsl'
+import noiseGlsl from '@/shaders/noise.glsl?raw'
+import fragmentGlsl from '@/shaders/hero.frag.glsl?raw'
+import vertexGlsl from '@/shaders/hero.vert.glsl?raw'
 
 interface HeroSceneProps {
   progressRef: RefObject<number>
@@ -22,6 +23,16 @@ export const HeroScene = ({ progressRef }: HeroSceneProps) => {
   const targetMouse = useRef(new THREE.Vector2(0.5, 0.5))
   const { viewport, size } = useThree()
 
+  const vertexShader = useMemo(
+    () => getShaderSource(vertexGlsl),
+    [],
+  )
+
+  const fragmentShader = useMemo(
+    () => `${getShaderSource(noiseGlsl)}\n${getShaderSource(fragmentGlsl)}`,
+    [],
+  )
+
   const uniforms = useMemo(
     () => ({
       uTime: { value: 0 },
@@ -30,11 +41,6 @@ export const HeroScene = ({ progressRef }: HeroSceneProps) => {
       uResolution: { value: new THREE.Vector2(size.width, size.height) },
     }),
     [size.height, size.width],
-  )
-
-  const fragmentShader = useMemo(
-    () => `${noiseGlsl}\n${fragmentGlsl}`,
-    [],
   )
 
   useFrame(({ clock }) => {
@@ -69,7 +75,7 @@ export const HeroScene = ({ progressRef }: HeroSceneProps) => {
       <shaderMaterial
         ref={materialRef}
         uniforms={uniforms}
-        vertexShader={vertexGlsl}
+        vertexShader={vertexShader}
         fragmentShader={fragmentShader}
       />
     </mesh>

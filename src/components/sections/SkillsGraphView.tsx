@@ -1,0 +1,133 @@
+'use client'
+
+import type { RefObject } from 'react'
+
+import styles from './SkillsGraph.module.css'
+
+import { SkillNode } from '@/components/sections/SkillNode'
+import type { SkillsGraphState } from '@/hooks/useSkillsForceGraph'
+import {
+  getNodeOpacity,
+  getNodeRadius,
+  shouldShowNodeLabel,
+  type GraphLink,
+  type GraphNode,
+} from '@/lib/skillsGraph'
+
+export interface SkillsGraphViewModel {
+  svgRef: RefObject<SVGSVGElement | null>
+  graph: SkillsGraphState
+  nodesById: Map<string, GraphNode>
+  mode: 'interactive' | 'static'
+  width: number
+  height: number
+  registerNodeRef: (id: string, element: SVGGElement | null) => void
+  onNodeEnter: (id: string) => void
+  onNodeLeave: () => void
+}
+
+interface SkillsGraphViewProps {
+  model: SkillsGraphViewModel
+}
+
+export const SkillsGraphView = ({ model }: SkillsGraphViewProps) => {
+  const {
+    svgRef,
+    graph,
+    nodesById,
+    mode,
+    width,
+    height,
+    registerNodeRef,
+    onNodeEnter,
+    onNodeLeave,
+  } = model
+
+  const activeId = graph.hoveredId ?? graph.selectedId
+
+  return (
+    <svg
+      ref={svgRef as RefObject<SVGSVGElement>}
+      className={styles.svg}
+      width={width}
+      height={height}
+      viewBox={`0 0 ${width} ${height}`}
+      role="img"
+      aria-label="Force-directed graph of technical skills grouped by category"
+    >
+      <g
+        className={[
+          styles.edges,
+          graph.edgesVisible ? styles.edgesVisible : '',
+        ]
+          .filter(Boolean)
+          .join(' ')}
+      >
+        {graph.links.map((link: GraphLink) => {
+          const source = nodesById.get(link.source)
+          const target = nodesById.get(link.target)
+
+          if (!source || !target) {
+            return null
+          }
+
+          return (
+            <line
+              key={`${link.source}-${link.target}`}
+              x1={source.x}
+              y1={source.y + graph.entryOffset}
+              x2={target.x}
+              y2={target.y + graph.entryOffset}
+            />
+          )
+        })}
+      </g>
+
+      {Object.values(graph.categoryCentroids).map((centroid) => (
+        <text
+          key={centroid.label}
+          x={centroid.x}
+          y={centroid.y + graph.entryOffset - 28}
+          className={[
+            styles.categoryLabel,
+            graph.labelsVisible ? styles.categoryVisible : '',
+          ]
+            .filter(Boolean)
+            .join(' ')}
+        >
+          {centroid.label}
+        </text>
+      ))}
+
+      {graph.nodes.map((node) => {
+        const radius = getNodeRadius(node.mastery)
+        const hovered = graph.hoveredId === node.id
+        const opacity = getNodeOpacity(node, activeId, graph.activeCategory)
+        const showLabel =
+          hovered || shouldShowNodeLabel(radius) || mode === 'static'
+
+        return (
+          <g
+            key={node.id}
+            ref={(element) => registerNodeRef(node.id, element)}
+            className={styles.node}
+            style={{ opacity }}
+            transform={`translate(${node.x} ${node.y + graph.entryOffset}) scale(${hovered ? 1.2 : 1})`}
+            onPointerEnter={() => onNodeEnter(node.id)}
+            onPointerLeave={onNodeLeave}
+            onPointerDown={(event) => graph.onNodePointerDown(node.id, event)}
+            onPointerUp={graph.onNodePointerUp}
+            onClick={() => graph.onNodeClick(node.id)}
+          >
+            <SkillNode
+              skill={node}
+              radius={radius}
+              hovered={hovered}
+              showLabel={showLabel}
+            />
+          </g>
+        )
+      })}
+    </svg>
+  )
+}

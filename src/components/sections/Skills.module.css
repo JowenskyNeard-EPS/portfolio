@@ -1,0 +1,27 @@
+.section {
+  position: relative;
+  min-height: 100dvh;
+  padding: var(--margin);
+  padding-block: var(--space-32);
+  background-color: var(--color-void);
+}
+
+.header {
+  margin-bottom: var(--space-12);
+}
+
+.static .header {
+  margin-bottom: var(--space-8);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
