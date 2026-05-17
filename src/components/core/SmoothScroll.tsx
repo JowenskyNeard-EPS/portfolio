@@ -1,25 +1,14 @@
 'use client'
 
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 
+import {
+  SmoothScrollContext,
+  type SmoothScrollContextValue,
+} from '@/hooks/useLenis'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { syncLenisWithGsap } from '@/lib/gsap'
 import { createLenis, type Lenis } from '@/lib/lenis'
-
-interface SmoothScrollContextValue {
-  lenis: Lenis | null
-}
-
-const SmoothScrollContext = createContext<SmoothScrollContextValue>({
-  lenis: null,
-})
 
 interface SmoothScrollProps {
   children: ReactNode
@@ -56,8 +45,4 @@ export const SmoothScroll = ({ children }: SmoothScrollProps) => {
       {children}
     </SmoothScrollContext.Provider>
   )
-}
-
-export const useLenis = (): SmoothScrollContextValue => {
-  return useContext(SmoothScrollContext)
 }
