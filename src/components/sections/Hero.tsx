@@ -1,0 +1,112 @@
+'use client'
+
+import { useEffect, useRef } from 'react'
+
+import styles from './Hero.module.css'
+
+import { HeroBackground } from '@/components/sections/HeroBackground'
+import { HeroScrollIndicator } from '@/components/sections/HeroScrollIndicator'
+import { personal } from '@/content/personal'
+import { useCursor } from '@/hooks/useCursor'
+import { useReducedMotion } from '@/hooks/useReducedMotion'
+import { gsap } from '@/lib/gsap'
+
+export const Hero = () => {
+  const sectionRef = useRef<HTMLElement>(null)
+  const progressRef = useRef(0)
+  const headlineRef = useRef<HTMLHeadingElement>(null)
+  const taglineRef = useRef<HTMLParagraphElement>(null)
+  const indicatorRef = useRef<HTMLDivElement>(null)
+  const { prefersReducedMotion } = useReducedMotion()
+  const { setState } = useCursor()
+
+  useEffect(() => {
+    setState('hero')
+
+    return () => {
+      setState('default')
+    }
+  }, [setState])
+
+  useEffect(() => {
+    const section = sectionRef.current
+    const headline = headlineRef.current
+    const tagline = taglineRef.current
+    const indicator = indicatorRef.current
+
+    if (!section || !headline || !tagline || !indicator) {
+      return undefined
+    }
+
+    if (prefersReducedMotion) {
+      progressRef.current = 1
+      gsap.set([headline, tagline, indicator], { opacity: 1, scale: 1 })
+      return undefined
+    }
+
+    const progress = { value: 0 }
+
+    const ctx = gsap.context(() => {
+      gsap.to(progress, {
+        value: 1,
+        duration: 1.4,
+        delay: 0.4,
+        ease: 'power2.inOut',
+        onUpdate: () => {
+          progressRef.current = progress.value
+        },
+      })
+
+      gsap.set(headline, { opacity: 0 })
+      gsap.set(tagline, { opacity: 0 })
+      gsap.set(indicator, { opacity: 0, scale: 1 })
+
+      gsap.to(headline, {
+        opacity: 1,
+        duration: 0.2,
+        delay: 1.2,
+        ease: 'power2.out',
+      })
+
+      gsap.to(tagline, {
+        opacity: 1,
+        duration: 0.6,
+        delay: 1.8,
+        ease: 'power2.out',
+      })
+
+      gsap.to(indicator, {
+        opacity: 1,
+        scale: 1.2,
+        duration: 0.35,
+        delay: 2.4,
+        yoyo: true,
+        repeat: 1,
+        ease: 'power2.inOut',
+      })
+    }, section)
+
+    return () => {
+      ctx.revert()
+    }
+  }, [prefersReducedMotion])
+
+  return (
+    <section
+      ref={sectionRef}
+      className={`${styles.section} ${prefersReducedMotion ? styles.reduced : ''}`}
+      aria-label="Introduction"
+    >
+      <HeroBackground progressRef={progressRef} sectionRef={sectionRef} />
+      <div className={styles.content}>
+        <h1 ref={headlineRef} className={styles.headline}>
+          {personal.name}
+        </h1>
+        <p ref={taglineRef} className={styles.tagline}>
+          {personal.tagline}
+        </p>
+      </div>
+      <HeroScrollIndicator indicatorRef={indicatorRef} />
+    </section>
+  )
+}
