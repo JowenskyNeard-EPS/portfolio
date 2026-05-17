@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 
+import { ReducedMotionProvider } from '@/components/core/ReducedMotionProvider'
+import { SmoothScroll } from '@/components/core/SmoothScroll'
 import { fontVariables } from '@/lib/fonts'
 
 import './globals.css'
@@ -16,7 +18,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={fontVariables}>
-      <body>{children}</body>
+      <body className="type-body">
+        <ReducedMotionProvider>
+          <SmoothScroll>{children}</SmoothScroll>
+        </ReducedMotionProvider>
+      </body>
     </html>
   )
 }

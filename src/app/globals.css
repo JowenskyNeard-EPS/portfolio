@@ -7,6 +7,9 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    cursor: none;
+  }
   body {
     background-color: var(--color-void);
     color: var(--color-text);
