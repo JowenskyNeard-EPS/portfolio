@@ -1,0 +1,110 @@
+.root {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-cursor);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  translate: -50% -50%;
+}
+
+.default {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-signal);
+  mix-blend-mode: exclusion;
+}
+
+.hover {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: transparent;
+  border: 1px solid var(--color-signal);
+  mix-blend-mode: exclusion;
+}
+
+.project {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-signal);
+  color: var(--color-void);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+}
+
+.heroLead {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--color-signal);
+  mix-blend-mode: exclusion;
+}
+
+.heroTrail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--color-signal);
+  mix-blend-mode: exclusion;
+  opacity: 0.15;
+  translate: -50% -50%;
+}
+
+.contact {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--color-signal);
+  mix-blend-mode: exclusion;
+  animation: cursor-contact-pulse 3000ms ease-in-out infinite;
+}
+
+.text {
+  width: 2px;
+  height: 24px;
+  background-color: var(--color-signal);
+  mix-blend-mode: exclusion;
+}
+
+.reduced {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-signal);
+}
+
+@keyframes cursor-contact-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.35);
+    opacity: 0.75;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact {
+    animation: none;
+  }
+}

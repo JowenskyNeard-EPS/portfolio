@@ -10,6 +10,10 @@
   html {
     cursor: none;
   }
+
+  html[data-cursor-disabled] {
+    cursor: auto;
+  }
   body {
     background-color: var(--color-void);
     color: var(--color-text);

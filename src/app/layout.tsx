@@ -1,11 +1,21 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
+import dynamic from 'next/dynamic'
 
 import { ReducedMotionProvider } from '@/components/core/ReducedMotionProvider'
 import { SmoothScroll } from '@/components/core/SmoothScroll'
+import { CursorProvider } from '@/components/core/CursorProvider'
 import { fontVariables } from '@/lib/fonts'
 
 import './globals.css'
+
+const Cursor = dynamic(
+  () =>
+    import('@/components/core/Cursor').then((module) => ({
+      default: module.Cursor,
+    })),
+  { ssr: false },
+)
 
 export const metadata: Metadata = {
   title: 'Portfolio',
@@ -20,7 +30,12 @@ export default function RootLayout({
     <html lang="en" className={fontVariables}>
       <body className="type-body">
         <ReducedMotionProvider>
-          <SmoothScroll>{children}</SmoothScroll>
+          <CursorProvider>
+            <SmoothScroll>
+              {children}
+              <Cursor />
+            </SmoothScroll>
+          </CursorProvider>
         </ReducedMotionProvider>
       </body>
     </html>
