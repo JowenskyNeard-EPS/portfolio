@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 
-import { useLenis } from '@/components/core/SmoothScroll'
+import { useLenis } from '@/hooks/useLenis'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 
 const clampProgress = (value: number): number =>
