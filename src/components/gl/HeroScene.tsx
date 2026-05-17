@@ -1,0 +1,77 @@
+'use client'
+
+import { useFrame, useThree } from '@react-three/fiber'
+import { useEffect, useMemo, useRef, type RefObject } from 'react'
+import * as THREE from 'three'
+
+import { useMousePosition } from '@/hooks/useMousePosition'
+
+import noiseGlsl from '@/shaders/noise.glsl'
+import fragmentGlsl from '@/shaders/hero.frag.glsl'
+import vertexGlsl from '@/shaders/hero.vert.glsl'
+
+interface HeroSceneProps {
+  progressRef: RefObject<number>
+}
+
+const MOUSE_LERP = 0.05
+
+export const HeroScene = ({ progressRef }: HeroSceneProps) => {
+  const materialRef = useRef<THREE.ShaderMaterial>(null)
+  const mouseRef = useMousePosition()
+  const targetMouse = useRef(new THREE.Vector2(0.5, 0.5))
+  const { viewport, size } = useThree()
+
+  const uniforms = useMemo(
+    () => ({
+      uTime: { value: 0 },
+      uProgress: { value: 0 },
+      uMouse: { value: new THREE.Vector2(0.5, 0.5) },
+      uResolution: { value: new THREE.Vector2(size.width, size.height) },
+    }),
+    [size.height, size.width],
+  )
+
+  const fragmentShader = useMemo(
+    () => `${noiseGlsl}\n${fragmentGlsl}`,
+    [],
+  )
+
+  useFrame(({ clock }) => {
+    const material = materialRef.current
+    if (!material) {
+      return
+    }
+
+    const mouse = mouseRef.current ?? { x: 0, y: 0 }
+    const normalizedX = mouse.x / size.width
+    const normalizedY = 1 - mouse.y / size.height
+
+    targetMouse.current.x += (normalizedX - targetMouse.current.x) * MOUSE_LERP
+    targetMouse.current.y += (normalizedY - targetMouse.current.y) * MOUSE_LERP
+
+    material.uniforms.uTime.value = clock.getElapsedTime()
+    material.uniforms.uProgress.value = progressRef.current
+    material.uniforms.uMouse.value.copy(targetMouse.current)
+    material.uniforms.uResolution.value.set(size.width, size.height)
+  })
+
+  useEffect(() => {
+    const material = materialRef.current
+    return () => {
+      material?.dispose()
+    }
+  }, [])
+
+  return (
+    <mesh scale={[viewport.width, viewport.height, 1]}>
+      <planeGeometry args={[1, 1]} />
+      <shaderMaterial
+        ref={materialRef}
+        uniforms={uniforms}
+        vertexShader={vertexGlsl}
+        fragmentShader={fragmentShader}
+      />
+    </mesh>
+  )
+}

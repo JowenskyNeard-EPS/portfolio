@@ -1,0 +1,70 @@
+'use client'
+
+import dynamic from 'next/dynamic'
+import { useEffect, type RefObject } from 'react'
+
+import styles from './Hero.module.css'
+
+import { useGPUTier } from '@/hooks/useGPUTier'
+import { useReducedMotion } from '@/hooks/useReducedMotion'
+
+const GLCanvas = dynamic(
+  () =>
+    import('@/components/gl/GLCanvas').then((module) => ({
+      default: module.GLCanvas,
+    })),
+  { ssr: false },
+)
+
+const HeroScene = dynamic(
+  () =>
+    import('@/components/gl/HeroScene').then((module) => ({
+      default: module.HeroScene,
+    })),
+  { ssr: false },
+)
+
+interface HeroBackgroundProps {
+  progressRef: RefObject<number>
+  sectionRef: RefObject<HTMLElement>
+}
+
+export const HeroBackground = ({
+  progressRef,
+  sectionRef,
+}: HeroBackgroundProps) => {
+  const { tier, isReady } = useGPUTier()
+  const { prefersReducedMotion } = useReducedMotion()
+  const useWebGL = isReady && tier >= 2 && !prefersReducedMotion
+
+  useEffect(() => {
+    const section = sectionRef.current
+    if (!section || useWebGL) {
+      return undefined
+    }
+
+    const handlePointerMove = (event: PointerEvent): void => {
+      const rect = section.getBoundingClientRect()
+      const x = ((event.clientX - rect.left) / rect.width) * 100
+      const y = ((event.clientY - rect.top) / rect.height) * 100
+      section.style.setProperty('--mouse-x', `${x}%`)
+      section.style.setProperty('--mouse-y', `${y}%`)
+    }
+
+    window.addEventListener('pointermove', handlePointerMove, { passive: true })
+
+    return () => {
+      window.removeEventListener('pointermove', handlePointerMove)
+    }
+  }, [sectionRef, useWebGL])
+
+  if (useWebGL) {
+    return (
+      <GLCanvas>
+        <HeroScene progressRef={progressRef} />
+      </GLCanvas>
+    )
+  }
+
+  return <div className={styles.background} aria-hidden="true" />
+}
