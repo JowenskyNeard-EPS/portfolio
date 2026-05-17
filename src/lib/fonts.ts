@@ -5,6 +5,7 @@ import localFont from 'next/font/local'
  * Swap src paths to Editorial New, Söhne, and Departure Mono when available.
  */
 export const fontDisplay = localFont({
+  // TODO: replace with public/fonts/ path when licensed fonts are added
   src: '../../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2',
   variable: '--font-display',
   display: 'swap',
@@ -13,6 +14,7 @@ export const fontDisplay = localFont({
 })
 
 export const fontSans = localFont({
+  // TODO: replace with public/fonts/ path when licensed fonts are added
   src: '../../node_modules/@fontsource-variable/inter/files/inter-latin-standard-normal.woff2',
   variable: '--font-sans',
   display: 'swap',
@@ -21,6 +23,7 @@ export const fontSans = localFont({
 })
 
 export const fontMono = localFont({
+  // TODO: replace with public/fonts/ path when licensed fonts are added
   src: '../../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2',
   variable: '--font-mono',
   display: 'swap',
