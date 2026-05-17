@@ -1,5 +1,6 @@
 import { About } from '@/components/sections/About'
 import { Hero } from '@/components/sections/Hero'
+import { Skills } from '@/components/sections/Skills'
 import { Work } from '@/components/sections/Work'
 
 export default function Home() {
@@ -8,6 +9,7 @@ export default function Home() {
       <Hero />
       <About />
       <Work />
+      <Skills />
     </main>
   )
 }

@@ -1,0 +1,25 @@
+.circle {
+  fill: var(--color-mist);
+  stroke: var(--color-mist);
+  stroke-width: 1px;
+  transition:
+    stroke var(--duration-fast) var(--ease-enter),
+    fill var(--duration-fast) var(--ease-enter);
+}
+
+.signal {
+  fill: var(--color-signal);
+}
+
+.hovered {
+  stroke: var(--color-signal);
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-mono);
+  fill: var(--color-text);
+  text-anchor: middle;
+  pointer-events: none;
+}

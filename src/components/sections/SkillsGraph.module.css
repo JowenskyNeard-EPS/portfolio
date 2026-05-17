@@ -1,0 +1,43 @@
+.container {
+  position: relative;
+  width: 100%;
+  min-height: 520px;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.edges line {
+  stroke: var(--color-mist);
+  stroke-width: 1px;
+  opacity: 0;
+  transition: opacity var(--duration-medium) var(--ease-enter);
+}
+
+.edgesVisible line {
+  opacity: 0.35;
+}
+
+.node {
+  cursor: none;
+  transition: opacity var(--duration-fast) var(--ease-enter);
+}
+
+.categoryLabel {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-mono);
+  fill: var(--color-mist);
+  opacity: 0;
+  text-anchor: middle;
+  pointer-events: none;
+  transition: opacity var(--duration-medium) var(--ease-enter);
+}
+
+.categoryVisible {
+  opacity: 0.4;
+}
