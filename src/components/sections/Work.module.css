@@ -1,0 +1,44 @@
+.section {
+  position: relative;
+  background-color: var(--color-void);
+}
+
+.hint {
+  position: absolute;
+  top: var(--space-8);
+  left: var(--margin);
+  z-index: 20;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  color: var(--color-mist);
+  pointer-events: none;
+}
+
+.track {
+  display: flex;
+  height: 100vh;
+  height: 100dvh;
+  will-change: transform;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.reduced .hint {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .hint {
+    display: none;
+  }
+
+  .track {
+    flex-direction: column;
+    height: auto;
+    transform: none !important;
+  }
+}
