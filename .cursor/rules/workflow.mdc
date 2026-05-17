@@ -1,5 +1,5 @@
 ---
-description: Feature workflow, branch naming, and commit message format
+description: Feature workflow, branch naming, commit format, and PR format
 alwaysApply: true
 ---
 
@@ -34,7 +34,26 @@ When all tasks complete:
 feat(scope): complete [feature name]
 ```
 
-## 7. Repeat on next feature.
+## 7. PR message
+Short, clean, direct. No filler.
+
+```
+## What
+One sentence. What changed.
+
+## Changes
+- file — what it does
+- file — what it does
+
+## Checklist
+- [ ] Rules followed
+- [ ] No console.log
+- [ ] No commented-out code
+- [ ] TypeScript strict — no `any`
+- [ ] CI passes
+```
+
+## 8. Repeat on next feature.
 
 ---
 
@@ -69,7 +88,7 @@ Scopes: `hero` `about` `work` `skills` `employment` `writing` `contact` `cursor`
 09  feat/employment      Typography timeline, scroll reveals
 10  feat/writing         Editorial grid, hover behaviors
 11  feat/contact         Contact section, copy interaction, pulse
-12  feat/transitions     Curtain transitions, FLIP
+12  feat/transitions     Curtain transitions, CLIP
 13  feat/sound           Tone.js, ambient, interaction sounds
 14  feat/easter-eggs     All 7 hidden interactions
 15  feat/mobile          Mobile adaptations, touch behaviors
