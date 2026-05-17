@@ -1,0 +1,21 @@
+.fragments {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.mask {
+  overflow: hidden;
+}
+
+.fragment {
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  line-height: var(--leading-hero);
+  letter-spacing: var(--tracking-display);
+  color: var(--color-text);
+}
+
+.reduced .fragment {
+  transform: none;
+}

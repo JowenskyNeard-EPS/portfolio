@@ -13,6 +13,7 @@ import { gsap } from '@/lib/gsap'
 
 export const Hero = () => {
   const sectionRef = useRef<HTMLElement>(null)
+  const backgroundWrapRef = useRef<HTMLDivElement>(null)
   const progressRef = useRef(0)
   const headlineRef = useRef<HTMLHeadingElement>(null)
   const taglineRef = useRef<HTMLParagraphElement>(null)
@@ -27,6 +28,28 @@ export const Hero = () => {
       setState('default')
     }
   }, [setState])
+
+  useEffect(() => {
+    const backgroundWrap = backgroundWrapRef.current
+
+    if (!backgroundWrap || prefersReducedMotion) {
+      return undefined
+    }
+
+    const handleHeroFadeout = (): void => {
+      gsap.to(backgroundWrap, {
+        opacity: 0,
+        duration: 0.8,
+        ease: 'power2.out',
+      })
+    }
+
+    window.addEventListener('hero:fadeout', handleHeroFadeout)
+
+    return () => {
+      window.removeEventListener('hero:fadeout', handleHeroFadeout)
+    }
+  }, [prefersReducedMotion])
 
   useEffect(() => {
     const section = sectionRef.current
@@ -97,7 +120,9 @@ export const Hero = () => {
       className={`${styles.section} ${prefersReducedMotion ? styles.reduced : ''}`}
       aria-label="Introduction"
     >
-      <HeroBackground progressRef={progressRef} sectionRef={sectionRef} />
+      <div ref={backgroundWrapRef} className={styles.backgroundWrap}>
+        <HeroBackground progressRef={progressRef} sectionRef={sectionRef} />
+      </div>
       <div className={styles.content}>
         <h1 ref={headlineRef} className={styles.headline}>
           {personal.name}

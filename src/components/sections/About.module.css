@@ -1,0 +1,49 @@
+.section {
+  position: relative;
+  min-height: 250vh;
+  background-color: var(--color-void);
+}
+
+.grid {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  min-height: 100dvh;
+  grid-template-columns: repeat(var(--grid-cols), 1fr);
+  gap: var(--gutter);
+  padding: var(--margin);
+  align-items: center;
+}
+
+.left {
+  grid-column: span 5;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.right {
+  grid-column: span 7;
+  position: relative;
+  min-height: 60vh;
+}
+
+.reduced {
+  min-height: auto;
+}
+
+.reduced .grid {
+  min-height: auto;
+  padding-block: var(--space-32);
+}
+
+@media (pointer: coarse) {
+  .left {
+    grid-column: 1 / -1;
+  }
+
+  .right {
+    grid-column: 1 / -1;
+    min-height: 40vh;
+  }
+}

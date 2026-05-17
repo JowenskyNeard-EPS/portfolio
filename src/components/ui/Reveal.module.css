@@ -1,0 +1,7 @@
+.mask {
+  overflow: hidden;
+}
+
+.inner {
+  display: block;
+}
