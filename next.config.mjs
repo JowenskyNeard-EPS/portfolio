@@ -2,7 +2,7 @@
 const nextConfig = {
   webpack: (config) => {
     config.module.rules.push({
-      test: /\.glsl$/,
+      test: /\.(glsl|vert|frag)$/,
       type: 'asset/source',
     })
 
