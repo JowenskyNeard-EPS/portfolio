@@ -1,0 +1,140 @@
+'use client'
+
+import { AnimatePresence, motion } from 'framer-motion'
+import { useCallback, useEffect, useState } from 'react'
+
+import styles from './Contact.module.css'
+
+import { ContactParticles } from '@/components/sections/ContactParticles'
+import { personal } from '@/content/personal'
+import { useContactCopy } from '@/hooks/useContactCopy'
+import { useContactReveal } from '@/hooks/useContactReveal'
+import { useCursor } from '@/hooks/useCursor'
+import { useReducedMotion } from '@/hooks/useReducedMotion'
+import { CURSOR_STATES } from '@/lib/cursor'
+
+const copiedVariants = {
+  hidden: { opacity: 0, y: 4 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.2, ease: [0.16, 1, 0.3, 1] as const },
+  },
+  exit: {
+    opacity: 0,
+    y: -4,
+    transition: { duration: 0.2, ease: [0.7, 0, 1, 1] as const },
+  },
+}
+
+export const Contact = () => {
+  const { setState } = useCursor()
+  const { prefersReducedMotion } = useReducedMotion()
+  const [particlesActive, setParticlesActive] = useState(false)
+  const { copied, copyEmail } = useContactCopy(personal.email)
+
+  const handleRevealComplete = useCallback(() => {
+    if (!prefersReducedMotion) {
+      setParticlesActive(true)
+    }
+  }, [prefersReducedMotion])
+
+  const {
+    sectionRef,
+    headlineInnerRef,
+    emailRef,
+    signalRef,
+    socialRef,
+  } = useContactReveal({ onRevealComplete: handleRevealComplete })
+
+  useEffect(() => {
+    setState(CURSOR_STATES.contact)
+
+    return () => {
+      setState(CURSOR_STATES.default)
+    }
+  }, [setState])
+
+  const sectionClassName = [
+    styles.section,
+    prefersReducedMotion ? styles.reduced : '',
+  ]
+    .filter(Boolean)
+    .join(' ')
+
+  return (
+    <section
+      ref={sectionRef}
+      id="contact"
+      className={sectionClassName}
+      aria-label="Contact"
+    >
+      {particlesActive ? <ContactParticles /> : null}
+
+      <div className={styles.content}>
+        <div className={styles.headlineMask}>
+          <h2 ref={headlineInnerRef} className={styles.headline}>
+            Let&apos;s talk.
+          </h2>
+        </div>
+
+        <div className={styles.emailBlock}>
+          <a
+            ref={emailRef}
+            className={styles.email}
+            href={`mailto:${personal.email}`}
+            onClick={() => {
+              void copyEmail()
+            }}
+          >
+            {personal.email}
+          </a>
+
+          <AnimatePresence>
+            {copied ? (
+              <motion.p
+                className={styles.copied}
+                role="status"
+                aria-live="polite"
+                variants={copiedVariants}
+                initial="hidden"
+                animate="visible"
+                exit="exit"
+              >
+                copied
+              </motion.p>
+            ) : null}
+          </AnimatePresence>
+        </div>
+      </div>
+
+      <footer className={styles.footer}>
+        <span ref={signalRef} className={styles.signal} aria-hidden="true" />
+        <nav
+          ref={socialRef}
+          className={styles.social}
+          aria-label="Social links"
+        >
+          <a
+            className={styles.socialLink}
+            href={personal.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub profile"
+          >
+            github
+          </a>
+          <a
+            className={styles.socialLink}
+            href={personal.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn profile"
+          >
+            linkedin
+          </a>
+        </nav>
+      </footer>
+    </section>
+  )
+}
