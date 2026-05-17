@@ -1,0 +1,9 @@
+.label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  line-height: var(--leading-body);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--color-mist);
+}

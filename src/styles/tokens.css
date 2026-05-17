@@ -6,6 +6,7 @@
   --color-mist: #8a8a8a;
   --color-signal: #c8ff00;
   --color-text: #e8e8e0;
+  --color-warm: #0f0e0b;
 
   /* Typography — stacks; next/font overrides via CSS variables on <html> */
   --font-display: 'Editorial New', 'Freight Display', serif;
