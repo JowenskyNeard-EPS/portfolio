@@ -63,9 +63,11 @@ export const HeroBackground = ({
 
   if (useWebGL) {
     return (
-      <GLCanvas>
-        <HeroScene progressRef={progressRef} />
-      </GLCanvas>
+      <div aria-hidden="true">
+        <GLCanvas>
+          <HeroScene progressRef={progressRef} />
+        </GLCanvas>
+      </div>
     )
   }
 

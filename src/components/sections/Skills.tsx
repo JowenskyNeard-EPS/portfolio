@@ -38,7 +38,7 @@ export const Skills = () => {
       aria-label="Skills"
     >
       <div className={styles.header}>
-        <Label>Skills</Label>
+        <Label as="h2">Skills</Label>
       </div>
 
       {isMobile ? (
@@ -47,7 +47,7 @@ export const Skills = () => {
         <SkillsGraph mode={mode} sectionRef={sectionRef} />
       )}
 
-      <ul className={styles.srOnly}>
+      <ul className={styles.srOnly} aria-label="Skills list">
         {skills.map((skill) => (
           <li key={skill.id}>
             {skill.name} — {skill.years}{' '}

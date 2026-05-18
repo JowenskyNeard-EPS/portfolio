@@ -9,6 +9,7 @@ import { projects } from '@/content/work'
 import { useIsMobile } from '@/hooks/useBreakpoint'
 import { useCursor } from '@/hooks/useCursor'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
+import { useWorkSectionKeys } from '@/hooks/useWorkSectionKeys'
 import { useSectionEnterSound } from '@/hooks/useSectionEnterSound'
 import { CURSOR_STATES } from '@/lib/cursor'
 import { Flip, gsap, ScrollTrigger } from '@/lib/gsap'
@@ -25,6 +26,7 @@ export const Work = () => {
   const isMobile = useIsMobile()
   const { prefersReducedMotion } = useReducedMotion()
   const { setState } = useCursor()
+  const handleSectionKeyDown = useWorkSectionKeys({ sectionRef })
 
   useSectionEnterSound(sectionRef)
 
@@ -125,8 +127,9 @@ export const Work = () => {
       ref={sectionRef}
       className={styles.section}
       aria-label="Work"
+      onKeyDown={handleSectionKeyDown}
     >
-      <p ref={hintRef} className={styles.hint}>
+      <p ref={hintRef} className={styles.hint} aria-label="Scroll to explore">
         scroll to explore →
       </p>
       <div ref={trackRef} className={trackClassName}>

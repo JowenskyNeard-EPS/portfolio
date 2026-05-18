@@ -11,7 +11,8 @@ interface GLCanvasProps {
 
 export const GLCanvas = ({ children }: GLCanvasProps) => {
   return (
-    <Canvas
+    <div aria-hidden="true">
+      <Canvas
       gl={{
         antialias: true,
         alpha: true,
@@ -30,5 +31,6 @@ export const GLCanvas = ({ children }: GLCanvasProps) => {
     >
       <Suspense fallback={null}>{children}</Suspense>
     </Canvas>
+    </div>
   )
 }
