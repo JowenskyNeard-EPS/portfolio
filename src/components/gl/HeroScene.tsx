@@ -12,9 +12,9 @@ import {
 } from '@/components/sections/hero/heroFormation'
 import { getShaderSource } from '@/components/gl/shaderSource'
 
-import noiseGlsl from '@/shaders/noise.glsl?raw'
-import fragmentGlsl from '@/shaders/hero.frag.glsl?raw'
-import vertexGlsl from '@/shaders/hero.vert.glsl?raw'
+import noiseGlsl from '@/shaders/noise.glsl'
+import fragmentGlsl from '@/shaders/hero.frag.glsl'
+import vertexGlsl from '@/shaders/hero.vert.glsl'
 
 interface HeroSceneProps {
   progressRef: RefObject<number>
