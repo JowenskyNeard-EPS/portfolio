@@ -17,6 +17,7 @@ export const CursorIdleTrail = ({ trailRefs }: CursorIdleTrailProps) => (
           trailRefs.current[index] = element
         }}
         className={styles.idleTrail}
+        aria-hidden="true"
       />
     ))}
   </>
