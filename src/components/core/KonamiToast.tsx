@@ -21,7 +21,6 @@ export const KonamiToast = ({ visible, phase }: KonamiToastProps) => {
       className={className}
       style={{ zIndex: Z.toast }}
       aria-live="polite"
-      aria-hidden={phase === 'hidden'}
     >
       nice.
     </p>
