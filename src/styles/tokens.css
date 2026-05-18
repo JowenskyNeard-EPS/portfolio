@@ -59,3 +59,12 @@
   /* Z-index */
   --z-cursor: 40;
 }
+
+@media (max-width: 767px) {
+  :root {
+    --text-hero: clamp(40px, 11vw, 56px);
+    --text-section: clamp(24px, 6vw, 40px);
+    --margin: clamp(16px, 5vw, 32px);
+    --gutter: clamp(12px, 4vw, 24px);
+  }
+}

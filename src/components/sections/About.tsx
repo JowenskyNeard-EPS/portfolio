@@ -7,7 +7,7 @@ import styles from './About.module.css'
 import { AboutText } from '@/components/sections/AboutText'
 import { AboutVisual } from '@/components/sections/AboutVisual'
 import { Label } from '@/components/ui/Label'
-import { useCoarsePointer } from '@/hooks/useCoarsePointer'
+import { useBreakpoint } from '@/hooks/useBreakpoint'
 import { useCursor } from '@/hooks/useCursor'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { useSectionEnterSound } from '@/hooks/useSectionEnterSound'
@@ -21,8 +21,9 @@ export const About = () => {
   const pinRef = useRef<HTMLDivElement>(null)
   const visualRef = useRef<HTMLButtonElement>(null)
   const { prefersReducedMotion } = useReducedMotion()
+  const breakpoint = useBreakpoint()
+  const isMobile = breakpoint === 'mobile'
   const { setState } = useCursor()
-  const isCoarsePointer = useCoarsePointer()
 
   useSectionEnterSound(sectionRef)
 
@@ -72,63 +73,87 @@ export const About = () => {
         },
       })
 
-      ScrollTrigger.create({
-        trigger: section,
-        start: 'top 80%',
-        end: 'bottom 20%',
-        pin,
-        pinSpacing: true,
-      })
-
       const fragments = pin.querySelectorAll<HTMLElement>('[data-fragment-inner]')
 
-      gsap.fromTo(
-        fragments,
-        { yPercent: 100 },
-        {
-          yPercent: 0,
-          ease: 'power3.out',
-          stagger: 0.15,
-          scrollTrigger: {
-            trigger: section,
-            start: 'top 70%',
-            end: 'bottom 30%',
-            scrub: 1,
-          },
-        },
-      )
+      if (isMobile) {
+        fragments.forEach((fragment) => {
+          gsap.fromTo(
+            fragment,
+            { yPercent: 100, opacity: 0 },
+            {
+              yPercent: 0,
+              opacity: 1,
+              duration: 0.9,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: fragment,
+                start: 'top 85%',
+                once: true,
+              },
+            },
+          )
+        })
+      } else {
+        ScrollTrigger.create({
+          trigger: section,
+          start: 'top 80%',
+          end: 'bottom 20%',
+          pin,
+          pinSpacing: true,
+        })
 
-      const visual = visualRef.current
-
-      if (visual && !isCoarsePointer) {
         gsap.fromTo(
-          visual,
-          { y: 0 },
+          fragments,
+          { yPercent: 100 },
           {
-            y: -ABOUT_PARALLAX_MAX,
-            ease: 'none',
+            yPercent: 0,
+            ease: 'power3.out',
+            stagger: 0.15,
             scrollTrigger: {
               trigger: section,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: true,
+              start: 'top 70%',
+              end: 'bottom 30%',
+              scrub: 1,
             },
           },
         )
+
+        const visual = visualRef.current
+
+        if (visual) {
+          gsap.fromTo(
+            visual,
+            { y: 0 },
+            {
+              y: -ABOUT_PARALLAX_MAX,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: section,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: true,
+              },
+            },
+          )
+        }
       }
     }, section)
 
     return () => {
       ctx.revert()
     }
-  }, [isCoarsePointer, prefersReducedMotion])
+  }, [breakpoint, isMobile, prefersReducedMotion])
+
+  const sectionClassName = [
+    styles.section,
+    prefersReducedMotion ? styles.reduced : '',
+    isMobile ? styles.mobile : '',
+  ]
+    .filter(Boolean)
+    .join(' ')
 
   return (
-    <section
-      ref={sectionRef}
-      className={`${styles.section} ${prefersReducedMotion ? styles.reduced : ''}`}
-      aria-label="About"
-    >
+    <section ref={sectionRef} className={sectionClassName} aria-label="About">
       <div ref={pinRef} className={styles.grid}>
         <div className={styles.left}>
           <Label>About</Label>

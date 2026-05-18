@@ -6,6 +6,7 @@ import {
   SmoothScrollContext,
   type SmoothScrollContextValue,
 } from '@/hooks/useLenis'
+import { useBreakpoint } from '@/hooks/useBreakpoint'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { syncLenisWithGsap } from '@/lib/gsap'
 import { createLenis, type Lenis } from '@/lib/lenis'
@@ -16,10 +17,12 @@ interface SmoothScrollProps {
 
 export const SmoothScroll = ({ children }: SmoothScrollProps) => {
   const { prefersReducedMotion } = useReducedMotion()
+  const breakpoint = useBreakpoint()
   const [lenis, setLenis] = useState<Lenis | null>(null)
+  const useNativeScroll = prefersReducedMotion || breakpoint === 'mobile'
 
   useEffect(() => {
-    if (prefersReducedMotion) {
+    if (useNativeScroll) {
       setLenis(null)
       return undefined
     }
@@ -33,7 +36,7 @@ export const SmoothScroll = ({ children }: SmoothScrollProps) => {
       instance.destroy()
       setLenis(null)
     }
-  }, [prefersReducedMotion])
+  }, [useNativeScroll])
 
   const value = useMemo<SmoothScrollContextValue>(
     () => ({ lenis }),

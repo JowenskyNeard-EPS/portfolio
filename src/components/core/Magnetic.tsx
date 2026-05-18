@@ -4,6 +4,7 @@ import { motion, useMotionValue, useSpring } from 'framer-motion'
 import { useEffect, useRef, type ReactNode } from 'react'
 
 import { useMousePosition } from '@/hooks/useMousePosition'
+import { useIsMobile } from '@/hooks/useBreakpoint'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { MAGNETIC_RADIUS, MAGNETIC_SPRING } from '@/lib/cursor'
 
@@ -13,6 +14,7 @@ interface MagneticProps {
 
 export const Magnetic = ({ children }: MagneticProps) => {
   const { prefersReducedMotion } = useReducedMotion()
+  const isMobile = useIsMobile()
   const mouseRef = useMousePosition()
   const wrapperRef = useRef<HTMLDivElement>(null)
   const offsetX = useMotionValue(0)
@@ -21,7 +23,7 @@ export const Magnetic = ({ children }: MagneticProps) => {
   const springY = useSpring(offsetY, MAGNETIC_SPRING)
 
   useEffect(() => {
-    if (prefersReducedMotion) {
+    if (prefersReducedMotion || isMobile) {
       offsetX.set(0)
       offsetY.set(0)
       return undefined
@@ -61,7 +63,7 @@ export const Magnetic = ({ children }: MagneticProps) => {
     return () => {
       window.cancelAnimationFrame(frameId)
     }
-  }, [mouseRef, offsetX, offsetY, prefersReducedMotion])
+  }, [isMobile, mouseRef, offsetX, offsetY, prefersReducedMotion])
 
   return (
     <motion.div

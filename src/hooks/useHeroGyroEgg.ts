@@ -10,38 +10,43 @@ import {
 } from '@/lib/easterEggs'
 import { gsap } from '@/lib/gsap'
 import { setHeroFormation } from '@/lib/heroFormation'
-import { useCoarsePointer } from '@/hooks/useCoarsePointer'
+import { useBreakpoint } from '@/hooks/useBreakpoint'
+import { useGyroscope } from '@/hooks/useGyroscope'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 
-interface DeviceOrientationEventConstructor {
-  requestPermission?: () => Promise<'granted' | 'denied' | 'default'>
-}
-
-const getOrientationConstructor = (): DeviceOrientationEventConstructor | null => {
-  if (typeof window === 'undefined') {
-    return null
-  }
-
-  return window.DeviceOrientationEvent as unknown as DeviceOrientationEventConstructor
-}
-
 export const useHeroGyroEgg = () => {
-  const isCoarsePointer = useCoarsePointer()
+  const breakpoint = useBreakpoint()
   const { prefersReducedMotion } = useReducedMotion()
-  const permissionRef = useRef<'unknown' | 'granted' | 'denied'>('unknown')
+  const { beta, supported, permissionGranted, requestPermission } =
+    useGyroscope()
   const flatSinceRef = useRef<number | null>(null)
   const formationTimerRef = useRef<number | null>(null)
   const dissolveTimerRef = useRef<number | null>(null)
   const activeRef = useRef(false)
+  const enabled = breakpoint === 'mobile' && !prefersReducedMotion && supported
 
   useEffect(() => {
-    if (!isCoarsePointer || prefersReducedMotion) {
+    if (!enabled) {
       return undefined
     }
 
-    const OrientationCtor = getOrientationConstructor()
+    const handleFirstInteraction = (): void => {
+      void requestPermission()
+      window.removeEventListener('pointerdown', handleFirstInteraction)
+    }
 
-    if (!OrientationCtor) {
+    window.addEventListener('pointerdown', handleFirstInteraction, {
+      once: true,
+      passive: true,
+    })
+
+    return () => {
+      window.removeEventListener('pointerdown', handleFirstInteraction)
+    }
+  }, [enabled, requestPermission])
+
+  useEffect(() => {
+    if (!enabled || !permissionGranted) {
       return undefined
     }
 
@@ -94,79 +99,42 @@ export const useHeroGyroEgg = () => {
       }, GYRO_FORMATION_HOLD_MS)
     }
 
-    const handleOrientation = (event: DeviceOrientationEvent): void => {
-      const beta = event.beta
+    if (beta === null || Number.isNaN(beta)) {
+      return undefined
+    }
 
-      if (beta === null || Number.isNaN(beta)) {
-        return
+    const isFlat = Math.abs(beta) < GYRO_FLAT_BETA_MAX
+
+    if (!isFlat) {
+      flatSinceRef.current = null
+
+      if (activeRef.current) {
+        clearFormationTimers()
+        dissolve()
       }
 
-      const isFlat = Math.abs(beta) < GYRO_FLAT_BETA_MAX
-
-      if (!isFlat) {
-        flatSinceRef.current = null
-
-        if (activeRef.current) {
-          clearFormationTimers()
-          dissolve()
-        }
-
-        return
-      }
-
-      if (flatSinceRef.current === null) {
-        flatSinceRef.current = Date.now()
-        return
-      }
-
-      if (Date.now() - flatSinceRef.current >= GYRO_FLAT_STABLE_MS) {
-        startFormation()
+      return () => {
+        clearFormationTimers()
       }
     }
 
-    const enableListening = (): void => {
-      window.addEventListener('deviceorientation', handleOrientation)
+    if (flatSinceRef.current === null) {
+      flatSinceRef.current = Date.now()
+      return undefined
     }
 
-    const requestAccess = async (): Promise<void> => {
-      if (permissionRef.current === 'denied') {
-        return
-      }
-
-      if (typeof OrientationCtor.requestPermission === 'function') {
-        try {
-          const result = await OrientationCtor.requestPermission()
-          permissionRef.current = result === 'granted' ? 'granted' : 'denied'
-
-          if (result === 'granted') {
-            enableListening()
-          }
-        } catch {
-          permissionRef.current = 'denied'
-        }
-
-        return
-      }
-
-      permissionRef.current = 'granted'
-      enableListening()
+    if (Date.now() - flatSinceRef.current >= GYRO_FLAT_STABLE_MS) {
+      startFormation()
     }
-
-    const handleFirstInteraction = (): void => {
-      void requestAccess()
-      window.removeEventListener('pointerdown', handleFirstInteraction)
-    }
-
-    window.addEventListener('pointerdown', handleFirstInteraction, {
-      once: true,
-      passive: true,
-    })
 
     return () => {
-      window.removeEventListener('pointerdown', handleFirstInteraction)
-      window.removeEventListener('deviceorientation', handleOrientation)
       clearFormationTimers()
+    }
+  }, [beta, enabled, permissionGranted])
+
+  useEffect(() => {
+    return () => {
       setHeroFormation(0)
     }
-  }, [isCoarsePointer, prefersReducedMotion])
+  }, [])
 }

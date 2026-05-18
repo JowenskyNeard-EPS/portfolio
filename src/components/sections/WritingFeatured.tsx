@@ -23,8 +23,16 @@ export const WritingFeatured = ({
 }: WritingFeaturedProps) => {
   const { prefersReducedMotion } = useReducedMotion()
   const hasDraft = Boolean(entry.draft)
-  const { showDraft, onPointerEnter, onPointerLeave, onFocus, onBlur } =
-    useWritingLongHover({ hasDraft })
+  const {
+    showDraft,
+    onPointerEnter: onDraftPointerEnter,
+    onPointerLeave: onDraftPointerLeave,
+    onPointerDown: onDraftPointerDown,
+    onPointerUp: onDraftPointerUp,
+    onPointerCancel: onDraftPointerCancel,
+    onFocus: onDraftFocus,
+    onBlur: onDraftBlur,
+  } = useWritingLongHover({ hasDraft })
 
   const articleClassName = [
     styles.article,
@@ -45,21 +53,24 @@ export const WritingFeatured = ({
     <button
       type="button"
       className={articleClassName}
-      onMouseEnter={() => {
+      onPointerEnter={() => {
         interaction.onHover(entry.id)
-        onPointerEnter()
+        onDraftPointerEnter()
       }}
-      onMouseLeave={() => {
+      onPointerLeave={() => {
         interaction.onHover(null)
-        onPointerLeave()
+        onDraftPointerLeave()
       }}
+      onPointerDown={onDraftPointerDown}
+      onPointerUp={onDraftPointerUp}
+      onPointerCancel={onDraftPointerCancel}
       onFocus={() => {
         interaction.onHover(entry.id)
-        onFocus()
+        onDraftFocus()
       }}
       onBlur={() => {
         interaction.onHover(null)
-        onBlur()
+        onDraftBlur()
       }}
     >
       <div className={styles.titleMask}>
