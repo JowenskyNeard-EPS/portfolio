@@ -1,6 +1,4 @@
 import { ImageResponse } from 'next/og'
-import { readFile } from 'node:fs/promises'
-import path from 'node:path'
 import { createElement } from 'react'
 
 import { personal } from '@/content/personal'
@@ -10,52 +8,14 @@ const D = 'div'
 
 const COLORS = {
   void: '#050505',
+  ink: '#0a0a0a',
   paper: '#f5f2ed',
   signal: '#c8ff00',
   mist: '#9a9a9a',
 } as const
 
-const fontDir = path.join(process.cwd(), 'node_modules')
-
-const loadFont = async (relativePath: string): Promise<ArrayBuffer> => {
-  const filePath = path.join(fontDir, relativePath)
-  const buffer = await readFile(filePath)
-  return buffer.buffer.slice(
-    buffer.byteOffset,
-    buffer.byteOffset + buffer.byteLength,
-  )
-}
-
-const loadOgFonts = async (): Promise<{
-  display: ArrayBuffer
-  mono: ArrayBuffer
-}> => {
-  const [display, mono] = await Promise.all([
-    loadFont(
-      '@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2',
-    ),
-    loadFont(
-      '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2',
-    ),
-  ])
-
-  return { display, mono }
-}
-
-const ogFontConfig = (fonts: { display: ArrayBuffer; mono: ArrayBuffer }) => [
-  {
-    name: 'Display',
-    data: fonts.display,
-    style: 'normal' as const,
-    weight: 400,
-  },
-  {
-    name: 'Mono',
-    data: fonts.mono,
-    style: 'normal' as const,
-    weight: 400,
-  },
-]
+const FONT_DISPLAY = 'Georgia, Times New Roman, serif'
+const FONT_MONO = 'ui-monospace, Menlo, monospace'
 
 interface HomeOgImageOptions {
   width: number
@@ -66,8 +26,6 @@ export const createHomeOgImage = async ({
   width,
   height,
 }: HomeOgImageOptions): Promise<ImageResponse> => {
-  const fonts = await loadOgFonts()
-
   return new ImageResponse(
     createElement(
       D,
@@ -81,7 +39,7 @@ export const createHomeOgImage = async ({
           padding: '80px',
           backgroundColor: COLORS.void,
           color: COLORS.paper,
-          fontFamily: 'Display',
+          fontFamily: FONT_DISPLAY,
         },
       },
       createElement(D, {
@@ -111,7 +69,7 @@ export const createHomeOgImage = async ({
           {
             style: {
               margin: 0,
-              fontFamily: 'Mono',
+              fontFamily: FONT_MONO,
               fontSize: 24,
               lineHeight: 1.4,
               color: COLORS.mist,
@@ -121,11 +79,7 @@ export const createHomeOgImage = async ({
         ),
       ),
     ),
-    {
-      width,
-      height,
-      fonts: ogFontConfig(fonts),
-    },
+    { width, height },
   )
 }
 
@@ -144,7 +98,6 @@ export const createProjectOgImage = async ({
   description,
   visualSrc,
 }: ProjectOgImageOptions): Promise<ImageResponse> => {
-  const fonts = await loadOgFonts()
   const visualUrl = getAbsoluteUrl(visualSrc)
 
   return new ImageResponse(
@@ -157,7 +110,7 @@ export const createProjectOgImage = async ({
           height: '100%',
           backgroundColor: COLORS.void,
           color: COLORS.paper,
-          fontFamily: 'Display',
+          fontFamily: FONT_DISPLAY,
         },
       },
       createElement(
@@ -176,7 +129,7 @@ export const createProjectOgImage = async ({
           {
             style: {
               margin: 0,
-              fontFamily: 'Mono',
+              fontFamily: FONT_MONO,
               fontSize: 18,
               letterSpacing: '0.08em',
               textTransform: 'uppercase',
@@ -205,7 +158,7 @@ export const createProjectOgImage = async ({
             {
               style: {
                 margin: 0,
-                fontFamily: 'Mono',
+                fontFamily: FONT_MONO,
                 fontSize: 22,
                 lineHeight: 1.4,
                 color: COLORS.mist,
@@ -238,10 +191,6 @@ export const createProjectOgImage = async ({
         }),
       ),
     ),
-    {
-      width,
-      height,
-      fonts: ogFontConfig(fonts),
-    },
+    { width, height },
   )
 }
