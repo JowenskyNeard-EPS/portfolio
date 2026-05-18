@@ -71,7 +71,7 @@ export const Employment = () => {
       aria-label="Experience"
     >
       <div ref={labelRef} className={styles.header}>
-        <Label>Experience</Label>
+        <Label as="h2">Experience</Label>
       </div>
 
       <div className={styles.list}>
