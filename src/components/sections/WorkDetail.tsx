@@ -9,7 +9,10 @@ import styles from './WorkDetail.module.css'
 import type { Project } from '@/content/work'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { Flip } from '@/lib/gsap'
-import { consumeForwardFlipState, setReverseFlipState } from '@/lib/flipState'
+import {
+  consumeFlipState,
+  setReverseFlipState,
+} from '@/lib/flipState'
 
 interface WorkDetailProps {
   project: Project
@@ -32,7 +35,7 @@ export const WorkDetail = ({ project }: WorkDetailProps) => {
       return undefined
     }
 
-    const state = consumeForwardFlipState()
+    const state = consumeFlipState()
 
     if (!state) {
       return undefined

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import dynamic from 'next/dynamic'
 
+import { PageTransition } from '@/components/core/PageTransition'
 import { ReducedMotionProvider } from '@/components/core/ReducedMotionProvider'
 import { SmoothScroll } from '@/components/core/SmoothScroll'
 import { CursorProvider } from '@/components/core/CursorProvider'
@@ -32,7 +33,7 @@ export default function RootLayout({
         <ReducedMotionProvider>
           <CursorProvider>
             <SmoothScroll>
-              {children}
+              <PageTransition>{children}</PageTransition>
               <Cursor />
             </SmoothScroll>
           </CursorProvider>
