@@ -1,16 +1,24 @@
 'use client'
 
+import dynamic from 'next/dynamic'
 import { useRef } from 'react'
 
 import styles from './Skills.module.css'
 
-import { SkillsGraph } from '@/components/sections/SkillsGraph'
 import { SkillsMobileGraph } from '@/components/sections/SkillsMobileGraph'
 import { Label } from '@/components/ui/Label'
 import { skills } from '@/content/skills'
 import { useBreakpoint } from '@/hooks/useBreakpoint'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { useSectionEnterSound } from '@/hooks/useSectionEnterSound'
+
+const SkillsGraph = dynamic(
+  () =>
+    import('@/components/sections/SkillsGraph').then((mod) => ({
+      default: mod.SkillsGraph,
+    })),
+  { ssr: false },
+)
 
 export const Skills = () => {
   const sectionRef = useRef<HTMLElement>(null)

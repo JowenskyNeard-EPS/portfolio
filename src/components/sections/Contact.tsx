@@ -5,7 +5,15 @@ import { useCallback, useEffect, useState } from 'react'
 
 import styles from './Contact.module.css'
 
-import { ContactParticles } from '@/components/sections/ContactParticles'
+import dynamic from 'next/dynamic'
+
+const ContactParticles = dynamic(
+  () =>
+    import('@/components/sections/ContactParticles').then((mod) => ({
+      default: mod.ContactParticles,
+    })),
+  { ssr: false },
+)
 import { personal } from '@/content/personal'
 import { useContactCopy } from '@/hooks/useContactCopy'
 import { useContactReveal } from '@/hooks/useContactReveal'

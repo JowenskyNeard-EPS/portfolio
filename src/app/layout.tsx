@@ -2,8 +2,6 @@ import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import dynamic from 'next/dynamic'
 
-import { EasterEggs } from '@/components/core/EasterEggs'
-import { PageTransition } from '@/components/core/PageTransition'
 import { ReducedMotionProvider } from '@/components/core/ReducedMotionProvider'
 import { SoundProvider } from '@/components/core/SoundProvider'
 import { SoundToggle } from '@/components/core/SoundToggle'
@@ -17,6 +15,16 @@ const Cursor = dynamic(
   () =>
     import('@/components/core/Cursor').then((module) => ({
       default: module.Cursor,
+    })),
+  { ssr: false },
+)
+
+import { PageTransition } from '@/components/core/PageTransition'
+
+const EasterEggs = dynamic(
+  () =>
+    import('@/components/core/EasterEggs').then((mod) => ({
+      default: mod.EasterEggs,
     })),
   { ssr: false },
 )
