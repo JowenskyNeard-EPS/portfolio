@@ -1,9 +1,13 @@
 export const personal = {
   name: 'Jowensky Neard',
+  initials: 'JN',
   tagline: 'I build things that feel inevitable.',
   email: 'wenskybr@gmail.com',
   github: 'https://github.com/jowenskyneard-eps',
   linkedin: 'https://linkedin.com/in/jowenskyneard',
+  hiddenSkill: 'Repairing things that should not have broken',
+  hiddenSkillNote:
+    'Learned young — if you can take it apart, you can probably put it back together better.',
   about: {
     company: '[Company]',
     fragments: [

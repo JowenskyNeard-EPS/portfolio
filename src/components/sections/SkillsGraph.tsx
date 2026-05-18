@@ -9,6 +9,7 @@ import { Tooltip } from '@/components/ui/Tooltip'
 import { skills } from '@/content/skills'
 import { useCursor } from '@/hooks/useCursor'
 import { useSkillsForceGraph } from '@/hooks/useSkillsForceGraph'
+import { useSkillsHiddenNode } from '@/hooks/useSkillsHiddenNode'
 import { CURSOR_STATES } from '@/lib/cursor'
 
 interface SkillsGraphProps {
@@ -24,7 +25,16 @@ export const SkillsGraph = ({ mode, sectionRef }: SkillsGraphProps) => {
   const nodeRefs = useRef<Map<string, SVGGElement>>(new Map())
   const [size, setSize] = useState({ width: 0, height: GRAPH_MIN_HEIGHT })
   const [tooltipAnchor, setTooltipAnchor] = useState<DOMRect | null>(null)
+  const [hiddenHovered, setHiddenHovered] = useState(false)
   const { setState } = useCursor()
+
+  const isInteractive = mode === 'interactive'
+
+  const hidden = useSkillsHiddenNode({
+    width: size.width,
+    height: size.height,
+    enabled: isInteractive,
+  })
 
   const graph = useSkillsForceGraph({
     width: size.width,
@@ -32,6 +42,7 @@ export const SkillsGraph = ({ mode, sectionRef }: SkillsGraphProps) => {
     mode,
     sectionRef,
     svgRef,
+    onDragMove: hidden.onDragMove,
   })
 
   const nodesById = useMemo(
@@ -43,6 +54,7 @@ export const SkillsGraph = ({ mode, sectionRef }: SkillsGraphProps) => {
   const activeSkill = activeId
     ? (skills.find((skill) => skill.id === activeId) ?? null)
     : null
+  const showHiddenTooltip = hiddenHovered && hidden.revealed
 
   const registerNodeRef = (id: string, element: SVGGElement | null): void => {
     if (element) {
@@ -51,6 +63,17 @@ export const SkillsGraph = ({ mode, sectionRef }: SkillsGraphProps) => {
     }
 
     nodeRefs.current.delete(id)
+  }
+
+  const registerHiddenRef = (element: SVGGElement | null): void => {
+    hidden.nodeRef.current = element
+
+    if (element) {
+      nodeRefs.current.set('hidden', element)
+      return
+    }
+
+    nodeRefs.current.delete('hidden')
   }
 
   useEffect(() => {
@@ -81,13 +104,16 @@ export const SkillsGraph = ({ mode, sectionRef }: SkillsGraphProps) => {
   }, [])
 
   useEffect(() => {
-    if (!activeId) {
+    if (!activeId && !showHiddenTooltip) {
       setTooltipAnchor(null)
       return
     }
 
-    setTooltipAnchor(nodeRefs.current.get(activeId)?.getBoundingClientRect() ?? null)
-  }, [activeId, graph.nodes, graph.entryOffset])
+    const refKey = showHiddenTooltip ? 'hidden' : activeId
+    setTooltipAnchor(
+      refKey ? (nodeRefs.current.get(refKey)?.getBoundingClientRect() ?? null) : null,
+    )
+  }, [activeId, graph.entryOffset, graph.nodes, hidden.revealed, showHiddenTooltip])
 
   const handleNodeEnter = (id: string): void => {
     graph.onNodePointerEnter(id)
@@ -112,13 +138,39 @@ export const SkillsGraph = ({ mode, sectionRef }: SkillsGraphProps) => {
           registerNodeRef,
           onNodeEnter: handleNodeEnter,
           onNodeLeave: handleNodeLeave,
+          hidden: {
+            node: hidden.hiddenNode,
+            revealed: hidden.revealed,
+            registerRef: registerHiddenRef,
+            onPointerMove: hidden.onHiddenPointerMove,
+            onEnter: () => {
+              setHiddenHovered(true)
+              setState(CURSOR_STATES.hover)
+            },
+            onLeave: () => {
+              setHiddenHovered(false)
+              setState(CURSOR_STATES.default)
+            },
+          },
         }}
       />
 
       <Tooltip
-        skill={activeSkill}
+        skill={
+          showHiddenTooltip
+            ? {
+                id: 'hidden',
+                name: hidden.hiddenNode.name,
+                category: 'systems',
+                mastery: hidden.hiddenNode.mastery,
+                years: 0,
+                context: hidden.hiddenNode.note,
+              }
+            : activeSkill
+        }
+        note={showHiddenTooltip ? hidden.hiddenNode.note : undefined}
         anchor={tooltipAnchor}
-        visible={Boolean(activeSkill)}
+        visible={Boolean(activeSkill) || showHiddenTooltip}
       />
     </div>
   )

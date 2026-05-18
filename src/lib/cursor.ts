@@ -35,6 +35,10 @@ export const PROJECT_CURSOR_LABEL = 'VIEW'
 export const HERO_TRAIL_COUNT = 8
 export const HERO_TRAIL_OPACITY = 0.15
 
+export const IDLE_TRAIL_COUNT = 12
+export const IDLE_TRAIL_LAG = 0.04
+export const IDLE_TRAIL_OPACITY = 0.1
+
 export const MAGNETIC_RADIUS = 80
 export const MAGNETIC_SPRING = {
   stiffness: 150,

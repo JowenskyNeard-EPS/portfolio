@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import dynamic from 'next/dynamic'
 
+import { EasterEggs } from '@/components/core/EasterEggs'
 import { PageTransition } from '@/components/core/PageTransition'
 import { ReducedMotionProvider } from '@/components/core/ReducedMotionProvider'
 import { SoundProvider } from '@/components/core/SoundProvider'
@@ -36,6 +37,7 @@ export default function RootLayout({
           <CursorProvider>
             <SmoothScroll>
               <SoundProvider>
+                <EasterEggs />
                 <PageTransition>{children}</PageTransition>
                 <SoundToggle />
               </SoundProvider>

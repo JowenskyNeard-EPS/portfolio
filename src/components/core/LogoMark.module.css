@@ -1,0 +1,24 @@
+.mark {
+  position: fixed;
+  top: var(--space-6);
+  left: var(--margin);
+  display: inline-flex;
+  gap: 0.05em;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  color: var(--color-mist);
+  text-decoration: none;
+  cursor: none;
+  user-select: none;
+}
+
+.mark:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 4px;
+}
+
+.letter {
+  display: inline-block;
+  will-change: transform;
+}

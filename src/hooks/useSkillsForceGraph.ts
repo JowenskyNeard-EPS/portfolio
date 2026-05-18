@@ -31,6 +31,7 @@ interface UseSkillsForceGraphOptions {
   mode: 'interactive' | 'static'
   sectionRef: RefObject<HTMLElement | null>
   svgRef: RefObject<SVGSVGElement | null>
+  onDragMove?: (x: number, y: number) => void
 }
 
 export interface SkillsGraphState {
@@ -58,6 +59,7 @@ export const useSkillsForceGraph = ({
   mode,
   sectionRef,
   svgRef,
+  onDragMove,
 }: UseSkillsForceGraphOptions): SkillsGraphState => {
   const [nodes, setNodes] = useState<GraphNode[]>([])
   const [hoveredId, setHoveredId] = useState<string | null>(null)
@@ -139,6 +141,7 @@ export const useSkillsForceGraph = ({
     svgRef,
     nodesRef,
     simulationRef,
+    onDragMove,
   })
 
   const onNodePointerEnter = useCallback((id: string) => {

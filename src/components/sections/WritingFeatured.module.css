@@ -3,6 +3,11 @@
   flex-direction: column;
   gap: var(--space-6);
   opacity: 1;
+  border: none;
+  background: transparent;
+  text-align: left;
+  width: 100%;
+  cursor: none;
   transition: opacity var(--duration-fast) var(--ease-enter);
 }
 
@@ -37,4 +42,32 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-4);
+}
+
+.article:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 4px;
+}
+
+.draft {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-mist);
+  text-decoration: line-through;
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-enter);
+}
+
+.draftVisible {
+  opacity: 0.5;
+}
+
+.reduced .draft {
+  opacity: 0;
+}
+
+.reduced .draftVisible {
+  opacity: 0.5;
 }

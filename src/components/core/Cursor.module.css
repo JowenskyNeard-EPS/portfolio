@@ -67,6 +67,19 @@
   translate: -50% -50%;
 }
 
+.idleTrail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-signal);
+  opacity: 0.1;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
 .contact {
   width: 16px;
   height: 16px;

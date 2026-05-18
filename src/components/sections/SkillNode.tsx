@@ -7,6 +7,7 @@ interface SkillNodeProps {
   radius: number
   hovered: boolean
   showLabel: boolean
+  signal?: boolean
 }
 
 export const SkillNode = ({
@@ -14,10 +15,11 @@ export const SkillNode = ({
   radius,
   hovered,
   showLabel,
+  signal = false,
 }: SkillNodeProps) => {
   const circleClassName = [
     styles.circle,
-    skill.mastery >= 5 ? styles.signal : '',
+    signal || skill.mastery >= 5 ? styles.signal : '',
     hovered ? styles.hovered : '',
   ]
     .filter(Boolean)
