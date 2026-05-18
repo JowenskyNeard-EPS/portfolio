@@ -13,6 +13,7 @@ import {
   consumeFlipState,
   setReverseFlipState,
 } from '@/lib/flipState'
+import { IMAGE_BLUR_DATA_URL } from '@/lib/imagePlaceholder'
 
 interface WorkDetailProps {
   project: Project
@@ -73,6 +74,7 @@ export const WorkDetail = ({ project }: WorkDetailProps) => {
           <video
             className={styles.visual}
             src={project.visual}
+            preload="none"
             autoPlay
             muted
             loop
@@ -85,6 +87,8 @@ export const WorkDetail = ({ project }: WorkDetailProps) => {
             alt=""
             fill
             priority
+            placeholder="blur"
+            blurDataURL={IMAGE_BLUR_DATA_URL}
             sizes="100vw"
           />
         )}

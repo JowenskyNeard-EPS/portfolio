@@ -4,7 +4,6 @@
   left: 0;
   z-index: var(--z-cursor);
   pointer-events: none;
-  will-change: transform;
 }
 
 .inner {

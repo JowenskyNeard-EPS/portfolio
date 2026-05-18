@@ -14,6 +14,7 @@ import { useSound } from '@/hooks/useSound'
 import { CURSOR_STATES } from '@/lib/cursor'
 import { Flip } from '@/lib/gsap'
 import { setFlipState, setSkipNextTransition } from '@/lib/flipState'
+import { IMAGE_BLUR_DATA_URL } from '@/lib/imagePlaceholder'
 import { registerWorkSlide } from '@/lib/workSlideRefs'
 
 interface WorkSlideProps {
@@ -120,8 +121,9 @@ export const WorkSlide = ({ project, index, total }: WorkSlideProps) => {
       {isVideoPath(project.visual) ? (
         <video
           className={styles.visual}
-          src={project.visual}
-          autoPlay
+          src={isSettled ? project.visual : undefined}
+          preload="none"
+          autoPlay={isSettled}
           muted
           loop
           playsInline
@@ -133,6 +135,9 @@ export const WorkSlide = ({ project, index, total }: WorkSlideProps) => {
           alt=""
           fill
           priority={index === 0}
+          loading={index === 0 ? undefined : 'lazy'}
+          placeholder="blur"
+          blurDataURL={IMAGE_BLUR_DATA_URL}
           sizes="100vw"
         />
       )}
