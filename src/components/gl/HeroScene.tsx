@@ -23,6 +23,7 @@ interface HeroSceneProps {
 const MOUSE_LERP = 0.05
 
 export const HeroScene = ({ progressRef }: HeroSceneProps) => {
+  const meshRef = useRef<THREE.Mesh>(null)
   const materialRef = useRef<THREE.ShaderMaterial>(null)
   const mouseRef = useMousePosition()
   const targetMouse = useRef(new THREE.Vector2(0.5, 0.5))
@@ -84,14 +85,27 @@ export const HeroScene = ({ progressRef }: HeroSceneProps) => {
   })
 
   useEffect(() => {
-    const material = materialRef.current
+    const mesh = meshRef.current
+
     return () => {
-      material?.dispose()
+      if (!mesh) {
+        return
+      }
+
+      mesh.geometry.dispose()
+
+      const material = mesh.material
+
+      if (Array.isArray(material)) {
+        material.forEach((item) => item.dispose())
+      } else {
+        material.dispose()
+      }
     }
   }, [])
 
   return (
-    <mesh scale={[viewport.width, viewport.height, 1]}>
+    <mesh ref={meshRef} scale={[viewport.width, viewport.height, 1]}>
       <planeGeometry args={[1, 1]} />
       <shaderMaterial
         ref={materialRef}
