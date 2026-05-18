@@ -8,6 +8,7 @@ import { EmploymentItem } from '@/components/sections/EmploymentItem'
 import { Label } from '@/components/ui/Label'
 import { employment } from '@/content/employment'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
+import { useSectionEnterSound } from '@/hooks/useSectionEnterSound'
 import { gsap } from '@/lib/gsap'
 
 export const Employment = () => {
@@ -16,6 +17,8 @@ export const Employment = () => {
   const [hoveredId, setHoveredId] = useState<string | null>(null)
   const [expandedId, setExpandedId] = useState<string | null>(null)
   const { prefersReducedMotion } = useReducedMotion()
+
+  useSectionEnterSound(sectionRef)
 
   useEffect(() => {
     const section = sectionRef.current

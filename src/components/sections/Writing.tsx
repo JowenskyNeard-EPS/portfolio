@@ -9,6 +9,7 @@ import { WritingFeatured } from '@/components/sections/WritingFeatured'
 import { Label } from '@/components/ui/Label'
 import { featuredWriting, writingCards } from '@/content/writing'
 import { useCursor } from '@/hooks/useCursor'
+import { useSectionEnterSound } from '@/hooks/useSectionEnterSound'
 import { useWritingSectionReveal } from '@/hooks/useWritingSectionReveal'
 import { CURSOR_STATES } from '@/lib/cursor'
 import type { WritingInteraction } from '@/lib/writingInteraction'
@@ -18,6 +19,8 @@ export const Writing = () => {
   const { setState } = useCursor()
   const { sectionRef, labelRef, gridRef, titleInnerRef, cardRefs } =
     useWritingSectionReveal()
+
+  useSectionEnterSound(sectionRef)
 
   useEffect(() => {
     if (hoveredId) {

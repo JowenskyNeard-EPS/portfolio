@@ -10,6 +10,7 @@ import { Label } from '@/components/ui/Label'
 import { useCoarsePointer } from '@/hooks/useCoarsePointer'
 import { useCursor } from '@/hooks/useCursor'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
+import { useSectionEnterSound } from '@/hooks/useSectionEnterSound'
 import { CURSOR_STATES } from '@/lib/cursor'
 import { gsap, ScrollTrigger } from '@/lib/gsap'
 
@@ -22,6 +23,8 @@ export const About = () => {
   const { prefersReducedMotion } = useReducedMotion()
   const { setState } = useCursor()
   const isCoarsePointer = useCoarsePointer()
+
+  useSectionEnterSound(sectionRef)
 
   useEffect(() => {
     setState(CURSOR_STATES.default)
