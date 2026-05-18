@@ -20,6 +20,7 @@ const Cursor = dynamic(
 )
 
 import { PageTransition } from '@/components/core/PageTransition'
+import { SkipLink } from '@/components/core/SkipLink'
 
 const EasterEggs = dynamic(
   () =>
@@ -41,6 +42,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={fontVariables}>
       <body className="type-body">
+        <SkipLink />
         <ReducedMotionProvider>
           <CursorProvider>
             <SmoothScroll>
