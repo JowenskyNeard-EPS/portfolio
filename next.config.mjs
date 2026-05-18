@@ -1,9 +1,4 @@
-import path from 'node:path'
-import { fileURLToPath } from 'node:url'
-
 import bundleAnalyzer from '@next/bundle-analyzer'
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
 const withBundleAnalyzer = bundleAnalyzer({
   enabled: process.env.ANALYZE === 'true',
@@ -23,18 +18,8 @@ const nextConfig = {
     optimizePackageImports: ['framer-motion', 'gsap', 'd3-force'],
   },
   webpack: (config) => {
-    const shaderPath = path.resolve(__dirname, 'src/shaders')
-
     config.module.rules.unshift({
       test: /\.(glsl|vert|frag)$/i,
-      include: shaderPath,
-      type: 'asset/source',
-    })
-
-    config.module.rules.unshift({
-      test: /\.glsl$/i,
-      include: shaderPath,
-      resourceQuery: /raw/,
       type: 'asset/source',
     })
 
