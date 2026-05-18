@@ -18,6 +18,7 @@ const Cursor = dynamic(
   { ssr: false },
 )
 
+import { JsonLd } from '@/components/core/JsonLd'
 import { PageTransition } from '@/components/core/PageTransition'
 import { SkipLink } from '@/components/core/SkipLink'
 
@@ -39,6 +40,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={fontVariables}>
       <body className="type-body">
+        <JsonLd />
         <SkipLink />
         <ReducedMotionProvider>
           <CursorProvider>
