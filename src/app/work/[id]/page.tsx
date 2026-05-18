@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
-import { WorkDetail } from '@/components/sections/WorkDetail'
+import { WorkDetail } from '@/components/sections/work/WorkDetail'
 import { getProjectById } from '@/content/work'
 import { getAbsoluteUrl } from '@/lib/site'
 
