@@ -7,6 +7,7 @@ import styles from './PageTransition.module.css'
 
 import { TransitionCurtain } from '@/components/core/TransitionCurtain'
 import { usePageTransition } from '@/hooks/usePageTransition'
+import { useRouteFocus } from '@/hooks/useRouteFocus'
 import {
   pageVariants,
   reducedPageVariants,
@@ -25,6 +26,8 @@ export const PageTransition = ({ children }: PageTransitionProps) => {
     prefersReducedMotion,
     enterWithoutMotion,
   } = usePageTransition()
+
+  useRouteFocus()
 
   const pageMotionVariants = prefersReducedMotion
     ? reducedPageVariants

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import styles from './SkillsGraph.module.css'
 
@@ -8,6 +8,7 @@ import { SkillsGraphView } from '@/components/sections/SkillsGraphView'
 import { Tooltip } from '@/components/ui/Tooltip'
 import { skills } from '@/content/skills'
 import { useCursor } from '@/hooks/useCursor'
+import { useSkillsGraphKeys } from '@/hooks/useSkillsGraphKeys'
 import { useSkillsForceGraph } from '@/hooks/useSkillsForceGraph'
 import { useSkillsHiddenNode } from '@/hooks/useSkillsHiddenNode'
 import { CURSOR_STATES } from '@/lib/cursor'
@@ -26,6 +27,9 @@ export const SkillsGraph = ({ mode, sectionRef }: SkillsGraphProps) => {
   const [size, setSize] = useState({ width: 0, height: GRAPH_MIN_HEIGHT })
   const [tooltipAnchor, setTooltipAnchor] = useState<DOMRect | null>(null)
   const [hiddenHovered, setHiddenHovered] = useState(false)
+  const [keyboardFocusedId, setKeyboardFocusedId] = useState<string | null>(
+    null,
+  )
   const { setState } = useCursor()
 
   const isInteractive = mode === 'interactive'
@@ -45,12 +49,41 @@ export const SkillsGraph = ({ mode, sectionRef }: SkillsGraphProps) => {
     onDragMove: hidden.onDragMove,
   })
 
+  const clearKeyboardFocus = useCallback(() => {
+    setKeyboardFocusedId(null)
+    graph.onNodePointerLeave()
+  }, [graph])
+
+  const handleActivateNode = useCallback(
+    (id: string) => {
+      graph.onNodeClick(id)
+      setKeyboardFocusedId(id)
+    },
+    [graph],
+  )
+
+  const { handleNodeFocus, handleNodeBlur, handleNodeKeyDown } =
+    useSkillsGraphKeys({
+      focusedId: keyboardFocusedId,
+      onFocusNode: (id) => {
+        setKeyboardFocusedId(id)
+        graph.onNodePointerEnter(id)
+        setState(CURSOR_STATES.hover)
+      },
+      onClearFocus: () => {
+        clearKeyboardFocus()
+        setState(CURSOR_STATES.default)
+      },
+      onActivateNode: handleActivateNode,
+    })
+
   const nodesById = useMemo(
     () => new Map(graph.nodes.map((node) => [node.id, node])),
     [graph.nodes],
   )
 
-  const activeId = graph.hoveredId ?? graph.selectedId
+  const activeId =
+    graph.hoveredId ?? keyboardFocusedId ?? graph.selectedId
   const activeSkill = activeId
     ? (skills.find((skill) => skill.id === activeId) ?? null)
     : null
@@ -138,6 +171,9 @@ export const SkillsGraph = ({ mode, sectionRef }: SkillsGraphProps) => {
           registerNodeRef,
           onNodeEnter: handleNodeEnter,
           onNodeLeave: handleNodeLeave,
+          onNodeFocus: handleNodeFocus,
+          onNodeBlur: handleNodeBlur,
+          onNodeKeyDown: handleNodeKeyDown,
           hidden: {
             node: hidden.hiddenNode,
             revealed: hidden.revealed,
