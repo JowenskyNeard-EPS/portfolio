@@ -38,4 +38,11 @@ export const baseMetadata: Metadata = {
     title: `${personal.name} — ${personal.title}`,
     description: personal.description,
   },
+  icons: {
+    icon: [
+      { url: '/favicon.ico' },
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+    ],
+    apple: '/apple-touch-icon.png',
+  },
 }
