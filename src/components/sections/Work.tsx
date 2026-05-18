@@ -1,11 +1,12 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 
 import styles from './Work.module.css'
 
 import { WorkSlide } from '@/components/sections/WorkSlide'
 import { projects } from '@/content/work'
+import { useIsMobile } from '@/hooks/useBreakpoint'
 import { useCursor } from '@/hooks/useCursor'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { useSectionEnterSound } from '@/hooks/useSectionEnterSound'
@@ -14,8 +15,6 @@ import { Flip, gsap, ScrollTrigger } from '@/lib/gsap'
 import { consumeReverseFlipState } from '@/lib/flipState'
 import { getWorkSlide } from '@/lib/workSlideRefs'
 
-const MOBILE_QUERY = '(max-width: 767px)'
-
 const getScrollWidth = (slideCount: number): number =>
   Math.max(0, slideCount - 1) * window.innerWidth
 
@@ -23,7 +22,7 @@ export const Work = () => {
   const sectionRef = useRef<HTMLElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
   const hintRef = useRef<HTMLParagraphElement>(null)
-  const [isMobile, setIsMobile] = useState(false)
+  const isMobile = useIsMobile()
   const { prefersReducedMotion } = useReducedMotion()
   const { setState } = useCursor()
 
@@ -36,21 +35,6 @@ export const Work = () => {
       setState(CURSOR_STATES.default)
     }
   }, [setState])
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia(MOBILE_QUERY)
-    setIsMobile(mediaQuery.matches)
-
-    const handleChange = (event: MediaQueryListEvent): void => {
-      setIsMobile(event.matches)
-    }
-
-    mediaQuery.addEventListener('change', handleChange)
-
-    return () => {
-      mediaQuery.removeEventListener('change', handleChange)
-    }
-  }, [])
 
   useEffect(() => {
     const section = sectionRef.current

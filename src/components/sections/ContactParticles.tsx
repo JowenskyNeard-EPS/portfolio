@@ -4,9 +4,11 @@ import { useEffect, useRef } from 'react'
 
 import styles from './ContactParticles.module.css'
 
+import { useIsMobile } from '@/hooks/useBreakpoint'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 
-const PARTICLE_COUNT = 40
+const DESKTOP_PARTICLE_COUNT = 40
+const MOBILE_PARTICLE_COUNT = 20
 const CYCLE_MS = 140_000
 const PARTICLE_RADIUS = 0.5
 const PARTICLE_OPACITY = 0.06
@@ -17,8 +19,12 @@ interface Particle {
   delay: number
 }
 
-const createParticles = (width: number, height: number): Particle[] =>
-  Array.from({ length: PARTICLE_COUNT }, () => ({
+const createParticles = (
+  width: number,
+  height: number,
+  count: number,
+): Particle[] =>
+  Array.from({ length: count }, () => ({
     x: Math.random() * width,
     y: Math.random() * height,
     delay: Math.random() * CYCLE_MS,
@@ -29,6 +35,8 @@ export const ContactParticles = () => {
   const particlesRef = useRef<Particle[]>([])
   const startTimeRef = useRef(0)
   const { prefersReducedMotion } = useReducedMotion()
+  const isMobile = useIsMobile()
+  const particleCount = isMobile ? MOBILE_PARTICLE_COUNT : DESKTOP_PARTICLE_COUNT
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -52,7 +60,11 @@ export const ContactParticles = () => {
       canvas.style.width = `${innerWidth}px`
       canvas.style.height = `${innerHeight}px`
       context.setTransform(dpr, 0, 0, dpr, 0, 0)
-      particlesRef.current = createParticles(innerWidth, innerHeight)
+      particlesRef.current = createParticles(
+        innerWidth,
+        innerHeight,
+        particleCount,
+      )
       startTimeRef.current = performance.now()
     }
 
@@ -93,7 +105,7 @@ export const ContactParticles = () => {
       window.removeEventListener('resize', resize)
       window.cancelAnimationFrame(frameId)
     }
-  }, [prefersReducedMotion])
+  }, [particleCount, prefersReducedMotion])
 
   if (prefersReducedMotion) {
     return null

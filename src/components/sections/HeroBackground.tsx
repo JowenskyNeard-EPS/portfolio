@@ -5,6 +5,7 @@ import { useEffect, type RefObject } from 'react'
 
 import styles from './Hero.module.css'
 
+import { useIsMobile } from '@/hooks/useBreakpoint'
 import { useGPUTier } from '@/hooks/useGPUTier'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 
@@ -35,7 +36,9 @@ export const HeroBackground = ({
 }: HeroBackgroundProps) => {
   const { tier, isReady } = useGPUTier()
   const { prefersReducedMotion } = useReducedMotion()
-  const useWebGL = isReady && tier >= 2 && !prefersReducedMotion
+  const isMobile = useIsMobile()
+  const useWebGL =
+    isReady && tier >= 2 && !prefersReducedMotion && !isMobile
 
   useEffect(() => {
     const section = sectionRef.current
