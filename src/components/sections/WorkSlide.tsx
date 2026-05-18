@@ -112,7 +112,6 @@ export const WorkSlide = ({ project, index, total }: WorkSlideProps) => {
       type="button"
       className={slideClassName}
       data-project-id={project.id}
-      role="article"
       aria-label={project.title}
       onPointerEnter={handlePointerEnter}
       onPointerLeave={handlePointerLeave}
@@ -144,7 +143,7 @@ export const WorkSlide = ({ project, index, total }: WorkSlideProps) => {
       <span className={styles.overlay} aria-hidden="true" />
       <span className={styles.counter}>{formatCounter(index, total)}</span>
       <div className={styles.content}>
-        <h2 className={styles.title}>{project.title}</h2>
+        <h3 className={styles.title}>{project.title}</h3>
         <div className={styles.rule} aria-hidden="true" />
         <p className={styles.description}>{project.description}</p>
         <p className={styles.year}>{project.year}</p>

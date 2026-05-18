@@ -7,6 +7,10 @@ import styles from './EmploymentItem.module.css'
 import { EmploymentHighlights } from '@/components/sections/EmploymentHighlights'
 import type { EmploymentEntry } from '@/content/employment'
 import { useEmploymentItemReveal } from '@/hooks/useEmploymentItemReveal'
+import {
+  toEmploymentEndDateTime,
+  toEmploymentStartDateTime,
+} from '@/lib/dateTime'
 
 interface EmploymentItemInteraction {
   isDimmed: boolean
@@ -31,6 +35,11 @@ export const EmploymentItem = ({ entry, interaction }: EmploymentItemProps) => {
     useEmploymentItemReveal()
 
   const hasHighlights = Boolean(entry.highlights?.length)
+  const startDateTime = toEmploymentStartDateTime(entry.startYear)
+  const endDateTime = toEmploymentEndDateTime(entry.endYear)
+  const rangeDateTime = endDateTime
+    ? `${startDateTime}/${endDateTime}`
+    : startDateTime
 
   const articleClassName = [
     styles.article,
@@ -52,9 +61,12 @@ export const EmploymentItem = ({ entry, interaction }: EmploymentItemProps) => {
             {entry.company}
           </h3>
         </div>
-        <span className={styles.years}>
+        <time
+          className={styles.years}
+          dateTime={rangeDateTime}
+        >
           {formatYearRange(entry.startYear, entry.endYear)}
-        </span>
+        </time>
       </header>
 
       <p ref={roleRef} className={styles.role}>

@@ -156,7 +156,7 @@ export const About = () => {
     <section ref={sectionRef} className={sectionClassName} aria-label="About">
       <div ref={pinRef} className={styles.grid}>
         <div className={styles.left}>
-          <Label>About</Label>
+          <Label as="h2">About</Label>
           <AboutText />
         </div>
         <div className={styles.right}>

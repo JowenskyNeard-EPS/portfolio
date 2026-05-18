@@ -1,6 +1,6 @@
 'use client'
 
-import type { RefObject } from 'react'
+import type { KeyboardEvent, RefObject } from 'react'
 
 import styles from './SkillsGraph.module.css'
 
@@ -26,6 +26,9 @@ export interface SkillsGraphViewModel {
   registerNodeRef: (id: string, element: SVGGElement | null) => void
   onNodeEnter: (id: string) => void
   onNodeLeave: () => void
+  onNodeFocus: (id: string) => void
+  onNodeBlur: () => void
+  onNodeKeyDown: (event: KeyboardEvent<SVGGElement>, id: string) => void
   hidden?: {
     node: HiddenSkillNode
     revealed: boolean
@@ -51,6 +54,9 @@ export const SkillsGraphView = ({ model }: SkillsGraphViewProps) => {
     registerNodeRef,
     onNodeEnter,
     onNodeLeave,
+    onNodeFocus,
+    onNodeBlur,
+    onNodeKeyDown,
     hidden,
   } = model
 
@@ -66,6 +72,7 @@ export const SkillsGraphView = ({ model }: SkillsGraphViewProps) => {
       role="img"
       aria-label="Force-directed graph of technical skills grouped by category"
     >
+      <title>Skills force-directed graph</title>
       <g
         className={[
           styles.edges,
@@ -73,6 +80,7 @@ export const SkillsGraphView = ({ model }: SkillsGraphViewProps) => {
         ]
           .filter(Boolean)
           .join(' ')}
+        aria-hidden="true"
       >
         {graph.links.map((link: GraphLink) => {
           const source = nodesById.get(link.source)
@@ -105,6 +113,7 @@ export const SkillsGraphView = ({ model }: SkillsGraphViewProps) => {
           ]
             .filter(Boolean)
             .join(' ')}
+          aria-hidden="true"
         >
           {centroid.label}
         </text>
@@ -123,10 +132,10 @@ export const SkillsGraphView = ({ model }: SkillsGraphViewProps) => {
 
       {graph.nodes.map((node) => {
         const radius = getNodeRadius(node.mastery)
-        const hovered = graph.hoveredId === node.id
+        const isActive = activeId === node.id
         const opacity = getNodeOpacity(node, activeId, graph.activeCategory)
         const showLabel =
-          hovered || shouldShowNodeLabel(radius) || mode === 'static'
+          isActive || shouldShowNodeLabel(radius) || mode === 'static'
 
         return (
           <g
@@ -134,9 +143,15 @@ export const SkillsGraphView = ({ model }: SkillsGraphViewProps) => {
             ref={(element) => registerNodeRef(node.id, element)}
             className={styles.node}
             style={{ opacity }}
-            transform={`translate(${node.x} ${node.y + graph.entryOffset}) scale(${hovered ? 1.2 : 1})`}
+            transform={`translate(${node.x} ${node.y + graph.entryOffset}) scale(${isActive ? 1.2 : 1})`}
+            tabIndex={0}
+            role="button"
+            aria-label={node.name}
             onPointerEnter={() => onNodeEnter(node.id)}
             onPointerLeave={onNodeLeave}
+            onFocus={() => onNodeFocus(node.id)}
+            onBlur={onNodeBlur}
+            onKeyDown={(event) => onNodeKeyDown(event, node.id)}
             onPointerDown={(event) => graph.onNodePointerDown(node.id, event)}
             onPointerUp={graph.onNodePointerUp}
             onClick={() => graph.onNodeClick(node.id)}
@@ -144,7 +159,7 @@ export const SkillsGraphView = ({ model }: SkillsGraphViewProps) => {
             <SkillNode
               skill={node}
               radius={radius}
-              hovered={hovered}
+              hovered={isActive}
               showLabel={showLabel}
             />
           </g>

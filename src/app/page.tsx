@@ -1,5 +1,6 @@
 import dynamic from 'next/dynamic'
 
+import { MainContent } from '@/components/core/MainContent'
 import { Hero } from '@/components/sections/Hero'
 
 const About = dynamic(() =>
@@ -36,7 +37,7 @@ const Contact = dynamic(() =>
 
 export default function Home() {
   return (
-    <main>
+    <MainContent>
       <Hero />
       <About />
       <Work />
@@ -44,6 +45,6 @@ export default function Home() {
       <Employment />
       <Writing />
       <Contact />
-    </main>
+    </MainContent>
   )
 }

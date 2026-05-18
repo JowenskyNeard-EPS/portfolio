@@ -93,13 +93,20 @@ export const Contact = () => {
           </h2>
         </div>
 
-        <div className={styles.emailBlock}>
+        <address className={styles.emailBlock}>
           <a
             ref={emailRef}
             className={styles.email}
             href={`mailto:${personal.email}`}
-            onClick={() => {
+            onClick={(event) => {
+              event.preventDefault()
               void copyEmail()
+            }}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter') {
+                event.preventDefault()
+                void copyEmail()
+              }
             }}
           >
             {personal.email}
@@ -120,7 +127,7 @@ export const Contact = () => {
               </motion.p>
             ) : null}
           </AnimatePresence>
-        </div>
+        </address>
       </div>
 
       <footer className={styles.footer}>

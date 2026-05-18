@@ -54,7 +54,7 @@ export const Writing = () => {
       aria-label="Writing"
     >
       <div ref={labelRef} className={styles.header}>
-        <Label>Writing</Label>
+        <Label as="h2">Writing</Label>
       </div>
 
       <div ref={gridRef} className={styles.grid}>
