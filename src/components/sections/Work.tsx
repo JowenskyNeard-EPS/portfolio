@@ -11,6 +11,7 @@ import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { CURSOR_STATES } from '@/lib/cursor'
 import { Flip, gsap, ScrollTrigger } from '@/lib/gsap'
 import { consumeReverseFlipState } from '@/lib/flipState'
+import { getWorkSlide } from '@/lib/workSlideRefs'
 
 const MOBILE_QUERY = '(max-width: 767px)'
 
@@ -106,9 +107,7 @@ export const Work = () => {
       return undefined
     }
 
-    const slide = section.querySelector<HTMLElement>(
-      `[data-project-id="${payload.projectId}"]`,
-    )
+    const slide = getWorkSlide(payload.projectId)
 
     if (!slide) {
       return undefined

@@ -12,7 +12,8 @@ import { useCursor } from '@/hooks/useCursor'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { CURSOR_STATES } from '@/lib/cursor'
 import { Flip } from '@/lib/gsap'
-import { setForwardFlipState } from '@/lib/flipState'
+import { setFlipState, setSkipNextTransition } from '@/lib/flipState'
+import { registerWorkSlide } from '@/lib/workSlideRefs'
 
 interface WorkSlideProps {
   project: Project
@@ -28,7 +29,7 @@ const formatCounter = (index: number, total: number): string =>
 
 export const WorkSlide = ({ project, index, total }: WorkSlideProps) => {
   const router = useRouter()
-  const slideRef = useRef<HTMLButtonElement>(null)
+  const slideRef = useRef<HTMLButtonElement | null>(null)
   const [isSettled, setIsSettled] = useState(false)
   const { prefersReducedMotion } = useReducedMotion()
   const { setState } = useCursor()
@@ -75,7 +76,8 @@ export const WorkSlide = ({ project, index, total }: WorkSlideProps) => {
     }
 
     const state = Flip.getState(slide)
-    setForwardFlipState(state)
+    setFlipState(state)
+    setSkipNextTransition(true)
 
     Flip.to(state, {
       duration: 0.7,
@@ -99,7 +101,10 @@ export const WorkSlide = ({ project, index, total }: WorkSlideProps) => {
 
   return (
     <button
-      ref={slideRef}
+      ref={(element) => {
+        slideRef.current = element
+        registerWorkSlide(project.id, element)
+      }}
       type="button"
       className={slideClassName}
       data-project-id={project.id}

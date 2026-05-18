@@ -1,18 +1,21 @@
-import { Flip } from 'gsap/Flip'
+import type { Flip } from 'gsap/Flip'
 
-type FlipState = Flip.FlipState
+export type FlipState = Flip.FlipState
 
-let forwardFlipState: FlipState | null = null
+let flipState: FlipState | null = null
 let reverseFlipState: FlipState | null = null
 let reverseProjectId: string | null = null
+let skipNextTransition = false
 
-export const setForwardFlipState = (state: FlipState): void => {
-  forwardFlipState = state
+export const getFlipState = (): FlipState | null => flipState
+
+export const setFlipState = (next: FlipState | null): void => {
+  flipState = next
 }
 
-export const consumeForwardFlipState = (): FlipState | null => {
-  const state = forwardFlipState
-  forwardFlipState = null
+export const consumeFlipState = (): FlipState | null => {
+  const state = flipState
+  flipState = null
   return state
 }
 
@@ -22,6 +25,7 @@ export const setReverseFlipState = (
 ): void => {
   reverseFlipState = state
   reverseProjectId = projectId
+  skipNextTransition = true
 }
 
 export const consumeReverseFlipState = (): {
@@ -42,3 +46,19 @@ export const consumeReverseFlipState = (): {
 
   return payload
 }
+
+export const setSkipNextTransition = (skip = true): void => {
+  skipNextTransition = skip
+}
+
+export const consumeSkipNextTransition = (): boolean => {
+  const skip = skipNextTransition
+  skipNextTransition = false
+  return skip
+}
+
+/** @deprecated Use setFlipState */
+export const setForwardFlipState = setFlipState
+
+/** @deprecated Use consumeFlipState */
+export const consumeForwardFlipState = consumeFlipState
