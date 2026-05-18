@@ -1,4 +1,3 @@
-import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import dynamic from 'next/dynamic'
 
@@ -30,9 +29,7 @@ const EasterEggs = dynamic(
   { ssr: false },
 )
 
-export const metadata: Metadata = {
-  title: 'Portfolio',
-}
+export { baseMetadata as metadata } from '@/lib/metadata'
 
 export default function RootLayout({
   children,
