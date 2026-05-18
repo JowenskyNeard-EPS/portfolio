@@ -4,6 +4,7 @@ import { useMemo, useRef } from 'react'
 
 import styles from './LogoMark.module.css'
 
+import { BrandMark } from '@/components/core/BrandMark'
 import { personal } from '@/content/personal'
 import { useLogoHold } from '@/hooks/useLogoHold'
 import { Z } from '@/lib/zIndex'
@@ -27,20 +28,22 @@ export const LogoMark = () => {
       onPointerLeave={onPointerLeave}
       onPointerCancel={onPointerLeave}
     >
-      {letters.map((letter, index) => (
-        <span
-          key={`${letter}-${index}`}
-          ref={(element) => {
-            if (element) {
-              lettersRef.current[index] = element
-            }
-          }}
-          className={styles.letter}
-          aria-hidden="true"
-        >
-          {letter}
-        </span>
-      ))}
+      <BrandMark className={styles.markSvg} />
+      <span className={styles.letters} aria-hidden="true">
+        {letters.map((letter, index) => (
+          <span
+            key={`${letter}-${index}`}
+            ref={(element) => {
+              if (element) {
+                lettersRef.current[index] = element
+              }
+            }}
+            className={styles.letter}
+          >
+            {letter}
+          </span>
+        ))}
+      </span>
     </a>
   )
 }

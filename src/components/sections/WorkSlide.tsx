@@ -131,7 +131,7 @@ export const WorkSlide = ({ project, index, total }: WorkSlideProps) => {
         <Image
           className={styles.visual}
           src={project.visual}
-          alt=""
+          alt={project.title}
           fill
           priority={index === 0}
           loading={index === 0 ? undefined : 'lazy'}

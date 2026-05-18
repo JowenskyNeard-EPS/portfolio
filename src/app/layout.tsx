@@ -1,4 +1,3 @@
-import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import dynamic from 'next/dynamic'
 
@@ -19,6 +18,7 @@ const Cursor = dynamic(
   { ssr: false },
 )
 
+import { JsonLd } from '@/components/core/JsonLd'
 import { PageTransition } from '@/components/core/PageTransition'
 import { SkipLink } from '@/components/core/SkipLink'
 
@@ -30,9 +30,7 @@ const EasterEggs = dynamic(
   { ssr: false },
 )
 
-export const metadata: Metadata = {
-  title: 'Portfolio',
-}
+export { baseMetadata as metadata } from '@/lib/metadata'
 
 export default function RootLayout({
   children,
@@ -42,6 +40,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={fontVariables}>
       <body className="type-body">
+        <JsonLd />
         <SkipLink />
         <ReducedMotionProvider>
           <CursorProvider>

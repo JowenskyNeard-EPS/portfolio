@@ -84,7 +84,7 @@ export const WorkDetail = ({ project }: WorkDetailProps) => {
           <Image
             className={styles.visual}
             src={project.visual}
-            alt=""
+            alt={project.title}
             fill
             priority
             placeholder="blur"
