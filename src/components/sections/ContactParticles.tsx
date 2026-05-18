@@ -69,7 +69,7 @@ export const ContactParticles = () => {
     }
 
     resize()
-    window.addEventListener('resize', resize)
+    window.addEventListener('resize', resize, { passive: true })
 
     let frameId = 0
 
