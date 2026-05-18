@@ -5,6 +5,8 @@ import type { RefObject } from 'react'
 import styles from './SkillsGraph.module.css'
 
 import { SkillNode } from '@/components/sections/SkillNode'
+import { SkillsHiddenNodeView } from '@/components/sections/SkillsHiddenNode'
+import type { HiddenSkillNode } from '@/hooks/useSkillsHiddenNode'
 import type { SkillsGraphState } from '@/hooks/useSkillsForceGraph'
 import {
   getNodeOpacity,
@@ -24,6 +26,14 @@ export interface SkillsGraphViewModel {
   registerNodeRef: (id: string, element: SVGGElement | null) => void
   onNodeEnter: (id: string) => void
   onNodeLeave: () => void
+  hidden?: {
+    node: HiddenSkillNode
+    revealed: boolean
+    registerRef: (element: SVGGElement | null) => void
+    onPointerMove: (x: number, y: number) => void
+    onEnter: () => void
+    onLeave: () => void
+  }
 }
 
 interface SkillsGraphViewProps {
@@ -41,6 +51,7 @@ export const SkillsGraphView = ({ model }: SkillsGraphViewProps) => {
     registerNodeRef,
     onNodeEnter,
     onNodeLeave,
+    hidden,
   } = model
 
   const activeId = graph.hoveredId ?? graph.selectedId
@@ -98,6 +109,17 @@ export const SkillsGraphView = ({ model }: SkillsGraphViewProps) => {
           {centroid.label}
         </text>
       ))}
+
+      {hidden?.revealed ? (
+        <SkillsHiddenNodeView
+          node={hidden.node}
+          entryOffset={graph.entryOffset}
+          registerRef={hidden.registerRef}
+          onPointerMove={hidden.onPointerMove}
+          onEnter={hidden.onEnter}
+          onLeave={hidden.onLeave}
+        />
+      ) : null}
 
       {graph.nodes.map((node) => {
         const radius = getNodeRadius(node.mastery)

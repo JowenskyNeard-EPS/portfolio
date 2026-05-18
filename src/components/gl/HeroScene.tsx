@@ -1,10 +1,15 @@
 'use client'
 
 import { useFrame, useThree } from '@react-three/fiber'
-import { useEffect, useMemo, useRef, type RefObject } from 'react'
+import { useEffect, useMemo, useRef, useSyncExternalStore, type RefObject } from 'react'
 import * as THREE from 'three'
 
 import { useMousePosition } from '@/hooks/useMousePosition'
+import {
+  getHeroFormation,
+  getHeroShapeMode,
+  subscribeHeroFormation,
+} from '@/lib/heroFormation'
 import { getShaderSource } from '@/lib/shaderSource'
 
 import noiseGlsl from '@/shaders/noise.glsl?raw'
@@ -23,6 +28,18 @@ export const HeroScene = ({ progressRef }: HeroSceneProps) => {
   const targetMouse = useRef(new THREE.Vector2(0.5, 0.5))
   const { viewport, size } = useThree()
 
+  const formation = useSyncExternalStore(
+    subscribeHeroFormation,
+    getHeroFormation,
+    () => 0,
+  )
+
+  const shapeMode = useSyncExternalStore(
+    subscribeHeroFormation,
+    getHeroShapeMode,
+    () => 0,
+  )
+
   const vertexShader = useMemo(
     () => getShaderSource(vertexGlsl),
     [],
@@ -37,6 +54,8 @@ export const HeroScene = ({ progressRef }: HeroSceneProps) => {
     () => ({
       uTime: { value: 0 },
       uProgress: { value: 0 },
+      uFormation: { value: 0 },
+      uShapeMode: { value: 0 },
       uMouse: { value: new THREE.Vector2(0.5, 0.5) },
       uResolution: { value: new THREE.Vector2(size.width, size.height) },
     }),
@@ -58,6 +77,8 @@ export const HeroScene = ({ progressRef }: HeroSceneProps) => {
 
     material.uniforms.uTime.value = clock.getElapsedTime()
     material.uniforms.uProgress.value = progressRef.current
+    material.uniforms.uFormation.value = formation
+    material.uniforms.uShapeMode.value = shapeMode
     material.uniforms.uMouse.value.copy(targetMouse.current)
     material.uniforms.uResolution.value.set(size.width, size.height)
   })

@@ -22,4 +22,8 @@
     line-height: var(--leading-body);
     letter-spacing: var(--tracking-ui);
   }
+
+  html[data-inverted='true'] {
+    filter: invert(1) hue-rotate(180deg);
+  }
 }

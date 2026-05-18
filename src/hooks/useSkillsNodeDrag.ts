@@ -16,6 +16,7 @@ interface UseSkillsNodeDragOptions {
   svgRef: RefObject<SVGSVGElement | null>
   nodesRef: RefObject<GraphNode[] | null>
   simulationRef: RefObject<Simulation<GraphNode, undefined> | null>
+  onDragMove?: (x: number, y: number) => void
 }
 
 export const useSkillsNodeDrag = ({
@@ -23,6 +24,7 @@ export const useSkillsNodeDrag = ({
   svgRef,
   nodesRef,
   simulationRef,
+  onDragMove,
 }: UseSkillsNodeDragOptions) => {
   const dragIdRef = useRef<string | null>(null)
 
@@ -100,6 +102,7 @@ export const useSkillsNodeDrag = ({
 
       node.fx = transformed.x
       node.fy = transformed.y
+      onDragMove?.(transformed.x, transformed.y)
       simulationRef.current?.alpha(0.3).restart()
     }
 
@@ -110,7 +113,7 @@ export const useSkillsNodeDrag = ({
       window.removeEventListener('pointermove', handlePointerMove)
       window.removeEventListener('pointerup', onNodePointerUp)
     }
-  }, [enabled, nodesRef, onNodePointerUp, simulationRef, svgRef])
+  }, [enabled, nodesRef, onDragMove, onNodePointerUp, simulationRef, svgRef])
 
   return { onNodePointerDown, onNodePointerUp }
 }

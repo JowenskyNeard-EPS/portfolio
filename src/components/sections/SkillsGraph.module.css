@@ -41,3 +41,7 @@
 .categoryVisible {
   opacity: 0.4;
 }
+
+.hiddenNode {
+  opacity: 1;
+}

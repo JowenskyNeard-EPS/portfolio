@@ -10,6 +10,7 @@ interface TooltipProps {
   skill: Skill | null
   anchor: DOMRect | null
   visible: boolean
+  note?: string
 }
 
 interface TooltipPosition {
@@ -19,7 +20,7 @@ interface TooltipPosition {
 
 const TOOLTIP_GAP = 12
 
-export const Tooltip = ({ skill, anchor, visible }: TooltipProps) => {
+export const Tooltip = ({ skill, anchor, visible, note }: TooltipProps) => {
   const tooltipRef = useRef<HTMLDivElement>(null)
   const [position, setPosition] = useState<TooltipPosition>({ top: 0, left: 0 })
 
@@ -76,9 +77,13 @@ export const Tooltip = ({ skill, anchor, visible }: TooltipProps) => {
       aria-hidden={!visible}
     >
       <p className={styles.name}>{skill.name}</p>
-      <p className={styles.meta}>
-        {skill.years} {skill.years === 1 ? 'year' : 'years'} · {skill.context}
-      </p>
+      {note ? (
+        <p className={styles.meta}>{note}</p>
+      ) : (
+        <p className={styles.meta}>
+          {skill.years} {skill.years === 1 ? 'year' : 'years'} · {skill.context}
+        </p>
+      )}
     </div>
   )
 }
