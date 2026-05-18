@@ -9,6 +9,7 @@ import { HeroScrollIndicator } from '@/components/sections/HeroScrollIndicator'
 import { personal } from '@/content/personal'
 import { useCursor } from '@/hooks/useCursor'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
+import { useSectionEnterSound } from '@/hooks/useSectionEnterSound'
 import { gsap } from '@/lib/gsap'
 
 export const Hero = () => {
@@ -20,6 +21,8 @@ export const Hero = () => {
   const indicatorRef = useRef<HTMLDivElement>(null)
   const { prefersReducedMotion } = useReducedMotion()
   const { setState } = useCursor()
+
+  useSectionEnterSound(sectionRef)
 
   useEffect(() => {
     setState('hero')

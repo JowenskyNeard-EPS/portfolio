@@ -1,0 +1,25 @@
+.toggle {
+  position: fixed;
+  top: var(--space-8);
+  right: var(--space-8);
+  z-index: 20;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: var(--tracking-mono);
+  color: var(--color-mist);
+  cursor: none;
+  transition: color var(--duration-micro) var(--ease-enter);
+}
+
+.toggle:hover,
+.toggle:focus-visible {
+  color: var(--color-paper);
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 4px;
+}

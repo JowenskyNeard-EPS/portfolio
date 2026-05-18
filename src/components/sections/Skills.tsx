@@ -9,6 +9,7 @@ import { Label } from '@/components/ui/Label'
 import { skills } from '@/content/skills'
 import { useCoarsePointer } from '@/hooks/useCoarsePointer'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
+import { useSectionEnterSound } from '@/hooks/useSectionEnterSound'
 
 const MOBILE_QUERY = '(max-width: 767px)'
 
@@ -20,6 +21,8 @@ export const Skills = () => {
 
   const isStatic = prefersReducedMotion || isCoarsePointer || isMobile
   const mode = isStatic ? 'static' : 'interactive'
+
+  useSectionEnterSound(sectionRef)
 
   useEffect(() => {
     const mediaQuery = window.matchMedia(MOBILE_QUERY)

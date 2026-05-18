@@ -10,6 +10,8 @@ import { personal } from '@/content/personal'
 import { useContactCopy } from '@/hooks/useContactCopy'
 import { useContactReveal } from '@/hooks/useContactReveal'
 import { useCursor } from '@/hooks/useCursor'
+import { useSectionEnterSound } from '@/hooks/useSectionEnterSound'
+import { useSound } from '@/hooks/useSound'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { CURSOR_STATES } from '@/lib/cursor'
 
@@ -31,7 +33,10 @@ export const Contact = () => {
   const { setState } = useCursor()
   const { prefersReducedMotion } = useReducedMotion()
   const [particlesActive, setParticlesActive] = useState(false)
-  const { copied, copyEmail } = useContactCopy(personal.email)
+  const { playSound } = useSound()
+  const { copied, copyEmail } = useContactCopy(personal.email, () => {
+    playSound('contact:copy')
+  })
 
   const handleRevealComplete = useCallback(() => {
     if (!prefersReducedMotion) {
@@ -46,6 +51,8 @@ export const Contact = () => {
     signalRef,
     socialRef,
   } = useContactReveal({ onRevealComplete: handleRevealComplete })
+
+  useSectionEnterSound(sectionRef)
 
   useEffect(() => {
     setState(CURSOR_STATES.contact)

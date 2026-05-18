@@ -4,7 +4,10 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 
 const COPIED_VISIBLE_MS = 1200
 
-export const useContactCopy = (email: string) => {
+export const useContactCopy = (
+  email: string,
+  onSuccess?: () => void,
+) => {
   const [copied, setCopied] = useState(false)
   const timeoutRef = useRef<number | null>(null)
 
@@ -20,6 +23,7 @@ export const useContactCopy = (email: string) => {
       try {
         await navigator.clipboard.writeText(email)
         setCopied(true)
+        onSuccess?.()
         clearCopiedTimer()
         timeoutRef.current = window.setTimeout(() => {
           setCopied(false)
@@ -28,7 +32,7 @@ export const useContactCopy = (email: string) => {
         setCopied(false)
       }
     },
-    [clearCopiedTimer, email],
+    [clearCopiedTimer, email, onSuccess],
   )
 
   useEffect(() => {

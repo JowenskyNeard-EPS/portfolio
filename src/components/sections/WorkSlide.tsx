@@ -10,6 +10,7 @@ import { Tag } from '@/components/ui/Tag'
 import type { Project } from '@/content/work'
 import { useCursor } from '@/hooks/useCursor'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
+import { useSound } from '@/hooks/useSound'
 import { CURSOR_STATES } from '@/lib/cursor'
 import { Flip } from '@/lib/gsap'
 import { setFlipState, setSkipNextTransition } from '@/lib/flipState'
@@ -33,6 +34,7 @@ export const WorkSlide = ({ project, index, total }: WorkSlideProps) => {
   const [isSettled, setIsSettled] = useState(false)
   const { prefersReducedMotion } = useReducedMotion()
   const { setState } = useCursor()
+  const { playSound } = useSound()
 
   useEffect(() => {
     const slide = slideRef.current
@@ -58,6 +60,7 @@ export const WorkSlide = ({ project, index, total }: WorkSlideProps) => {
 
   const handlePointerEnter = (): void => {
     setState(CURSOR_STATES.project)
+    playSound('project:hover')
   }
 
   const handlePointerLeave = (): void => {

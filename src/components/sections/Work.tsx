@@ -8,6 +8,7 @@ import { WorkSlide } from '@/components/sections/WorkSlide'
 import { projects } from '@/content/work'
 import { useCursor } from '@/hooks/useCursor'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
+import { useSectionEnterSound } from '@/hooks/useSectionEnterSound'
 import { CURSOR_STATES } from '@/lib/cursor'
 import { Flip, gsap, ScrollTrigger } from '@/lib/gsap'
 import { consumeReverseFlipState } from '@/lib/flipState'
@@ -25,6 +26,8 @@ export const Work = () => {
   const [isMobile, setIsMobile] = useState(false)
   const { prefersReducedMotion } = useReducedMotion()
   const { setState } = useCursor()
+
+  useSectionEnterSound(sectionRef)
 
   useEffect(() => {
     setState(CURSOR_STATES.default)

@@ -4,6 +4,8 @@ import dynamic from 'next/dynamic'
 
 import { PageTransition } from '@/components/core/PageTransition'
 import { ReducedMotionProvider } from '@/components/core/ReducedMotionProvider'
+import { SoundProvider } from '@/components/core/SoundProvider'
+import { SoundToggle } from '@/components/core/SoundToggle'
 import { SmoothScroll } from '@/components/core/SmoothScroll'
 import { CursorProvider } from '@/components/core/CursorProvider'
 import { fontVariables } from '@/lib/fonts'
@@ -33,7 +35,10 @@ export default function RootLayout({
         <ReducedMotionProvider>
           <CursorProvider>
             <SmoothScroll>
-              <PageTransition>{children}</PageTransition>
+              <SoundProvider>
+                <PageTransition>{children}</PageTransition>
+                <SoundToggle />
+              </SoundProvider>
               <Cursor />
             </SmoothScroll>
           </CursorProvider>
