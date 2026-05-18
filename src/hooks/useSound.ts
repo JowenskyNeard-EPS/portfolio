@@ -5,7 +5,7 @@ import { useContext } from 'react'
 import {
   SoundContext,
   type SoundContextValue,
-} from '@/components/core/SoundProvider'
+} from '@/components/core/sound/SoundProvider'
 
 export const useSound = (): SoundContextValue => {
   const context = useContext(SoundContext)

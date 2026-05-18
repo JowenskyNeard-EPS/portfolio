@@ -9,8 +9,8 @@ import {
   getHeroFormation,
   getHeroShapeMode,
   subscribeHeroFormation,
-} from '@/lib/heroFormation'
-import { getShaderSource } from '@/lib/shaderSource'
+} from '@/components/sections/hero/heroFormation'
+import { getShaderSource } from '@/components/gl/shaderSource'
 
 import noiseGlsl from '@/shaders/noise.glsl?raw'
 import fragmentGlsl from '@/shaders/hero.frag.glsl?raw'

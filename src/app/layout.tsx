@@ -2,29 +2,29 @@ import type { ReactNode } from 'react'
 import dynamic from 'next/dynamic'
 
 import { ReducedMotionProvider } from '@/components/core/ReducedMotionProvider'
-import { SoundProvider } from '@/components/core/SoundProvider'
-import { SoundToggle } from '@/components/core/SoundToggle'
+import { SoundProvider } from '@/components/core/sound/SoundProvider'
+import { SoundToggle } from '@/components/core/sound/SoundToggle'
 import { SmoothScroll } from '@/components/core/SmoothScroll'
-import { CursorProvider } from '@/components/core/CursorProvider'
+import { CursorProvider } from '@/components/core/cursor/CursorProvider'
 import { fontVariables } from '@/lib/fonts'
 
 import './globals.css'
 
 const Cursor = dynamic(
   () =>
-    import('@/components/core/Cursor').then((module) => ({
+    import('@/components/core/cursor/Cursor').then((module) => ({
       default: module.Cursor,
     })),
   { ssr: false },
 )
 
 import { JsonLd } from '@/components/core/JsonLd'
-import { PageTransition } from '@/components/core/PageTransition'
-import { SkipLink } from '@/components/core/SkipLink'
+import { PageTransition } from '@/components/core/transition/PageTransition'
+import { SkipLink } from '@/components/core/layout/SkipLink'
 
 const EasterEggs = dynamic(
   () =>
-    import('@/components/core/EasterEggs').then((mod) => ({
+    import('@/components/core/easter-eggs/EasterEggs').then((mod) => ({
       default: mod.EasterEggs,
     })),
   { ssr: false },
