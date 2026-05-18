@@ -63,6 +63,7 @@ export const WritingCard = ({
       <button
         type="button"
         className={styles.article}
+        aria-label={`${entry.title}, ${entry.tag}`}
         onPointerEnter={() => {
           interaction.onHover(entry.id)
           onDraftPointerEnter()
@@ -84,7 +85,9 @@ export const WritingCard = ({
         }}
       >
         <h3 className={styles.title}>{entry.title}</h3>
-        <span className={styles.date}>{entry.date}</span>
+        <time className={styles.date} dateTime={entry.dateTime}>
+          {entry.date}
+        </time>
 
         <motion.div
           className={styles.excerptWrap}
@@ -97,7 +100,7 @@ export const WritingCard = ({
         </motion.div>
 
         {hasDraft && entry.draft ? (
-          <p className={draftClassName} aria-hidden="true">
+          <p className={draftClassName} aria-hidden={!showDraft}>
             {entry.draft}
           </p>
         ) : null}

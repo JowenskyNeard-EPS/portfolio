@@ -53,6 +53,7 @@ export const WritingFeatured = ({
     <button
       type="button"
       className={articleClassName}
+      aria-label={`${entry.title}, ${entry.tag}`}
       onPointerEnter={() => {
         interaction.onHover(entry.id)
         onDraftPointerEnter()
@@ -85,13 +86,15 @@ export const WritingFeatured = ({
       <p className={styles.excerpt}>{entry.excerpt}</p>
 
       {hasDraft && entry.draft ? (
-        <p className={draftClassName} aria-hidden="true">
+        <p className={draftClassName} aria-hidden={!showDraft}>
           {entry.draft}
         </p>
       ) : null}
 
       <div className={styles.meta}>
-        <Label>{entry.date}</Label>
+        <Label>
+          <time dateTime={entry.dateTime}>{entry.date}</time>
+        </Label>
         <Label>{entry.tag}</Label>
       </div>
     </button>
