@@ -1,6 +1,7 @@
 import styles from './SkillNode.module.css'
 
 import type { Skill } from '@/content/skills'
+import { getNodeLabelY } from '@/components/sections/skills/skills-graph'
 
 interface SkillNodeProps {
   skill: Skill
@@ -17,9 +18,11 @@ export const SkillNode = ({
   showLabel,
   signal = false,
 }: SkillNodeProps) => {
+  const isSignal = signal || skill.mastery >= 5
+
   const circleClassName = [
     styles.circle,
-    signal || skill.mastery >= 5 ? styles.signal : '',
+    isSignal ? styles.signal : '',
     hovered ? styles.hovered : '',
   ]
     .filter(Boolean)
@@ -27,9 +30,11 @@ export const SkillNode = ({
 
   return (
     <>
-      <circle className={circleClassName} r={radius} />
+      <g transform={hovered ? 'scale(1.2)' : undefined}>
+        <circle className={circleClassName} r={radius} />
+      </g>
       {showLabel ? (
-        <text className={styles.label} y={4}>
+        <text className={styles.label} y={getNodeLabelY(radius)}>
           {skill.name}
         </text>
       ) : null}

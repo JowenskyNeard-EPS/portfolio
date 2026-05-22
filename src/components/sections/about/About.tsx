@@ -60,7 +60,7 @@ export const About = () => {
 
       ScrollTrigger.create({
         trigger: section,
-        start: 'top 80%',
+        start: 'top bottom',
         onEnter: () => {
           window.dispatchEvent(new CustomEvent('hero:fadeout'))
           warmBackground.restart()
@@ -94,12 +94,17 @@ export const About = () => {
           )
         })
       } else {
-        ScrollTrigger.create({
+        const pinScroll = {
           trigger: section,
-          start: 'top 80%',
-          end: 'bottom 20%',
-          pin,
-          pinSpacing: true,
+          start: 'top top',
+          end: '+=150%',
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+        } as const
+
+        ScrollTrigger.create({
+          ...pinScroll,
+          pin: true,
         })
 
         gsap.fromTo(
@@ -110,9 +115,7 @@ export const About = () => {
             ease: 'power3.out',
             stagger: 0.15,
             scrollTrigger: {
-              trigger: section,
-              start: 'top 70%',
-              end: 'bottom 30%',
+              ...pinScroll,
               scrub: 1,
             },
           },

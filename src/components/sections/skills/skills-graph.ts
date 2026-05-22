@@ -30,16 +30,25 @@ export interface GraphLink {
   target: string
 }
 
-const MIN_RADIUS = 8
-const MAX_RADIUS = 40
+const MIN_RADIUS = 12
+const MAX_RADIUS = 56
+const RADIUS_PER_MASTERY = 11
 
 export const getNodeRadius = (mastery: number): number =>
-  Math.min(MAX_RADIUS, Math.max(MIN_RADIUS, mastery * 8))
+  Math.min(MAX_RADIUS, Math.max(MIN_RADIUS, mastery * RADIUS_PER_MASTERY))
 
-export const getCollideRadius = (mastery: number): number =>
-  getNodeRadius(mastery) + 8
+export const NODE_LABEL_GAP = 10
 
-export const shouldShowNodeLabel = (radius: number): boolean => radius >= 20
+export const getNodeLabelY = (radius: number): number => radius + NODE_LABEL_GAP
+
+export const getCollideRadius = (mastery: number): number => {
+  const radius = getNodeRadius(mastery)
+  const labelPadding = shouldShowNodeLabel(radius) ? 28 : 14
+
+  return radius + labelPadding
+}
+
+export const shouldShowNodeLabel = (radius: number): boolean => radius >= 24
 
 export const getCategoryAnchor = (
   category: SkillCategory,
@@ -87,8 +96,8 @@ export const createGraphNodes = (
 
     return {
       ...skill,
-      x: anchor.x + Math.cos(angle) * 24,
-      y: anchor.y + Math.sin(angle) * 24,
+      x: anchor.x + Math.cos(angle) * 32,
+      y: anchor.y + Math.sin(angle) * 32,
     }
   })
 

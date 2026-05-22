@@ -18,7 +18,7 @@ interface SkillsGraphProps {
   sectionRef: React.RefObject<HTMLElement | null>
 }
 
-const GRAPH_MIN_HEIGHT = 520
+const GRAPH_MIN_HEIGHT = 640
 
 export const SkillsGraph = ({ mode, sectionRef }: SkillsGraphProps) => {
   const containerRef = useRef<HTMLDivElement>(null)

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 
 import styles from './Hero.module.css'
 
@@ -11,6 +11,8 @@ import { useCursor } from '@/hooks/useCursor'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { useSectionEnterSound } from '@/components/core/sound/useSectionEnterSound'
 import { gsap } from '@/lib/gsap'
+
+const HERO_REVEAL_FALLBACK_MS = 3200
 
 export const Hero = () => {
   const sectionRef = useRef<HTMLElement>(null)
@@ -54,7 +56,7 @@ export const Hero = () => {
     }
   }, [prefersReducedMotion])
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const section = sectionRef.current
     const headline = headlineRef.current
     const tagline = taglineRef.current
@@ -71,6 +73,7 @@ export const Hero = () => {
     }
 
     const progress = { value: 0 }
+    const revealTargets = [headline, tagline, indicator]
 
     const ctx = gsap.context(() => {
       gsap.to(progress, {
@@ -83,36 +86,52 @@ export const Hero = () => {
         },
       })
 
-      gsap.set(headline, { opacity: 0 })
-      gsap.set(tagline, { opacity: 0 })
-      gsap.set(indicator, { opacity: 0, scale: 1 })
+      gsap.fromTo(
+        headline,
+        { opacity: 0 },
+        {
+          opacity: 1,
+          duration: 0.2,
+          delay: 1.2,
+          ease: 'power2.out',
+          immediateRender: false,
+        },
+      )
 
-      gsap.to(headline, {
-        opacity: 1,
-        duration: 0.2,
-        delay: 1.2,
-        ease: 'power2.out',
-      })
+      gsap.fromTo(
+        tagline,
+        { opacity: 0 },
+        {
+          opacity: 1,
+          duration: 0.6,
+          delay: 1.8,
+          ease: 'power2.out',
+          immediateRender: false,
+        },
+      )
 
-      gsap.to(tagline, {
-        opacity: 1,
-        duration: 0.6,
-        delay: 1.8,
-        ease: 'power2.out',
-      })
-
-      gsap.to(indicator, {
-        opacity: 1,
-        scale: 1.2,
-        duration: 0.35,
-        delay: 2.4,
-        yoyo: true,
-        repeat: 1,
-        ease: 'power2.inOut',
-      })
+      gsap.fromTo(
+        indicator,
+        { opacity: 0, scale: 1 },
+        {
+          opacity: 1,
+          scale: 1.2,
+          duration: 0.35,
+          delay: 2.4,
+          yoyo: true,
+          repeat: 1,
+          ease: 'power2.inOut',
+          immediateRender: false,
+        },
+      )
     }, section)
 
+    const revealFallback = window.setTimeout(() => {
+      gsap.set(revealTargets, { opacity: 1, scale: 1 })
+    }, HERO_REVEAL_FALLBACK_MS)
+
     return () => {
+      window.clearTimeout(revealFallback)
       ctx.revert()
     }
   }, [prefersReducedMotion])

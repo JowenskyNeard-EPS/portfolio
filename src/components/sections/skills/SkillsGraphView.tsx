@@ -106,7 +106,7 @@ export const SkillsGraphView = ({ model }: SkillsGraphViewProps) => {
         <text
           key={centroid.label}
           x={centroid.x}
-          y={centroid.y + graph.entryOffset - 28}
+          y={centroid.y + graph.entryOffset - 36}
           className={[
             styles.categoryLabel,
             graph.labelsVisible ? styles.categoryVisible : '',
@@ -143,7 +143,7 @@ export const SkillsGraphView = ({ model }: SkillsGraphViewProps) => {
             ref={(element) => registerNodeRef(node.id, element)}
             className={styles.node}
             style={{ opacity }}
-            transform={`translate(${node.x} ${node.y + graph.entryOffset}) scale(${isActive ? 1.2 : 1})`}
+            transform={`translate(${node.x} ${node.y + graph.entryOffset})`}
             tabIndex={0}
             role="button"
             aria-label={node.name}

@@ -9,17 +9,23 @@
 
 .signal {
   fill: var(--color-signal);
+  stroke: var(--color-on-signal);
 }
 
 .hovered {
   stroke: var(--color-signal);
 }
 
+.signal.hovered {
+  stroke: var(--color-on-signal);
+}
+
 .label {
   font-family: var(--font-mono);
-  font-size: var(--text-label);
+  font-size: var(--text-mono);
   letter-spacing: var(--tracking-mono);
   fill: var(--color-text);
   text-anchor: middle;
+  dominant-baseline: hanging;
   pointer-events: none;
 }

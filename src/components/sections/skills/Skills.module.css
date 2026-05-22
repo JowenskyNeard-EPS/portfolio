@@ -1,13 +1,23 @@
 .section {
   position: relative;
+  display: flex;
   min-height: 100dvh;
+  flex-direction: column;
   padding: var(--margin);
   padding-block: var(--space-32);
   background-color: var(--color-void);
 }
 
 .header {
-  margin-bottom: var(--space-12);
+  flex-shrink: 0;
+  margin-bottom: var(--space-8);
+}
+
+.graph {
+  flex: 1 1 auto;
+  min-height: clamp(560px, calc(100dvh - 12rem), 880px);
+  display: flex;
+  flex-direction: column;
 }
 
 .static .header {

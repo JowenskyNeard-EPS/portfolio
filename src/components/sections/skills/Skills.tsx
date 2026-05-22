@@ -44,7 +44,9 @@ export const Skills = () => {
       {isMobile ? (
         <SkillsMobileGraph />
       ) : (
-        <SkillsGraph mode={mode} sectionRef={sectionRef} />
+        <div className={styles.graph}>
+          <SkillsGraph mode={mode} sectionRef={sectionRef} />
+        </div>
       )}
 
       <ul className={styles.srOnly} aria-label="Skills list">

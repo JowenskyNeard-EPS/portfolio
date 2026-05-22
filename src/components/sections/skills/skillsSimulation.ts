@@ -33,12 +33,12 @@ export const createSkillsSimulation = (
   const links = createSkillLinks(skills)
 
   const simulation = forceSimulation<GraphNode>(nodes)
-    .force('charge', forceManyBody<GraphNode>().strength(-80))
+    .force('charge', forceManyBody<GraphNode>().strength(-110))
     .force(
       'link',
       forceLink<GraphNode, GraphLink>(links)
         .id((node) => node.id)
-        .distance(60),
+        .distance(78),
     )
     .force('center', forceCenter(width / 2, height / 2))
     .force(

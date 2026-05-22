@@ -1,7 +1,7 @@
 'use client'
 
 import { AnimatePresence, motion } from 'framer-motion'
-import type { ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 
 import styles from './PageTransition.module.css'
 
@@ -33,6 +33,15 @@ export const PageTransition = ({ children }: PageTransitionProps) => {
     ? reducedPageVariants
     : pageVariants
 
+  const isFirstPaint = useRef(true)
+
+  useEffect(() => {
+    isFirstPaint.current = false
+  }, [])
+
+  const pageInitial =
+    isFirstPaint.current || enterWithoutMotion ? false : 'initial'
+
   const showCurtain =
     !prefersReducedMotion &&
     (curtainPhase === 'cover' || curtainPhase === 'reveal')
@@ -54,7 +63,7 @@ export const PageTransition = ({ children }: PageTransitionProps) => {
         <motion.div
           key={pathname}
           variants={pageMotionVariants}
-          initial={enterWithoutMotion ? false : 'initial'}
+          initial={pageInitial}
           animate="animate"
           exit="exit"
         >

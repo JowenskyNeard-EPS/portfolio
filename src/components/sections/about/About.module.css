@@ -1,6 +1,6 @@
 .section {
   position: relative;
-  min-height: 250vh;
+  min-height: 100dvh;
   background-color: var(--color-void);
 }
 
