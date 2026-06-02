@@ -15,7 +15,6 @@ import {
   disposeSoundEngine,
   ensureSoundEngine,
   fadeSoundMaster,
-  isMobileDevice,
   playSoundEvent,
   readSoundPreference,
   writeSoundPreference,
@@ -47,11 +46,13 @@ export const SoundProvider = ({ children }: SoundProviderProps) => {
   }, [])
 
   const startEngine = useCallback(async (): Promise<void> => {
-    if (isMobileDevice()) {
-      await ensureSoundEngine()
+    await ensureSoundEngine()
+
+    const Tone = await import('tone')
+    if (Tone.getContext().state !== 'running') {
+      await Tone.start()
     }
 
-    await ensureSoundEngine()
     await fadeSoundMaster(1)
     setEngineReady(true)
   }, [])

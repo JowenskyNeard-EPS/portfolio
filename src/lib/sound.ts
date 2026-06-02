@@ -67,7 +67,7 @@ const createEngine = async (): Promise<SoundEngine> => {
     envelope: { attack: 2, decay: 1, sustain: 0.5, release: 4 },
   }).connect(ambientBus)
 
-  const interactionBus = new Tone.Gain(0).connect(master)
+  const interactionBus = new Tone.Gain(1).connect(master)
 
   const sectionChord = new Tone.PolySynth(Tone.Synth, {
     oscillator: { type: 'sine' },
