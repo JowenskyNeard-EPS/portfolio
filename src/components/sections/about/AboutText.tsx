@@ -8,9 +8,7 @@ import { useReducedMotion } from '@/hooks/useReducedMotion'
 export const AboutText = () => {
   const { prefersReducedMotion } = useReducedMotion()
 
-  const fragments = personal.about.fragments.map((fragment) =>
-    fragment.replace('[Company]', personal.about.company),
-  )
+  const fragments = personal.about.fragments
 
   return (
     <div className={styles.fragments}>

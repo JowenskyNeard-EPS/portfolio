@@ -23,6 +23,7 @@ import {
 
 export interface SoundContextValue {
   soundEnabled: boolean
+  engineReady: boolean
   toggleSound: () => Promise<void>
   playSound: (event: SoundEvent) => void
 }
@@ -133,10 +134,11 @@ export const SoundProvider = ({ children }: SoundProviderProps) => {
   const value = useMemo<SoundContextValue>(
     () => ({
       soundEnabled,
+      engineReady,
       toggleSound,
       playSound,
     }),
-    [playSound, soundEnabled, toggleSound],
+    [engineReady, playSound, soundEnabled, toggleSound],
   )
 
   return (

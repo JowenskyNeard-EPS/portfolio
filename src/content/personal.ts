@@ -3,9 +3,9 @@ export const personal = {
   title: 'Software Engineer',
   domain: 'jowenskyneard.com',
   initials: 'JN',
-  tagline: 'I build things that feel inevitable.',
+  tagline: 'Quietly obsessed with how things work.',
   description:
-    'Software engineer building things that feel inevitable.',
+    'Software engineer quietly obsessed with how things work.',
   email: 'wenskybr@gmail.com',
   github: 'https://github.com/jowenskyneard-eps',
   linkedin: 'https://linkedin.com/in/jowenskyneard',
@@ -17,12 +17,11 @@ export const personal = {
   hiddenSkillNote:
     'Learned young — if you can take it apart, you can probably put it back together better.',
   about: {
-    company: '[Company]',
     fragments: [
-      "I've been building on the internet since before I knew what I was doing.",
-      'Now I know exactly what I\'m doing.',
-      "I care about the 1px decisions. The 12ms optimizations. The interactions nobody notices until they're missing.",
-      'Currently building at [Company]. Always too interested in how things work.',
+      "I've been building things on the internet since Myspace let me break my first layout.",
+      'Still going for the same reason — I just wanted to see what would happen.',
+      'Currently at EP+CO.',
+      'Outside of that: hiking, indie films, and whatever I\'m learning this month.',
     ],
   },
 } as const

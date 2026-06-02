@@ -6,13 +6,14 @@ import styles from './Hero.module.css'
 
 import { HeroBackground } from '@/components/sections/hero/HeroBackground'
 import { HeroScrollIndicator } from '@/components/sections/hero/HeroScrollIndicator'
+import { useHeroDrone } from '@/components/sections/hero/useHeroDrone'
 import { personal } from '@/content/personal'
 import { useCursor } from '@/hooks/useCursor'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { useSectionEnterSound } from '@/components/core/sound/useSectionEnterSound'
 import { gsap } from '@/lib/gsap'
 
-const HERO_REVEAL_FALLBACK_MS = 3200
+const HERO_REVEAL_FALLBACK_MS = 3800
 
 export const Hero = () => {
   const sectionRef = useRef<HTMLElement>(null)
@@ -25,6 +26,7 @@ export const Hero = () => {
   const { setState } = useCursor()
 
   useSectionEnterSound(sectionRef)
+  useHeroDrone()
 
   useEffect(() => {
     setState('hero')
@@ -68,7 +70,7 @@ export const Hero = () => {
 
     if (prefersReducedMotion) {
       progressRef.current = 1
-      gsap.set([headline, tagline, indicator], { opacity: 1, scale: 1 })
+      gsap.set([headline, tagline, indicator], { opacity: 1 })
       return undefined
     }
 
@@ -78,8 +80,8 @@ export const Hero = () => {
     const ctx = gsap.context(() => {
       gsap.to(progress, {
         value: 1,
-        duration: 1.4,
-        delay: 0.4,
+        duration: 2.2,
+        delay: 0.8,
         ease: 'power2.inOut',
         onUpdate: () => {
           progressRef.current = progress.value
@@ -92,7 +94,7 @@ export const Hero = () => {
         {
           opacity: 1,
           duration: 0.2,
-          delay: 1.2,
+          delay: 2,
           ease: 'power2.out',
           immediateRender: false,
         },
@@ -104,7 +106,7 @@ export const Hero = () => {
         {
           opacity: 1,
           duration: 0.6,
-          delay: 1.8,
+          delay: 2.6,
           ease: 'power2.out',
           immediateRender: false,
         },
@@ -112,22 +114,19 @@ export const Hero = () => {
 
       gsap.fromTo(
         indicator,
-        { opacity: 0, scale: 1 },
+        { opacity: 0 },
         {
           opacity: 1,
-          scale: 1.2,
-          duration: 0.35,
+          duration: 0.6,
           delay: 2.4,
-          yoyo: true,
-          repeat: 1,
-          ease: 'power2.inOut',
+          ease: 'power2.out',
           immediateRender: false,
         },
       )
     }, section)
 
     const revealFallback = window.setTimeout(() => {
-      gsap.set(revealTargets, { opacity: 1, scale: 1 })
+      gsap.set(revealTargets, { opacity: 1 })
     }, HERO_REVEAL_FALLBACK_MS)
 
     return () => {

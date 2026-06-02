@@ -5,6 +5,8 @@ export type SoundEvent =
   | 'contact:copy'
   | 'easter:found'
   | 'ambient:note'
+  | 'hero:drone'
+  | 'hero:drone:release'
 
 export const SOUND_STORAGE_KEY = 'portfolio:sound'
 export const SOUND_CROSSFADE_SECONDS = 0.8
@@ -93,6 +95,11 @@ const createEngine = async (): Promise<SoundEngine> => {
     envelope: { attack: 0.01, decay: 0.1, sustain: 0.1, release: 0.2 },
   }).connect(new Tone.Gain(Tone.dbToGain(-22)).connect(interactionBus))
 
+  const heroDrone = new Tone.Synth({
+    oscillator: { type: 'sine' },
+    envelope: { attack: 4, decay: 0.1, sustain: 1, release: 3 },
+  }).connect(new Tone.Gain(Tone.dbToGain(-38)).connect(reverb))
+
   await reverb.generate()
 
   const play = (event: SoundEvent): void => {
@@ -131,6 +138,12 @@ const createEngine = async (): Promise<SoundEngine> => {
       case 'ambient:note':
         ambientSynth.triggerAttackRelease(pickAmbientNote(), '6')
         break
+      case 'hero:drone':
+        heroDrone.triggerAttack('A1')
+        break
+      case 'hero:drone:release':
+        heroDrone.triggerRelease()
+        break
       default:
         break
     }
@@ -150,6 +163,7 @@ const createEngine = async (): Promise<SoundEngine> => {
     tagSynth.dispose()
     chimeSynth.dispose()
     easterSynth.dispose()
+    heroDrone.dispose()
     reverb.dispose()
     ambientBus.dispose()
     interactionBus.dispose()
