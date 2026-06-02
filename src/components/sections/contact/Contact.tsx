@@ -1,11 +1,8 @@
 'use client'
 
 import { AnimatePresence, motion } from 'framer-motion'
-import { useCallback, useEffect, useState } from 'react'
-
-import styles from './Contact.module.css'
-
 import dynamic from 'next/dynamic'
+import { useCallback, useEffect, useState } from 'react'
 
 const ContactParticles = dynamic(
   () =>
@@ -14,6 +11,8 @@ const ContactParticles = dynamic(
     })),
   { ssr: false },
 )
+import styles from './Contact.module.css'
+
 import { personal } from '@/content/personal'
 import { useContactCopy } from '@/components/sections/contact/useContactCopy'
 import { useContactReveal } from '@/components/sections/contact/useContactReveal'
@@ -135,8 +134,16 @@ export const Contact = () => {
         <nav
           ref={socialRef}
           className={styles.social}
-          aria-label="Social links"
+          aria-label="Footer links"
         >
+          <a
+            className={styles.socialLink}
+            href={personal.resume.href}
+            download={personal.resume.downloadAs}
+            aria-label="Download resume"
+          >
+            resume
+          </a>
           <a
             className={styles.socialLink}
             href={personal.github}

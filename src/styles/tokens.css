@@ -23,6 +23,7 @@
 
   /* Leading & tracking */
   --leading-hero: 0.9;
+  --leading-display: 1.1;
   --leading-body: 1.75;
   --tracking-display: -0.02em;
   --tracking-ui: 0;

@@ -9,6 +9,10 @@ export const personal = {
   email: 'wenskybr@gmail.com',
   github: 'https://github.com/jowenskyneard-eps',
   linkedin: 'https://linkedin.com/in/jowenskyneard',
+  resume: {
+    href: '/resume/Engineer_Resume.docx',
+    downloadAs: 'Jowensky_Neard_Resume.docx',
+  },
   hiddenSkill: 'Repairing things that should not have broken',
   hiddenSkillNote:
     'Learned young — if you can take it apart, you can probably put it back together better.',

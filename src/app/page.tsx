@@ -7,10 +7,6 @@ const About = dynamic(() =>
   import('@/components/sections/about/About').then((mod) => ({ default: mod.About })),
 )
 
-const Work = dynamic(() =>
-  import('@/components/sections/work/Work').then((mod) => ({ default: mod.Work })),
-)
-
 const Skills = dynamic(() =>
   import('@/components/sections/skills/Skills').then((mod) => ({
     default: mod.Skills,
@@ -20,12 +16,6 @@ const Skills = dynamic(() =>
 const Employment = dynamic(() =>
   import('@/components/sections/employment/Employment').then((mod) => ({
     default: mod.Employment,
-  })),
-)
-
-const Writing = dynamic(() =>
-  import('@/components/sections/writing/Writing').then((mod) => ({
-    default: mod.Writing,
   })),
 )
 
@@ -40,10 +30,8 @@ export default function Home() {
     <MainContent>
       <Hero />
       <About />
-      <Work />
       <Skills />
       <Employment />
-      <Writing />
       <Contact />
     </MainContent>
   )
