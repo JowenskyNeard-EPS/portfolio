@@ -17,7 +17,10 @@ const SkillsGraph = dynamic(
     import('@/components/sections/skills/SkillsGraph').then((mod) => ({
       default: mod.SkillsGraph,
     })),
-  { ssr: false },
+  {
+    ssr: false,
+    loading: () => <div className={styles.graphLoading} aria-hidden="true" />,
+  },
 )
 
 export const Skills = () => {

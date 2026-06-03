@@ -20,6 +20,12 @@
   flex-direction: column;
 }
 
+.graphLoading {
+  flex: 1;
+  width: 100%;
+  min-height: clamp(560px, calc(100dvh - 12rem), 880px);
+}
+
 .static .header {
   margin-bottom: var(--space-8);
 }

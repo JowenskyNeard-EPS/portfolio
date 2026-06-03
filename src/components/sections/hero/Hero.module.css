@@ -115,3 +115,23 @@
 .reduced .scrollIndicator {
   opacity: 1;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .headline {
+    animation: hero-fallback-reveal 0.01s 4s forwards;
+  }
+
+  .tagline {
+    animation: hero-fallback-reveal 0.01s 4.5s forwards;
+  }
+
+  .scrollIndicator {
+    animation: hero-fallback-reveal 0.01s 4.2s forwards;
+  }
+}
+
+@keyframes hero-fallback-reveal {
+  to {
+    opacity: 1;
+  }
+}

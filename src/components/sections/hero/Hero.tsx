@@ -15,6 +15,16 @@ import { gsap } from '@/lib/gsap'
 
 const HERO_REVEAL_FALLBACK_MS = 3800
 
+const revealElements = (
+  headline: HTMLElement,
+  tagline: HTMLElement,
+  indicator: HTMLElement,
+): void => {
+  headline.style.opacity = '1'
+  tagline.style.opacity = '1'
+  indicator.style.opacity = '1'
+}
+
 export const Hero = () => {
   const sectionRef = useRef<HTMLElement>(null)
   const backgroundWrapRef = useRef<HTMLDivElement>(null)
@@ -77,6 +87,8 @@ export const Hero = () => {
     const progress = { value: 0 }
     const revealTargets = [headline, tagline, indicator]
 
+    gsap.set(revealTargets, { opacity: 0 })
+
     const ctx = gsap.context(() => {
       gsap.to(progress, {
         value: 1,
@@ -96,7 +108,6 @@ export const Hero = () => {
           duration: 0.2,
           delay: 2,
           ease: 'power2.out',
-          immediateRender: false,
         },
       )
 
@@ -108,7 +119,6 @@ export const Hero = () => {
           duration: 0.6,
           delay: 2.6,
           ease: 'power2.out',
-          immediateRender: false,
         },
       )
 
@@ -120,13 +130,12 @@ export const Hero = () => {
           duration: 0.6,
           delay: 2.4,
           ease: 'power2.out',
-          immediateRender: false,
         },
       )
     }, section)
 
     const revealFallback = window.setTimeout(() => {
-      gsap.set(revealTargets, { opacity: 1 })
+      revealElements(headline, tagline, indicator)
     }, HERO_REVEAL_FALLBACK_MS)
 
     return () => {
