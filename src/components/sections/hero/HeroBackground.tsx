@@ -46,6 +46,9 @@ export const HeroBackground = ({
       return undefined
     }
 
+    section.style.setProperty('--mouse-x', '-20%')
+    section.style.setProperty('--mouse-y', '-20%')
+
     const handlePointerMove = (event: PointerEvent): void => {
       const rect = section.getBoundingClientRect()
       const x = ((event.clientX - rect.left) / rect.width) * 100
@@ -71,5 +74,14 @@ export const HeroBackground = ({
     )
   }
 
-  return <div className={styles.background} aria-hidden="true" />
+  return (
+    <>
+      <div className={styles.background} aria-hidden="true" />
+      {!isMobile ? (
+        <span className={styles.hiddenVersion} aria-hidden="true">
+          v1.0.0
+        </span>
+      ) : null}
+    </>
+  )
 }

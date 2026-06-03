@@ -7,8 +7,8 @@ export interface MousePosition {
   y: number
 }
 
-export const useMousePosition = (): RefObject<MousePosition> => {
-  const positionRef = useRef<MousePosition>({ x: 0, y: 0 })
+export const useMousePosition = (): RefObject<MousePosition | null> => {
+  const positionRef = useRef<MousePosition | null>(null)
 
   useEffect(() => {
     const handlePointerMove = (event: PointerEvent): void => {

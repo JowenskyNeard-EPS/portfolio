@@ -4,6 +4,7 @@ import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useSyncExternalStore, type RefObject } from 'react'
 import * as THREE from 'three'
 
+import { useHeroRevealTexture } from '@/components/gl/useHeroRevealTexture'
 import { useMousePosition } from '@/hooks/useMousePosition'
 import {
   getHeroFormation,
@@ -21,12 +22,13 @@ interface HeroSceneProps {
 }
 
 const MOUSE_LERP = 0.05
+const OFFSCREEN_MOUSE = new THREE.Vector2(-1, -1)
 
 export const HeroScene = ({ progressRef }: HeroSceneProps) => {
   const meshRef = useRef<THREE.Mesh>(null)
   const materialRef = useRef<THREE.ShaderMaterial>(null)
   const mouseRef = useMousePosition()
-  const targetMouse = useRef(new THREE.Vector2(0.5, 0.5))
+  const targetMouse = useRef(new THREE.Vector2(-1, -1))
   const { viewport, size } = useThree()
 
   const formation = useSyncExternalStore(
@@ -40,6 +42,14 @@ export const HeroScene = ({ progressRef }: HeroSceneProps) => {
     getHeroShapeMode,
     () => 0,
   )
+
+  const placeholderTexture = useMemo(() => {
+    const texture = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1)
+    texture.needsUpdate = true
+    return texture
+  }, [])
+
+  useHeroRevealTexture(materialRef, placeholderTexture)
 
   const vertexShader = useMemo(
     () => getShaderSource(vertexGlsl),
@@ -57,10 +67,11 @@ export const HeroScene = ({ progressRef }: HeroSceneProps) => {
       uProgress: { value: 0 },
       uFormation: { value: 0 },
       uShapeMode: { value: 0 },
-      uMouse: { value: new THREE.Vector2(0.5, 0.5) },
+      uMouse: { value: new THREE.Vector2(-1, -1) },
       uResolution: { value: new THREE.Vector2(size.width, size.height) },
+      uRevealTexture: { value: placeholderTexture },
     }),
-    [size.height, size.width],
+    [placeholderTexture, size.height, size.width],
   )
 
   useFrame(({ clock }) => {
@@ -69,18 +80,23 @@ export const HeroScene = ({ progressRef }: HeroSceneProps) => {
       return
     }
 
-    const mouse = mouseRef.current ?? { x: 0, y: 0 }
-    const normalizedX = mouse.x / size.width
-    const normalizedY = 1 - mouse.y / size.height
+    const mouse = mouseRef.current
 
-    targetMouse.current.x += (normalizedX - targetMouse.current.x) * MOUSE_LERP
-    targetMouse.current.y += (normalizedY - targetMouse.current.y) * MOUSE_LERP
+    if (!mouse) {
+      material.uniforms.uMouse.value.copy(OFFSCREEN_MOUSE)
+    } else {
+      const normalizedX = mouse.x / size.width
+      const normalizedY = 1 - mouse.y / size.height
+
+      targetMouse.current.x += (normalizedX - targetMouse.current.x) * MOUSE_LERP
+      targetMouse.current.y += (normalizedY - targetMouse.current.y) * MOUSE_LERP
+      material.uniforms.uMouse.value.copy(targetMouse.current)
+    }
 
     material.uniforms.uTime.value = clock.getElapsedTime()
     material.uniforms.uProgress.value = progressRef.current
     material.uniforms.uFormation.value = formation
     material.uniforms.uShapeMode.value = shapeMode
-    material.uniforms.uMouse.value.copy(targetMouse.current)
     material.uniforms.uResolution.value.set(size.width, size.height)
   })
 

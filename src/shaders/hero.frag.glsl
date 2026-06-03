@@ -4,6 +4,7 @@ uniform float uFormation;
 uniform int uShapeMode;
 uniform vec2 uMouse;
 uniform vec2 uResolution;
+uniform sampler2D uRevealTexture;
 
 varying vec2 vUv;
 
@@ -41,8 +42,8 @@ void main() {
 
   vec2 mouseUv = uMouse * aspect - (aspect - 1.0) * 0.5;
   float lightDist = distance(st, mouseUv - vec2(0.5) * aspect + vec2(0.25));
-  float radial = 1.0 - smoothstep(0.0, 0.65, lightDist);
-  radial *= reveal * 0.35;
+  float light = 1.0 - smoothstep(0.0, 0.65, lightDist);
+  float radial = light * reveal * 0.35;
 
   float shapeMask = uShapeMode == 0 ? arrowMask(st * 1.4) : initialsMask(st * 1.35);
   field = mix(field, shapeMask * 1.4, uFormation * 0.85);
@@ -54,6 +55,10 @@ void main() {
 
   vec3 color = mix(voidColor, ink + signal * field + radial, reveal);
   color = mix(color, color + accent * shapeMask * 0.25, uFormation);
+
+  vec4 revealSample = texture2D(uRevealTexture, vUv);
+  float hiddenReveal = revealSample.r * light * reveal * 0.12;
+  color += vec3(hiddenReveal);
 
   gl_FragColor = vec4(color, 1.0);
 }
