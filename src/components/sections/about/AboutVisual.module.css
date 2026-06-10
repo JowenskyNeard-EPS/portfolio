@@ -5,8 +5,20 @@
   min-height: 60vh;
   border: none;
   padding: 0;
-  background: transparent;
+  background:
+    radial-gradient(
+      ellipse 80% 70% at 35% 45%,
+      color-mix(in srgb, var(--color-paper) 8%, transparent) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse 60% 50% at 70% 60%,
+      color-mix(in srgb, var(--color-mist) 6%, transparent) 0%,
+      transparent 50%
+    ),
+    color-mix(in srgb, var(--color-paper) 3%, var(--color-void));
   cursor: none;
+  isolation: isolate;
 }
 
 .orb {
@@ -15,8 +27,8 @@
   border-radius: 50%;
   background: radial-gradient(
     circle at 30% 30%,
-    color-mix(in srgb, var(--color-paper) 12%, transparent) 0%,
-    color-mix(in srgb, var(--color-mist) 8%, transparent) 35%,
+    color-mix(in srgb, var(--color-paper) 22%, transparent) 0%,
+    color-mix(in srgb, var(--color-mist) 14%, transparent) 35%,
     transparent 70%
   );
   filter: blur(48px);
@@ -30,11 +42,11 @@
   border-radius: 45% 55% 60% 40%;
   background: radial-gradient(
     ellipse at 60% 40%,
-    color-mix(in srgb, var(--color-signal) 6%, transparent) 0%,
+    color-mix(in srgb, var(--color-signal) 14%, transparent) 0%,
     transparent 65%
   );
   filter: blur(64px);
-  opacity: 0.7;
+  opacity: 0.85;
   animation: about-orb-drift-alt 26s ease-in-out infinite alternate;
 }
 
