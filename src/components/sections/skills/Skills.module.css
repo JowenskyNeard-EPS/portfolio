@@ -24,6 +24,13 @@
   flex: 1;
   width: 100%;
   min-height: clamp(560px, calc(100dvh - 12rem), 880px);
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      color-mix(in srgb, var(--color-mist) 8%, transparent) 0%,
+      transparent 55%
+    ),
+    color-mix(in srgb, var(--color-paper) 2%, var(--color-void));
 }
 
 .static .header {

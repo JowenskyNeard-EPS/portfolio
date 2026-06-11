@@ -8,6 +8,7 @@ import { SkillsGraphView } from '@/components/sections/skills/SkillsGraphView'
 import { Tooltip } from '@/components/ui/Tooltip'
 import { skills } from '@/content/skills'
 import { useCursor } from '@/hooks/useCursor'
+import { ScrollTrigger } from '@/lib/gsap'
 import { useSkillsGraphKeys } from '@/components/sections/skills/useSkillsGraphKeys'
 import { useSkillsForceGraph } from '@/components/sections/skills/useSkillsForceGraph'
 import { useSkillsHiddenNode } from '@/components/sections/skills/useSkillsHiddenNode'
@@ -116,6 +117,24 @@ export const SkillsGraph = ({ mode, sectionRef }: SkillsGraphProps) => {
       return undefined
     }
 
+    const updateSize = (width: number, height: number): void => {
+      if (width <= 0) {
+        return
+      }
+
+      setSize({
+        width,
+        height: Math.max(GRAPH_MIN_HEIGHT, height),
+      })
+    }
+
+    const readSize = (): void => {
+      const rect = container.getBoundingClientRect()
+      updateSize(rect.width, rect.height)
+    }
+
+    readSize()
+
     const observer = new ResizeObserver((entries) => {
       const entry = entries[0]
 
@@ -123,15 +142,20 @@ export const SkillsGraph = ({ mode, sectionRef }: SkillsGraphProps) => {
         return
       }
 
-      setSize({
-        width: entry.contentRect.width,
-        height: Math.max(GRAPH_MIN_HEIGHT, entry.contentRect.height),
-      })
+      updateSize(entry.contentRect.width, entry.contentRect.height)
     })
 
     observer.observe(container)
 
+    const frame = window.requestAnimationFrame(readSize)
+
+    void document.fonts.ready.then(() => {
+      readSize()
+      ScrollTrigger.refresh()
+    })
+
     return () => {
+      window.cancelAnimationFrame(frame)
       observer.disconnect()
     }
   }, [])

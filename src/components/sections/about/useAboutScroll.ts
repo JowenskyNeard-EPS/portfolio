@@ -6,7 +6,6 @@ import { gsap, ScrollTrigger } from '@/lib/gsap'
 
 const ABOUT_PARALLAX_MAX = 60
 const PIN_SCROLL_END = '+=180%'
-const PIN_SCROLL_MULTIPLIER = 180
 const COLOR_WARM = '#0f0e0b'
 const COLOR_VOID = '#050505'
 
@@ -81,34 +80,50 @@ export const useAboutScroll = ({
           )
         })
       } else {
-        ScrollTrigger.create({
-          trigger: section,
-          start: 'top top',
-          end: PIN_SCROLL_END,
-          pin: true,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-        })
+        gsap.set(fragments, { yPercent: 105 })
 
         const fragmentCount = fragments.length
+        const segment = 1 / fragmentCount
+        const enterDuration = segment * 0.55
+        const exitDuration = segment * 0.45
+        const exitOverlap = segment * 0.15
+
+        const timeline = gsap.timeline({
+          scrollTrigger: {
+            trigger: section,
+            start: 'top top',
+            end: PIN_SCROLL_END,
+            pin: true,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            scrub: 1,
+          },
+        })
 
         fragments.forEach((fragment, index) => {
-          const rangeStart = index / fragmentCount
-          const rangeEnd = (index + 1) / fragmentCount
+          const segmentStart = index * segment
 
-          gsap.fromTo(
+          if (index > 0) {
+            timeline.to(
+              fragments[index - 1],
+              {
+                yPercent: -105,
+                ease: 'power3.in',
+                duration: exitDuration,
+              },
+              segmentStart,
+            )
+          }
+
+          timeline.fromTo(
             fragment,
             { yPercent: 105 },
             {
               yPercent: 0,
               ease: 'power3.out',
-              scrollTrigger: {
-                trigger: section,
-                start: `top+=${rangeStart * PIN_SCROLL_MULTIPLIER}% top`,
-                end: `top+=${rangeEnd * PIN_SCROLL_MULTIPLIER}% top`,
-                scrub: 1,
-              },
+              duration: enterDuration,
             },
+            index > 0 ? segmentStart + exitOverlap : segmentStart,
           )
         })
 

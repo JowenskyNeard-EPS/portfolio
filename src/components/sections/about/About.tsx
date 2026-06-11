@@ -52,7 +52,9 @@ export const About = () => {
       <div className={styles.grid}>
         <div className={styles.left}>
           <Label as="h2">About</Label>
-          <AboutText />
+          <AboutText
+            variant={isMobile || prefersReducedMotion ? 'stacked' : 'pinned'}
+          />
         </div>
         <div className={styles.right}>
           <AboutVisual visualRef={visualRef} />

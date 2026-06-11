@@ -70,6 +70,7 @@ export const useSkillsForceGraph = ({
 
   const simulationRef = useRef<Simulation<GraphNode, undefined> | null>(null)
   const nodesRef = useRef<GraphNode[]>([])
+  const hasGraphEnteredRef = useRef(false)
 
   const links = useMemo(() => createSkillLinks(skills), [])
   const isInteractive = mode === 'interactive'
@@ -111,9 +112,12 @@ export const useSkillsForceGraph = ({
 
     nodesRef.current = simNodes
     setNodes(simNodes.map((node) => ({ ...node })))
-    setEdgesVisible(false)
-    setLabelsVisible(false)
-    setEntryOffset(-100)
+
+    if (!hasGraphEnteredRef.current) {
+      setEdgesVisible(false)
+      setLabelsVisible(false)
+      setEntryOffset(-100)
+    }
 
     simulation.on('tick', () => {
       setNodes(nodesRef.current.map((node) => ({ ...node })))
@@ -121,19 +125,40 @@ export const useSkillsForceGraph = ({
 
     simulationRef.current = simulation
 
+    if (hasGraphEnteredRef.current) {
+      simulation.alpha(0.45).restart()
+    }
+
     return () => {
       simulation.stop()
       simulationRef.current = null
     }
   }, [height, isInteractive, width])
 
+  const handleEdgesVisible = useCallback(() => {
+    hasGraphEnteredRef.current = true
+    setEdgesVisible(true)
+  }, [])
+
+  const handleLabelsVisible = useCallback(() => {
+    setLabelsVisible(true)
+  }, [])
+
+  const handleEntryOffsetChange = useCallback((offset: number) => {
+    if (offset === 0) {
+      hasGraphEnteredRef.current = true
+    }
+
+    setEntryOffset(offset)
+  }, [])
+
   useSkillsGraphEntry({
     enabled: isInteractive && width > 0 && height > 0,
     sectionRef,
     simulationRef,
-    onEntryOffsetChange: setEntryOffset,
-    onEdgesVisible: () => setEdgesVisible(true),
-    onLabelsVisible: () => setLabelsVisible(true),
+    onEntryOffsetChange: handleEntryOffsetChange,
+    onEdgesVisible: handleEdgesVisible,
+    onLabelsVisible: handleLabelsVisible,
   })
 
   const { onNodePointerDown, onNodePointerUp } = useSkillsNodeDrag({

@@ -9,7 +9,7 @@ import type { GraphNode } from '@/components/sections/skills/skills-graph'
 const ENTRY_OFFSET = -100
 const EDGE_DELAY_MS = 500
 const LABEL_DELAY_MS = 800
-const ENTRY_FALLBACK_MS = 2000
+const ENTRY_FALLBACK_MS = 1200
 
 interface UseSkillsGraphEntryOptions {
   enabled: boolean
@@ -30,6 +30,15 @@ export const useSkillsGraphEntry = ({
 }: UseSkillsGraphEntryOptions): void => {
   const entryOffsetRef = useRef({ offset: ENTRY_OFFSET })
   const hasEnteredRef = useRef(false)
+  const onEntryOffsetChangeRef = useRef(onEntryOffsetChange)
+  const onEdgesVisibleRef = useRef(onEdgesVisible)
+  const onLabelsVisibleRef = useRef(onLabelsVisible)
+
+  useEffect(() => {
+    onEntryOffsetChangeRef.current = onEntryOffsetChange
+    onEdgesVisibleRef.current = onEdgesVisible
+    onLabelsVisibleRef.current = onLabelsVisible
+  })
 
   useEffect(() => {
     const section = sectionRef.current
@@ -38,9 +47,12 @@ export const useSkillsGraphEntry = ({
       return undefined
     }
 
-    hasEnteredRef.current = false
+    if (hasEnteredRef.current) {
+      return undefined
+    }
+
     entryOffsetRef.current.offset = ENTRY_OFFSET
-    onEntryOffsetChange(ENTRY_OFFSET)
+    onEntryOffsetChangeRef.current(ENTRY_OFFSET)
 
     const runEntry = (): void => {
       if (hasEnteredRef.current) {
@@ -55,12 +67,16 @@ export const useSkillsGraphEntry = ({
         duration: 1.1,
         ease: 'elastic.out(1, 0.6)',
         onUpdate: () => {
-          onEntryOffsetChange(entryOffsetRef.current.offset)
+          onEntryOffsetChangeRef.current(entryOffsetRef.current.offset)
         },
       })
 
-      window.setTimeout(onEdgesVisible, EDGE_DELAY_MS)
-      window.setTimeout(onLabelsVisible, LABEL_DELAY_MS)
+      window.setTimeout(() => {
+        onEdgesVisibleRef.current()
+      }, EDGE_DELAY_MS)
+      window.setTimeout(() => {
+        onLabelsVisibleRef.current()
+      }, LABEL_DELAY_MS)
     }
 
     const ctx = gsap.context(() => {
@@ -84,12 +100,5 @@ export const useSkillsGraphEntry = ({
       window.clearTimeout(entryFallback)
       ctx.revert()
     }
-  }, [
-    enabled,
-    onEdgesVisible,
-    onEntryOffsetChange,
-    onLabelsVisible,
-    sectionRef,
-    simulationRef,
-  ])
+  }, [enabled, sectionRef, simulationRef])
 }
