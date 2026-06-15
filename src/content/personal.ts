@@ -1,7 +1,7 @@
 export const personal = {
   name: 'Jowensky Neard',
+  domain: 'jowensky.com',
   title: 'Software Engineer',
-  domain: 'jowenskyneard.com',
   initials: 'JN',
   tagline: 'Quietly obsessed with how things work.',
   description:
