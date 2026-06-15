@@ -10,8 +10,8 @@ export const personal = {
   github: 'https://github.com/jowenskyneard-eps',
   linkedin: 'https://linkedin.com/in/jowenskyneard',
   resume: {
-    href: '/resume/Engineer_Resume.docx',
-    downloadAs: 'Jowensky_Neard_Resume.docx',
+    href: '/resume/Engineer_Resume.pdf',
+    downloadAs: 'Jowensky_Neard_Resume.pdf',
   },
   hiddenSkill: 'Repairing things that should not have broken',
   hiddenSkillNote:
