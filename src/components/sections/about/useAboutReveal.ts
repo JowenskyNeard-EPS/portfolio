@@ -21,13 +21,13 @@ export const useAboutReveal = ({
     }
 
     const ctx = gsap.context(() => {
-      const fragments = section.querySelectorAll<HTMLElement>(
-        '[data-about-fragment]',
+      const items = section.querySelectorAll<HTMLElement>(
+        '[data-about-reveal]',
       )
 
-      fragments.forEach((fragment) => {
+      items.forEach((item) => {
         gsap.fromTo(
-          fragment,
+          item,
           { opacity: 0, y: 16 },
           {
             opacity: 1,
@@ -35,7 +35,7 @@ export const useAboutReveal = ({
             duration: 0.6,
             ease: 'power3.out',
             scrollTrigger: {
-              trigger: fragment,
+              trigger: item,
               start: 'top 85%',
               once: true,
             },

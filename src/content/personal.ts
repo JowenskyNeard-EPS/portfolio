@@ -16,11 +16,10 @@ export const personal = {
     downloadAs: 'Jowensky_Neard_Resume.pdf',
   },
   about: {
-    fragments: [
-      "I've been building things on the internet since Myspace let me break my first layout.",
-      'Still going for the same reason — I just wanted to see what would happen.',
-      'Currently at EP+CO.',
-      'Outside of that: hiking, indie films, and whatever I\'m learning this month.',
+    lead: "I've been building things on the internet since Myspace let me break my first layout.",
+    paragraphs: [
+      "I trained in graphic and web design, then moved into engineering. I'm still going for the same reason: I wanted to see what would happen. Currently at EP+Co, where I build frontends and the AWS infrastructure behind them.",
+      'Outside of work: guitar, surfing, making clothes, painting, and getting outside.',
     ],
   },
 } as const
