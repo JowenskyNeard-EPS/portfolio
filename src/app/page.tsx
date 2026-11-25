@@ -14,12 +14,6 @@ const Employment = dynamic(() =>
   })),
 )
 
-const Contact = dynamic(() =>
-  import('@/components/sections/contact/Contact').then((mod) => ({
-    default: mod.Contact,
-  })),
-)
-
 export default function Home() {
   return (
     <MainContent>
@@ -27,7 +21,6 @@ export default function Home() {
       <About />
       <Skills />
       <Employment />
-      <Contact />
     </MainContent>
   )
 }
