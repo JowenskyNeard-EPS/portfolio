@@ -16,3 +16,8 @@
     letter-spacing: var(--tracking-ui);
   }
 }
+
+html[data-cursor-trail],
+html[data-cursor-trail] * {
+  cursor: none;
+}
