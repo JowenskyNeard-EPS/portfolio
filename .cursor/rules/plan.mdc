@@ -36,7 +36,7 @@ Two projects ship first: a human-in-the-loop AI agent console (Python, FastAPI, 
 ## Motion
 - Light reveals on scroll: opacity and small y only. Nothing blocks reading.
 - The hero background effect may stay. Text never waits on it.
-- Custom cursor: a dot with an 8-dot trail on fine pointers only, over the native cursor. No cursor states, never hide the native cursor, no sound.
+- Custom cursor: a dot with an 8-dot trail replaces the native cursor on fine pointers only. The dot grows over links and buttons. No other cursor states, no sound. Touch and reduced motion keep the native cursor.
 - Removed, do not rebuild or extend: sound (Tone.js), page-transition curtain, Lenis smooth scroll, pinned sections, parallax, skills force graph, Konami, logo-hold, idle-trail, gyro and skills-node easter eggs.
 - Keep the DevTools console message.
 
