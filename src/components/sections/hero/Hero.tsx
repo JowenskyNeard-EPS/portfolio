@@ -1,16 +1,13 @@
 'use client'
 
-import { useEffect, useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 
 import styles from './Hero.module.css'
 
 import { HeroBackground } from '@/components/sections/hero/HeroBackground'
 import { HeroScrollIndicator } from '@/components/sections/hero/HeroScrollIndicator'
-import { useHeroDrone } from '@/components/sections/hero/useHeroDrone'
 import { personal } from '@/content/personal'
-import { useCursor } from '@/hooks/useCursor'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
-import { useSectionEnterSound } from '@/components/core/sound/useSectionEnterSound'
 import { gsap } from '@/lib/gsap'
 
 const HERO_REVEAL_FALLBACK_MS = 3800
@@ -27,46 +24,11 @@ const revealElements = (
 
 export const Hero = () => {
   const sectionRef = useRef<HTMLElement>(null)
-  const backgroundWrapRef = useRef<HTMLDivElement>(null)
   const progressRef = useRef(0)
   const headlineRef = useRef<HTMLHeadingElement>(null)
   const taglineRef = useRef<HTMLParagraphElement>(null)
   const indicatorRef = useRef<HTMLDivElement>(null)
   const { prefersReducedMotion } = useReducedMotion()
-  const { setState } = useCursor()
-
-  useSectionEnterSound(sectionRef)
-  useHeroDrone()
-
-  useEffect(() => {
-    setState('hero')
-
-    return () => {
-      setState('default')
-    }
-  }, [setState])
-
-  useEffect(() => {
-    const backgroundWrap = backgroundWrapRef.current
-
-    if (!backgroundWrap || prefersReducedMotion) {
-      return undefined
-    }
-
-    const handleHeroFadeout = (): void => {
-      gsap.to(backgroundWrap, {
-        opacity: 0,
-        duration: 0.8,
-        ease: 'power2.out',
-      })
-    }
-
-    window.addEventListener('hero:fadeout', handleHeroFadeout)
-
-    return () => {
-      window.removeEventListener('hero:fadeout', handleHeroFadeout)
-    }
-  }, [prefersReducedMotion])
 
   useLayoutEffect(() => {
     const section = sectionRef.current
@@ -150,7 +112,7 @@ export const Hero = () => {
       className={`${styles.section} ${prefersReducedMotion ? styles.reduced : ''}`}
       aria-label="Introduction"
     >
-      <div ref={backgroundWrapRef} className={styles.backgroundWrap}>
+      <div className={styles.backgroundWrap}>
         <HeroBackground progressRef={progressRef} sectionRef={sectionRef} />
       </div>
       <div className={styles.content}>

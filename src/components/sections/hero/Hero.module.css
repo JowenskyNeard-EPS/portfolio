@@ -36,33 +36,6 @@
   transition: background 0.8s ease;
 }
 
-.hiddenVersion {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-display);
-  font-size: clamp(180px, 25vw, 320px);
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: var(--tracking-display);
-  color: var(--color-paper);
-  opacity: 0.1;
-  pointer-events: none;
-  -webkit-mask-image: radial-gradient(
-    circle 200px at var(--mouse-x, -20%) var(--mouse-y, -20%),
-    black 0%,
-    transparent 100%
-  );
-  mask-image: radial-gradient(
-    circle 200px at var(--mouse-x, -20%) var(--mouse-y, -20%),
-    black 0%,
-    transparent 100%
-  );
-}
-
 .content {
   position: relative;
   z-index: 10;

@@ -98,7 +98,6 @@
   color: var(--color-text);
   background: none;
   border: none;
-  cursor: none;
   transition: color var(--duration-micro) ease;
 }
 

@@ -5,7 +5,6 @@ export type FlipState = Flip.FlipState
 let flipState: FlipState | null = null
 let reverseFlipState: FlipState | null = null
 let reverseProjectId: string | null = null
-let skipNextTransition = false
 
 export const getFlipState = (): FlipState | null => flipState
 
@@ -25,7 +24,6 @@ export const setReverseFlipState = (
 ): void => {
   reverseFlipState = state
   reverseProjectId = projectId
-  skipNextTransition = true
 }
 
 export const consumeReverseFlipState = (): {
@@ -45,16 +43,6 @@ export const consumeReverseFlipState = (): {
   reverseProjectId = null
 
   return payload
-}
-
-export const setSkipNextTransition = (skip = true): void => {
-  skipNextTransition = skip
-}
-
-export const consumeSkipNextTransition = (): boolean => {
-  const skip = skipNextTransition
-  skipNextTransition = false
-  return skip
 }
 
 /** @deprecated Use setFlipState */

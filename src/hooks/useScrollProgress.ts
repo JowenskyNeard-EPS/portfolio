@@ -2,13 +2,10 @@
 
 import { useEffect, useState } from 'react'
 
-import { useLenis } from '@/hooks/useLenis'
-import { useReducedMotion } from '@/hooks/useReducedMotion'
-
 const clampProgress = (value: number): number =>
   Math.min(1, Math.max(0, value))
 
-const getNativeScrollProgress = (): number => {
+const getScrollProgress = (): number => {
   const scrollHeight =
     document.documentElement.scrollHeight - window.innerHeight
 
@@ -20,26 +17,11 @@ const getNativeScrollProgress = (): number => {
 }
 
 export const useScrollProgress = (): number => {
-  const { lenis } = useLenis()
-  const { prefersReducedMotion } = useReducedMotion()
   const [progress, setProgress] = useState(0)
 
   useEffect(() => {
-    if (lenis && !prefersReducedMotion) {
-      const onScroll = (): void => {
-        setProgress(clampProgress(lenis.progress))
-      }
-
-      onScroll()
-      lenis.on('scroll', onScroll)
-
-      return () => {
-        lenis.off('scroll', onScroll)
-      }
-    }
-
     const onScroll = (): void => {
-      setProgress(getNativeScrollProgress())
+      setProgress(getScrollProgress())
     }
 
     onScroll()
@@ -48,7 +30,7 @@ export const useScrollProgress = (): number => {
     return () => {
       window.removeEventListener('scroll', onScroll)
     }
-  }, [lenis, prefersReducedMotion])
+  }, [])
 
   return progress
 }

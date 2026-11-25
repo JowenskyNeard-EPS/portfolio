@@ -91,7 +91,6 @@
   font-size: var(--text-mono);
   line-height: 1;
   color: var(--color-mist);
-  cursor: none;
   transition: color var(--duration-fast) var(--ease-enter);
 }
 
