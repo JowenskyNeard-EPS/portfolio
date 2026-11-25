@@ -13,7 +13,6 @@ const DOT_COUNT = TRAIL_COUNT + 1
 const HEAD_LERP = 0.3
 const TRAIL_LERP = 0.35
 const SETTLE_DISTANCE_PX = 0.05
-const INTERACTIVE_SELECTOR = 'a, button, summary, [role="button"]'
 
 interface Point {
   x: number
@@ -113,24 +112,13 @@ export const CursorTrail = () => {
       }
     }
 
-    const handlePointerOver = (event: PointerEvent): void => {
-      const target = event.target
-      const isInteractive =
-        target instanceof Element &&
-        target.closest(INTERACTIVE_SELECTOR) !== null
-
-      container.dataset.interactive = isInteractive ? 'true' : 'false'
-    }
-
     root.addEventListener('mouseleave', handleLeave)
     root.addEventListener('mouseenter', handleEnter)
-    root.addEventListener('pointerover', handlePointerOver)
     frameId = window.requestAnimationFrame(tick)
 
     return () => {
       root.removeEventListener('mouseleave', handleLeave)
       root.removeEventListener('mouseenter', handleEnter)
-      root.removeEventListener('pointerover', handlePointerOver)
       window.cancelAnimationFrame(frameId)
       delete root.dataset.cursorTrail
     }
@@ -145,7 +133,6 @@ export const CursorTrail = () => {
       ref={containerRef}
       className={styles.trail}
       data-hidden="true"
-      data-interactive="false"
       aria-hidden="true"
     >
       {Array.from({ length: DOT_COUNT }, (_, index) => (

@@ -3,8 +3,7 @@ import type { ReactNode } from 'react'
 import { CursorTrail } from '@/components/core/cursor/CursorTrail'
 import { ConsoleMessage } from '@/components/core/easter-eggs/ConsoleMessage'
 import { JsonLd } from '@/components/core/JsonLd'
-import { LogoMark } from '@/components/core/layout/LogoMark'
-import { SkipLink } from '@/components/core/layout/SkipLink'
+import { SiteHeader } from '@/components/core/layout/SiteHeader'
 import { ReducedMotionProvider } from '@/components/core/ReducedMotionProvider'
 import { fontVariables } from '@/lib/fonts'
 
@@ -21,11 +20,10 @@ export default function RootLayout({
     <html lang="en" className={fontVariables}>
       <body className="type-body">
         <JsonLd />
-        <SkipLink />
         <ReducedMotionProvider>
-          <LogoMark />
           <ConsoleMessage />
           <CursorTrail />
+          <SiteHeader />
           {children}
         </ReducedMotionProvider>
       </body>

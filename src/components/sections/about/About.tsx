@@ -16,7 +16,12 @@ export const About = () => {
   useAboutReveal({ sectionRef, prefersReducedMotion })
 
   return (
-    <section ref={sectionRef} className={styles.section} aria-label="About">
+    <section
+      ref={sectionRef}
+      id="about"
+      className={styles.section}
+      aria-label="About"
+    >
       <div className={styles.header}>
         <Label as="h2">About</Label>
       </div>

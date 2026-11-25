@@ -1,8 +1,6 @@
 .section {
   position: relative;
-  min-height: 100dvh;
-  padding: var(--margin);
-  padding-block: var(--space-32);
+  padding: var(--section-space) var(--margin);
   background-color: var(--color-void);
 }
 

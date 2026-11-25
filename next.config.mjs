@@ -15,15 +15,7 @@ const nextConfig = {
   },
   experimental: {
     optimizeCss: true,
-    optimizePackageImports: ['framer-motion', 'gsap', 'd3-force'],
-  },
-  webpack: (config) => {
-    config.module.rules.unshift({
-      test: /\.(glsl|vert|frag)$/i,
-      type: 'asset/source',
-    })
-
-    return config
+    optimizePackageImports: ['framer-motion', 'gsap'],
   },
 }
 

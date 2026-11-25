@@ -1,6 +1,6 @@
 .section {
   position: relative;
-  padding: var(--space-32) var(--margin);
+  padding: var(--section-space) var(--margin);
   background-color: var(--color-void);
 }
 
