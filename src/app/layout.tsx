@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 
+import { CursorTrail } from '@/components/core/cursor/CursorTrail'
 import { ConsoleMessage } from '@/components/core/easter-eggs/ConsoleMessage'
 import { JsonLd } from '@/components/core/JsonLd'
 import { LogoMark } from '@/components/core/layout/LogoMark'
@@ -24,6 +25,7 @@ export default function RootLayout({
         <ReducedMotionProvider>
           <LogoMark />
           <ConsoleMessage />
+          <CursorTrail />
           {children}
         </ReducedMotionProvider>
       </body>
