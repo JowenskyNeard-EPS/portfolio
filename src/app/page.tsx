@@ -2,15 +2,10 @@ import dynamic from 'next/dynamic'
 
 import { MainContent } from '@/components/core/layout/MainContent'
 import { Hero } from '@/components/sections/hero/Hero'
+import { Skills } from '@/components/sections/skills/Skills'
 
 const About = dynamic(() =>
   import('@/components/sections/about/About').then((mod) => ({ default: mod.About })),
-)
-
-const Skills = dynamic(() =>
-  import('@/components/sections/skills/Skills').then((mod) => ({
-    default: mod.Skills,
-  })),
 )
 
 const Employment = dynamic(() =>

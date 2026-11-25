@@ -22,9 +22,6 @@ export const CURSOR_IDLE_MS = 8000
 export const CURSOR_IDLE_TRAIL_COUNT = 12
 export const CURSOR_IDLE_TRAIL_OPACITY = 0.1
 
-export const SKILLS_HIDDEN_PROXIMITY_PX = 20
-export const SKILLS_HIDDEN_REVEAL_MS = 400
-
 export const GYRO_FLAT_BETA_MAX = 15
 export const GYRO_FORMATION_HOLD_MS = 2000
 export const GYRO_FLAT_STABLE_MS = 400
