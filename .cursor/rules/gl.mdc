@@ -30,14 +30,14 @@ alwaysApply: false
 ```
 
 ## Always gate WebGL on GPU tier
-```ts
-const useWebGL = () => {
-  const gpu = getGPUTier()
-  if (gpu.tier < 2) return false
-  if (prefersReducedMotion) return false
-  return true
-}
+```tsx
+const { tier, isReady } = useGPUTier()
+const { prefersReducedMotion } = useReducedMotion()
+const isMobile = useIsMobile()
+
+const enableWebGL = isReady && tier >= 2 && !prefersReducedMotion && !isMobile
 ```
+Mobile, low tier, and reduced motion always get the CSS fallback.
 
 ## Always dispose on unmount — no exceptions
 ```ts
@@ -78,15 +78,7 @@ useFrame(({ clock }) => {
   transition: background 0.8s ease;
 }
 ```
+The fallback is the default. WebGL is an enhancement and must never delay text or block interaction.
 
-## Three scenes total
-| Scene | Section | Complexity |
-|-------|---------|------------|
-| Noise field | Hero | High — full WebGL |
-| Ambient drift | About, Contact | Low — CSS fallback exists |
-| Skills nodes | Skills | Medium — D3 or R3F |
-
-## Particle counts
-- Desktop: 800 (hero), 40 (about)
-- Mobile: 200 (hero), skip about particles
-- Always scale with `devicePixelRatio` and GPU tier
+## Scope
+One WebGL scene: the hero background. Every other effect is CSS.
