@@ -90,8 +90,8 @@ The original 18 features are shipped. The current sequence is the cleanup below.
 02  refactor/remove-skills-graph    Replace graph with plain grouped list, drop d3-force
 03  refactor/motion-diet            Remove sound, cursor, curtain, Lenis, pinned About, eggs except console, unused tokens
 04  feat/hero-clarity               Immediate text, visible role line
-05  feat/contact-resume             Real mailto plus copy, visible links, corrected resume
-06  feat/about-rewrite              New copy, simple two-column layout
+05  feat/contact-resume             Real mailto plus copy, visible links, general resume (not role-tailored)
+06  feat/about-experience           New About copy, simple two-column layout, Experience content from the current resume
 07  feat/work-case-studies          Mount Work, case study template, two projects
 08  feat/writing                    Mount Writing, real posts, post routes
 09  chore/seo-host                  Apex or www, canonical, sitemap, descriptions
