@@ -8,15 +8,17 @@ alwaysApply: false
 
 # Design tokens
 
-## Colors — never use raw hex values outside this file
+## Colors — never use raw hex values outside src/styles/tokens.css
 ```css
 :root {
   --color-void:    #050505;
   --color-ink:     #0A0A0A;
   --color-paper:   #F5F2ED;
-  --color-mist:    #8A8A8A;
+  --color-mist:    #9A9A9A;
   --color-signal:  #C8FF00;
   --color-text:    #E8E8E0;
+  --color-on-signal: #050505;
+  --color-warm:    #0F0E0B;
 }
 ```
 
@@ -56,7 +58,6 @@ alwaysApply: false
 :root {
   --ease-enter:     cubic-bezier(0.16, 1, 0.3, 1);
   --ease-exit:      cubic-bezier(0.7, 0, 1, 1);
-  --ease-cinematic: cubic-bezier(0.87, 0, 0.13, 1);
 }
 ```
 
@@ -66,8 +67,6 @@ alwaysApply: false
   --duration-micro:      150ms;
   --duration-fast:       300ms;
   --duration-medium:     600ms;
-  --duration-slow:       900ms;
-  --duration-cinematic:  1200ms;
 }
 ```
 
@@ -98,13 +97,13 @@ export const Z = {
   raised:  10,
   overlay: 20,
   modal:   30,
-  cursor:  40,
   toast:   50,
 } as const
 ```
 
 ## CSS rules
-- Never hardcode hex values outside globals.css
+- Never hardcode hex values outside src/styles/tokens.css
 - Never use !important
 - Use clamp() for all fluid values
 - BEM only when CSS Modules aren't available
+- New text is 12px or larger. --text-label (10px) and other small text are raised in chore/audit-final.
