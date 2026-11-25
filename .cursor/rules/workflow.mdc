@@ -91,7 +91,8 @@ The original 18 features are shipped. The current sequence is the cleanup below.
 03  refactor/motion-diet            Remove sound, cursor, curtain, Lenis, pinned About, eggs except console, unused tokens
 03b feat/cursor-trail               Dot with 8-dot trail replaces the native cursor on fine pointers
 04  feat/hero-clarity               Immediate text, visible role line
-05  feat/contact-resume             Real mailto plus copy, visible links, general resume (not role-tailored)
+05  feat/footer-links               Replace Contact and the JN mark with a small icon footer, email on hover
+05b chore/resume-pdf                General resume PDF replaces public/resume/Engineer_Resume.pdf
 06  feat/about-rewrite              One-column About, new copy, no color change
 06b feat/experience-content         Experience content from the current resume
 07  feat/work-case-studies          Mount Work, case study template, two projects

@@ -56,7 +56,7 @@ import styles from './Hero.module.css'
 | Writing | Simple index, readable measure |
 | About | Warm, short, personal |
 | Experience | Typographic, mono dates, one line of impact |
-| Contact | Clear links, real mailto |
+| Footer | Small icon links, email shown on hover |
 
 ## Performance
 ```tsx
