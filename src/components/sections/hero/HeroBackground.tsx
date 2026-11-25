@@ -1,13 +1,14 @@
 'use client'
 
 import dynamic from 'next/dynamic'
-import { useEffect, type RefObject } from 'react'
+import { useEffect, useRef } from 'react'
 
 import styles from './Hero.module.css'
 
 import { useIsMobile } from '@/hooks/useBreakpoint'
 import { useGPUTier } from '@/hooks/useGPUTier'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
+import { gsap } from '@/lib/gsap'
 
 const GLCanvas = dynamic(
   () =>
@@ -25,36 +26,55 @@ const HeroScene = dynamic(
   { ssr: false },
 )
 
-interface HeroBackgroundProps {
-  progressRef: RefObject<number>
-  sectionRef: RefObject<HTMLElement>
-}
+const RESOLVE_DELAY_S = 0.8
+const RESOLVE_DURATION_S = 2.2
 
-export const HeroBackground = ({
-  progressRef,
-  sectionRef,
-}: HeroBackgroundProps) => {
+export const HeroBackground = () => {
+  const wrapRef = useRef<HTMLDivElement>(null)
+  const progressRef = useRef(0)
   const { tier, isReady } = useGPUTier()
   const { prefersReducedMotion } = useReducedMotion()
   const isMobile = useIsMobile()
-  const useWebGL =
+  const enableWebGL =
     isReady && tier >= 2 && !prefersReducedMotion && !isMobile
 
   useEffect(() => {
-    const section = sectionRef.current
-    if (!section || useWebGL) {
+    if (prefersReducedMotion) {
+      progressRef.current = 1
       return undefined
     }
 
-    section.style.setProperty('--mouse-x', '-20%')
-    section.style.setProperty('--mouse-y', '-20%')
+    const progress = { value: 0 }
+    const tween = gsap.to(progress, {
+      value: 1,
+      duration: RESOLVE_DURATION_S,
+      delay: RESOLVE_DELAY_S,
+      ease: 'power2.inOut',
+      onUpdate: () => {
+        progressRef.current = progress.value
+      },
+    })
+
+    return () => {
+      tween.kill()
+    }
+  }, [prefersReducedMotion])
+
+  useEffect(() => {
+    const wrap = wrapRef.current
+
+    if (!wrap || enableWebGL) {
+      return undefined
+    }
+
+    wrap.style.setProperty('--mouse-x', '-20%')
+    wrap.style.setProperty('--mouse-y', '-20%')
 
     const handlePointerMove = (event: PointerEvent): void => {
-      const rect = section.getBoundingClientRect()
-      const x = ((event.clientX - rect.left) / rect.width) * 100
-      const y = ((event.clientY - rect.top) / rect.height) * 100
-      section.style.setProperty('--mouse-x', `${x}%`)
-      section.style.setProperty('--mouse-y', `${y}%`)
+      const x = (event.clientX / window.innerWidth) * 100
+      const y = (event.clientY / window.innerHeight) * 100
+      wrap.style.setProperty('--mouse-x', `${x}%`)
+      wrap.style.setProperty('--mouse-y', `${y}%`)
     }
 
     window.addEventListener('pointermove', handlePointerMove, { passive: true })
@@ -62,17 +82,17 @@ export const HeroBackground = ({
     return () => {
       window.removeEventListener('pointermove', handlePointerMove)
     }
-  }, [sectionRef, useWebGL])
+  }, [enableWebGL])
 
-  if (useWebGL) {
-    return (
-      <div aria-hidden="true">
+  return (
+    <div ref={wrapRef} className={styles.backgroundWrap} aria-hidden="true">
+      {enableWebGL ? (
         <GLCanvas>
           <HeroScene progressRef={progressRef} />
         </GLCanvas>
-      </div>
-    )
-  }
-
-  return <div className={styles.background} aria-hidden="true" />
+      ) : (
+        <div className={styles.background} />
+      )}
+    </div>
+  )
 }
