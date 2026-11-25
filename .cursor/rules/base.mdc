@@ -9,7 +9,7 @@ Audience: hiring managers reading in the first 30 seconds. See plan.mdc.
 
 # Stack
 Next.js 14 (App Router) · TypeScript strict · Tailwind CSS + CSS custom properties · GSAP 3 · Framer Motion 11 · Vercel
-Hero background only: Three.js + React Three Fiber. Removed, do not add: Lenis, d3-force, Tone.js, cursor states, page-transition curtain. The only custom cursor is the dot trail. It hides the native cursor only on fine pointers without reduced motion.
+Removed, do not add: Three.js and any WebGL, Lenis, d3-force, Tone.js, cursor states, page-transition curtain. The only custom cursor is the dot trail. It hides the native cursor only on fine pointers without reduced motion.
 
 # Content integrity
 - No invented projects, metrics, dates, employers, or skill context lines

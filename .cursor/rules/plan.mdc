@@ -14,13 +14,16 @@ Reference sites: joshwcomeau.com, leerob.com, paco.me, brittanychiang.com. Fast,
 A frontend-leaning full-stack engineer with 8 years of experience and a graphic and web design background. Ships accessible, well-built interfaces and can explain the tradeoffs behind them.
 
 ## Section order
-1. Hero: name, one-line role, tagline. All text visible immediately.
+1. Hero: name, one-line role, tagline, full height under the header, text bottom-left. All text visible immediately.
 2. Work: two case studies, vertical list, no horizontal pin.
 3. Writing: technical posts tied to the case studies.
 4. About: design background first, then guitar, surfing, making clothes, painting, nature. Short and specific.
 5. Skills: compact grouped list from the resume. No ratings, years, logos, or progress bars.
 6. Experience: EP+Co, 1Password, Recess.tv, Veda Data Solutions. One line of impact each.
-7. Footer: small icon links for email, GitHub, LinkedIn, and resume. The email address shows on hover. No Contact section.
+7. No footer and no Contact section. Links live in the sticky header.
+
+## Layout
+A sticky header holds section links (About, Skills, Experience) and icon links for email, GitHub, LinkedIn, and resume. The email address shows on hover. No footer. Sections are full width on the page margin and share one spacing token.
 
 ## Case study structure
 1. One-line outcome, role, timeframe, stack, live and repo links
@@ -35,8 +38,8 @@ Two projects ship first: a human-in-the-loop AI agent console (Python, FastAPI, 
 
 ## Motion
 - Light reveals on scroll: opacity and small y only. Nothing blocks reading.
-- The hero background effect may stay. Text never waits on it.
-- Custom cursor: a dot with an 8-dot trail replaces the native cursor on fine pointers only. The dot grows over links and buttons. No other cursor states, no sound. Touch and reduced motion keep the native cursor.
+- No WebGL. The hero keeps a soft CSS pointer glow; every other section sits on plain void.
+- Custom cursor: a dot with an 8-dot trail replaces the native cursor on fine pointers only. No cursor states, no hover growth, no sound. Touch and reduced motion keep the native cursor.
 - Removed, do not rebuild or extend: sound (Tone.js), page-transition curtain, Lenis smooth scroll, pinned sections, parallax, skills force graph, Konami, logo-hold, idle-trail, gyro and skills-node easter eggs.
 - Keep the DevTools console message.
 

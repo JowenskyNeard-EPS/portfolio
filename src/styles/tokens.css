@@ -54,8 +54,10 @@
   --gutter: clamp(16px, 3vw, 48px);
   --margin: clamp(24px, 6vw, 120px);
   --section-space: clamp(32px, 5vw, 64px);
+  --header-height: 56px;
 
   /* Z-index */
+  --z-header: 20;
   --z-cursor: 40;
 }
 

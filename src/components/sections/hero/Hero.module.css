@@ -1,6 +1,6 @@
 .section {
   position: relative;
-  min-height: 100dvh;
+  min-height: calc(100dvh - var(--header-height));
   isolation: isolate;
 }
 
@@ -40,7 +40,7 @@
   position: relative;
   z-index: 10;
   display: flex;
-  min-height: 100dvh;
+  min-height: calc(100dvh - var(--header-height));
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-end;

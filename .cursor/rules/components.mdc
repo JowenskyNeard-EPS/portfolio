@@ -51,20 +51,21 @@ import styles from './Hero.module.css'
 ## Section art direction
 | Section | Tone |
 |---------|------|
-| Hero | Dark, quiet, text visible immediately |
+| Hero | Full height under the header, text bottom-left, text visible immediately |
 | Work | Vertical list of case studies, plain and readable |
 | Writing | Simple index, readable measure |
 | About | Warm, short, personal |
 | Experience | Typographic, mono dates, one line of impact |
-| Footer | Small icon links, email shown on hover |
+| Header | Sticky, section links, icon links, email on hover |
 
 ## Performance
 ```tsx
-// Lazy load heavy components — always ssr: false for WebGL
-const HeroScene = dynamic(() => import('@/components/gl/HeroScene'), {
-  ssr: false,
-  loading: () => <HeroFallback />
-})
+// Lazy load heavy client components with next/dynamic
+const Employment = dynamic(() =>
+  import('@/components/sections/employment/Employment').then((mod) => ({
+    default: mod.Employment,
+  })),
+)
 
 // All images through next/image
 // All fonts through next/font/local
