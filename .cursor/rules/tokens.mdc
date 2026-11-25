@@ -86,6 +86,7 @@ alwaysApply: false
   --grid-cols: 12;
   --gutter:    clamp(16px, 3vw, 48px);
   --margin:    clamp(24px, 6vw, 120px);
+  --section-space: clamp(32px, 5vw, 64px);
 }
 ```
 
@@ -106,4 +107,5 @@ export const Z = {
 - Never use !important
 - Use clamp() for all fluid values
 - BEM only when CSS Modules aren't available
+- Section vertical padding is var(--section-space) on top and bottom. Never stack extra padding between sections.
 - New text is 12px or larger. --text-label (10px) and other small text are raised in chore/audit-final.

@@ -53,6 +53,7 @@
   --grid-cols: 12;
   --gutter: clamp(16px, 3vw, 48px);
   --margin: clamp(24px, 6vw, 120px);
+  --section-space: clamp(32px, 5vw, 64px);
 
   /* Z-index */
   --z-cursor: 40;
