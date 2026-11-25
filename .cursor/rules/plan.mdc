@@ -1,170 +1,57 @@
 ---
-description: Full project plan — creative direction, UX, sections, motion, and personality. Reference when starting a new feature or needing context on any design decision.
+description: Project plan, audience, story, and section specs. Read before starting any task.
 alwaysApply: false
 ---
 
-# Portfolio — Full Project Plan
+# Portfolio plan
 
-## The premise
-This portfolio is not a document. It is the project.
-The craftsmanship of the site is the argument for capability.
-Every decision communicates: "This person builds things at an unusually high level."
+## Audience and goal
+Primary reader: a hiring manager for senior frontend, design systems, and product full-stack roles. They decide in the first 30 seconds. The site must say who Jowensky is, what he does, and show proof.
 
----
+Reference sites: joshwcomeau.com, leerob.com, paco.me, brittanychiang.com. Fast, quiet, specific.
 
-## Narrative arc
-| Act | Sections | Emotional target |
-|-----|----------|-----------------|
-| I — Presence | Hero | "Who is this?" |
-| II — Depth | About → Work → Skills | "This person is serious." |
-| III — Connection | Employment → Writing → Contact | "I want to reach out." |
+## Story
+A frontend-leaning full-stack engineer with 8 years of experience and a graphic and web design background. Ships accessible, well-built interfaces and can explain the tradeoffs behind them.
 
-Emotional escalation:
-```
-Entry → Curiosity
-Hero resolve → Intrigue
-About → Warmth
-Work → Respect
-Skills → Fascination
-Employment → Trust
-Writing → Connection
-Contact → Desire to reach out
-Exit → Memory. "I'm telling someone about this."
-```
+## Section order
+1. Hero: name, one-line role, tagline. All text visible immediately.
+2. Work: two case studies, vertical list, no horizontal pin.
+3. Writing: technical posts tied to the case studies.
+4. About: design background first, then guitar, surfing, making clothes, painting, nature. Short and specific.
+5. Experience: EP+Co, 1Password, Recess.tv, Veda Data Solutions. One line of impact each.
+6. Contact: real mailto plus a separate copy button, resume, GitHub, LinkedIn. Visible, not buried.
 
----
+## Case study structure
+1. One-line outcome, role, timeframe, stack, live and repo links
+2. Problem and constraints
+3. Architecture (one diagram) and what was built
+4. The hardest tradeoff and what was rejected
+5. What broke and what changed
+6. Result, with numbers or honest limits
+7. Related posts
 
-## Scroll map
-```
-0vh    Hero: void, name resolves from noise
-100vh  Tagline + ambient motion begins
-200vh  About: warm tonal shift, serif enters
-350vh  Work: dark return, horizontal scroll
-550vh  Skills: force-directed graph activates
-650vh  Employment: typographic timeline
-750vh  Writing: editorial grid
-850vh  Contact: one line, one email
-```
+Two projects ship first: a human-in-the-loop AI agent console (Python, FastAPI, React) and a design system showcase (tokens, Storybook, visual regression).
 
----
+## Motion
+- Light reveals on scroll: opacity and small y only. Nothing blocks reading.
+- The hero background effect may stay. Text never waits on it.
+- Removed, do not rebuild or extend: sound (Tone.js), custom cursor, page-transition curtain, Lenis smooth scroll, pinned sections, parallax, skills force graph, Konami, logo-hold, idle-trail, gyro and skills-node easter eggs.
+- Keep the DevTools console message.
 
-## Section specs
+## Content integrity
+- Facts about Jowensky come only from src/content files or from him directly.
+- Never invent projects, metrics, dates, employers, or skill context lines.
+- Experience is 8 years. GitHub is https://github.com/jowenskyneard-eps.
+- If content is missing, leave it out. Do not add placeholder text.
 
-### Hero
-- 400ms silence → particle noise → name resolves (all at once, like focus pulling) → tagline 1800ms → scroll indicator pulses once at 2400ms
-- Copy: `"I build things that feel inevitable."`
-- WebGL: simplex noise field, uProgress uniform driven by GSAP
-- Mouse-tracking radial light: 800ms lerp lag
-
-### About
-- 2-panel scroll-pinned: 5/12 text fragments, 7/12 drifting visual
-- Background warms: #050505 → #0F0E0B on entry
-- Copy in fragments — not bio paragraphs
-- Easter egg: click right panel visual → hidden personal layer reveals
-
-### Work
-- Horizontal scroll: 100vw × 100vh per slide, max 5 projects
-- Each slide: full-bleed visual at 70% brightness, display serif title with mix-blend-mode: difference, one sentence, year, tech tags
-- Cursor → project state (80px circle, "VIEW")
-- Click → FLIP expand to full-page detail
-- Detail: hero visual, name, one paragraph, technical highlights, live link
-
-### Skills
-- Force-directed node graph (D3 or custom spring)
-- Nodes: fall with spring physics on entry, slow drift idle
-- Hover: expands node, related highlight, unrelated dim to 20%
-- Drag: nodes are draggable, graph reorganizes
-- Categories (invisible gravity wells): Frontend / Backend / Infrastructure / Design / Systems
-- Mobile: static SVG, tap-to-reveal
-
-### Employment
-```
-COMPANY NAME                         YEAR → YEAR
-Role title
-────────────────────────────────────────────────
-One sentence. Impact, not responsibilities.
-```
-- Rule line: scaleX 0→1 on scroll entry
-- Hover: hovered company brightens, others dim
-- Copy rule: what it meant, not what was done
-
-### Writing
-- Asymmetric editorial grid: one featured large + 3 small
-- Hover: piece expands, others dim, cursor → text beam
-- Long hover (4s): crossed-out earlier draft appears
-- Tone test: "Would a smart person find this interesting without knowing my work?"
-
-### Contact
-```
-          Let's talk.
-
-     [name@email.com]
-```
-- Click → clipboard copy, silent
-- *"copied"* appears in mono, fades over 1200ms
-- Cursor → contact state (breathing pulse, 3s cycle)
-- Slowest particle drift on the site
-- Single --color-signal dot, bottom center, breathing
-
----
-
-## Cursor states
-| Context | Behavior |
-|---------|----------|
-| Default | 6px dot, --color-signal, mix-blend-mode: exclusion |
-| Text hover | Text-select beam |
-| Project hover | 80px circle, "VIEW" |
-| Hero | Light smear trail, 600ms lag |
-| Contact | Breathing pulse, 3s cycle |
-
-Cursor lag: default 0.15, hero 0.08, project 0.12
-
----
-
-## Page transitions
-- Primary: curtain rises from bottom (--color-ink, 400ms cinematic ease), route changes at 50%, curtain exits top (500ms)
-- Any → Project: FLIP expand from card
-- Project → Back: reverse FLIP
-- Any → Contact: 800ms fade, no curtain
-- Max total: 900ms
-
----
-
-## Easter eggs
-1. Konami code → 3s inversion + *"nice."* in mono
-2. Logo hold 2s → mark deconstructs, reassembles differently
-3. Cursor idle 8s → particle trail appears
-4. Skills center drag → hidden personal node reveals
-5. Mobile lay flat → particles form a shape briefly
-6. DevTools open → styled console ASCII box + GitHub link
-7. Writing long hover 4s → crossed-out earlier draft appears
-
----
-
-## Wow moments
-1. The Resolve — name from noise, 400ms silence before it
-2. The Tonal Shift — warmth entering at About
-3. The Horizontal Reveal — scroll direction breaks at Work
-4. The Living Graph — skills graph as living system
-5. The Contact Silence — after everything, one line
-
----
-
-## Copywriting voice
-- Never resume language, never LinkedIn language
-- Specific over general, impact over responsibility
-- Test: "Could a recruiter have written this?" → rewrite
-
----
+## Voice
+Plain, specific, human. Impact over responsibilities. Test: could a recruiter have written this? Rewrite it.
 
 ## Performance budget
-LCP < 1.2s · FID < 50ms · CLS 0 · Bundle < 180kb gzipped · 60fps
-
----
+LCP under 1.2s. The h1 is the LCP element and must never start at opacity 0. CLS 0. Initial JS under 180kb gzip.
 
 ## Accessibility
-- prefers-reduced-motion: all animations → instant opacity, no scroll-jacking
-- Full keyboard navigation, skip links
-- All interactive elements have visible focus (2px --color-signal ring)
-- Semantic HTML beneath all visual layers
-- WebGL always has CSS fallback
+- prefers-reduced-motion: no animation beyond instant opacity
+- Full keyboard navigation and a skip link
+- Visible focus ring on every interactive element
+- Semantic HTML, minimum 12px for any new text
