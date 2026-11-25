@@ -13,9 +13,6 @@ export const personal = {
     href: '/resume/Engineer_Resume.pdf',
     downloadAs: 'Jowensky_Neard_Resume.pdf',
   },
-  hiddenSkill: 'Repairing things that should not have broken',
-  hiddenSkillNote:
-    'Learned young — if you can take it apart, you can probably put it back together better.',
   about: {
     fragments: [
       "I've been building things on the internet since Myspace let me break my first layout.",
