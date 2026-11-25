@@ -16,11 +16,12 @@ export const employment: EmploymentEntry[] = [
     startYear: '2025',
     endYear: 'Present',
     description:
-      'Joined an understaffed team against an imminent deadline — organized, shipped, and secured a follow-on contract that grew revenue by 13%.',
+      'Joined an understaffed team against an imminent deadline — organized, shipped, and contributed to a follow-on contract that grew revenue by 13%.',
     highlights: [
-      'Architected scalable frontend systems in React, Next.js, and TypeScript for major agency clients',
-      'Led technical prototyping for AI, 3D rendering, and interactive media — built reusable patterns to accelerate future campaigns',
-      'Integrated third-party APIs and analytics platforms for data-driven campaign performance tracking',
+      'Architect and ship React, TypeScript, and Vite applications, integrating with a C# backend team',
+      'Built the Terraform AWS infrastructure for a document extraction pipeline, migrating it from EKS Fargate to ECS Fargate',
+      'Led adoption of agentic AI development — plan, implement, validate standards and shared Cursor and Claude rules files',
+      'Mentor a junior engineer through code reviews and pairing',
     ],
   },
   {
@@ -32,14 +33,15 @@ export const employment: EmploymentEntry[] = [
     description:
       'Owned frontend systems at a global SaaS company — design systems, i18n infrastructure, and performance across web properties.',
     highlights: [
-      'Engineered a Smartling + Contentful CMS integration cutting localization time by ~40% across all i18n markets',
-      'Delivered 10+ simultaneous frontend projects in Next.js and TypeScript with zero production incidents',
+      'Engineered an AI-powered Smartling + Contentful integration cutting localization time by ~40% across all i18n markets',
+      'Delivered 10+ simultaneous frontend projects in Next.js and TypeScript with no major production incidents',
       'Built reusable component libraries and design system patterns adopted across marketing and product teams',
+      'Built Datadog dashboards, alerting, and tracing for frontend observability',
     ],
   },
   {
     id: 'recess',
-    company: 'Recess.tv',
+    company: 'Recess',
     role: 'Software Engineer',
     startYear: '2019',
     endYear: '2021',
@@ -52,15 +54,15 @@ export const employment: EmploymentEntry[] = [
   },
   {
     id: 'veda',
-    company: 'Veda Data Solutions',
+    company: 'VEDA Data Solutions',
     role: 'Software Engineer',
     startYear: '2018',
     endYear: '2019',
     description:
-      'Delivered visual data analysis tooling for data scientists, with Storybook-driven component development and a 33% performance improvement.',
+      'Delivered data analysis tooling for data scientists, with Storybook-driven component development and a 33% performance improvement.',
     highlights: [
-      'Built authentication and role-based permissions with AWS Cognito, React Hooks, and TypeScript',
-      'Led the full feature lifecycle — concept through production — aligning cross-functional teams on requirements',
+      'Implemented role-based access control with AWS Cognito under HIPAA',
+      'Established testing standards with Jest and Cypress end-to-end tests covering critical user flows',
     ],
   },
 ]
