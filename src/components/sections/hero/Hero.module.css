@@ -44,8 +44,8 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-end;
-  padding-left: var(--space-12);
-  padding-bottom: var(--space-8);
+  padding-left: var(--margin);
+  padding-bottom: var(--margin);
 }
 
 .headline {
@@ -77,8 +77,8 @@
 
 .scrollIndicator {
   position: absolute;
-  right: var(--space-8);
-  bottom: var(--space-8);
+  right: var(--margin);
+  bottom: var(--margin);
   z-index: 10;
   font-family: var(--font-mono);
   font-size: var(--text-label);
