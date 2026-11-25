@@ -54,21 +54,29 @@
   line-height: var(--leading-hero);
   letter-spacing: 0.04em;
   color: var(--color-text);
-  opacity: 0;
+}
+
+.role {
+  margin-top: var(--space-6);
+  max-width: 40ch;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: 500;
+  line-height: var(--leading-body);
+  color: var(--color-text);
 }
 
 .tagline {
-  margin-top: var(--space-6);
-  max-width: 32ch;
+  margin-top: var(--space-2);
+  max-width: 40ch;
   font-family: var(--font-sans);
   font-size: var(--text-body);
   line-height: var(--leading-body);
   color: var(--color-mist);
-  opacity: 0;
 }
 
 .scrollIndicator {
-  position: fixed;
+  position: absolute;
   right: var(--space-8);
   bottom: var(--space-8);
   z-index: 10;
@@ -76,35 +84,5 @@
   font-size: var(--text-label);
   letter-spacing: var(--tracking-mono);
   text-transform: lowercase;
-  opacity: 0;
   color: var(--color-mist);
-}
-
-.reduced .headline,
-.reduced .tagline {
-  opacity: 1;
-}
-
-.reduced .scrollIndicator {
-  opacity: 1;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .headline {
-    animation: hero-fallback-reveal 0.01s 4s forwards;
-  }
-
-  .tagline {
-    animation: hero-fallback-reveal 0.01s 4.5s forwards;
-  }
-
-  .scrollIndicator {
-    animation: hero-fallback-reveal 0.01s 4.2s forwards;
-  }
-}
-
-@keyframes hero-fallback-reveal {
-  to {
-    opacity: 1;
-  }
 }

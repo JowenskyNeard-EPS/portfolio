@@ -4,6 +4,8 @@ export const personal = {
   title: 'Software Engineer',
   initials: 'JN',
   tagline: 'Quietly obsessed with how things work.',
+  role:
+    'Full-stack engineer. I build accessible interfaces and the systems behind them.',
   description:
     'Software engineer quietly obsessed with how things work.',
   email: 'wenskybr@gmail.com',
