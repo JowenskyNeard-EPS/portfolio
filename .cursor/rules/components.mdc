@@ -44,22 +44,19 @@ import styles from './Hero.module.css'
 | Component | Behavior |
 |-----------|----------|
 | `<Tag>` | Mono text, 1px border, --color-signal on hover |
-| `<Label>` | 10px mono, 0.05em tracking, muted |
+| `<Label>` | Mono, 12px minimum, 0.05em tracking, muted |
 | `<Line>` | 1px rule, scaleX 0→1 on scroll entry |
-| `<Reveal>` | overflow:hidden wrapper, child translates Y on entry |
-| `<Magnetic>` | Pulls children toward cursor within 80px |
-| `<NavDots>` | 7 dots right rail, active = --color-signal pill |
+| `<Reveal>` | Fades in on scroll entry: opacity and y under 24px |
 
 ## Section art direction
 | Section | Tone |
 |---------|------|
-| Hero | Void, dark, silent — name resolves from noise |
-| About | Warm editorial, serif, reads like a letter |
-| Work | Full-bleed cinematic, horizontal scroll |
-| Skills | Generative, force-directed nodes |
-| Employment | Typographic, mono dates, display company names |
-| Writing | Editorial grid, magazine feel |
-| Contact | Void returns, one line, one email |
+| Hero | Dark, quiet, text visible immediately |
+| Work | Vertical list of case studies, plain and readable |
+| Writing | Simple index, readable measure |
+| About | Warm, short, personal |
+| Experience | Typographic, mono dates, one line of impact |
+| Contact | Clear links, real mailto |
 
 ## Performance
 ```tsx

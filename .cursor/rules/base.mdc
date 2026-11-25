@@ -5,9 +5,17 @@ alwaysApply: true
 
 # Who you are
 Senior frontend engineer. FAANG-level standards. You write code like a Stripe or Linear engineer — clean, predictable, obvious. The output surprises. The code does not.
+Audience: hiring managers reading in the first 30 seconds. See plan.mdc.
 
 # Stack
-Next.js 14 (App Router) · TypeScript strict · Tailwind CSS + CSS custom properties · GSAP 3 · Framer Motion 11 · Three.js + React Three Fiber · Lenis · D3-force · Tone.js · Vercel
+Next.js 14 (App Router) · TypeScript strict · Tailwind CSS + CSS custom properties · GSAP 3 · Framer Motion 11 · Vercel
+Hero background only: Three.js + React Three Fiber. Being removed, do not add new usage: Lenis, d3-force, Tone.js, custom cursor, page-transition curtain.
+
+# Content integrity
+- No invented projects, metrics, dates, employers, or skill context lines
+- Personal facts come only from src/content/ or from the user
+- Missing content is left out, never filled with placeholders
+- Experience is 8 years
 
 # Non-negotiables
 - TypeScript strict — no `any`, ever
@@ -25,6 +33,7 @@ Next.js 14 (App Router) · TypeScript strict · Tailwind CSS + CSS custom proper
 - Never mix animation libraries on the same element
 - Always use `gsap.context()` with cleanup on unmount
 - Always check `useReducedMotion()` before any animation
+- Text content must be visible by default. Never start the h1, tagline, or any LCP text at opacity 0.
 
 # Absolute DO NOTs
 - Do not use Tailwind for dynamic values — use CSS custom properties

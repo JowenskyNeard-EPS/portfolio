@@ -7,8 +7,9 @@ alwaysApply: true
 
 ## 1. Branch
 ```
-git checkout -b feature/[name]
+git checkout -b [type]/[name]
 ```
+Branch types are listed under Branch naming.
 
 ## 2. Overview
 One paragraph: what this feature is, what it does, what files it touches.
@@ -31,7 +32,7 @@ When all tasks complete:
 
 ## 6. Feature commit
 ```
-feat(scope): complete [feature name]
+type(scope): complete [task name]
 ```
 
 ## 7. PR message
@@ -55,11 +56,17 @@ One sentence. What changed.
 
 ## 8. Repeat on next feature.
 
+## Guardrails
+- Never edit or commit on `main`. If the current branch is `main`, stop and say so.
+- Do one task at a time. Stop after the commit message and do not start the next task.
+- Do not run git commands unless the prompt asks for them.
+- Do not end with questions or offers to continue.
+
 ---
 
 # Branch naming
 ```
-feature/[name]    new feature
+feat/[name]       new feature
 fix/[name]        bug fix
 refactor/[name]   no behavior change
 perf/[name]       performance improvement
@@ -71,28 +78,22 @@ chore/[name]      tooling, config, deps
 type(scope): short description (max 72 chars)
 ```
 Types: `feat` `fix` `style` `refactor` `perf` `chore` `docs`
-Scopes: `hero` `about` `work` `skills` `employment` `writing` `contact` `cursor` `scroll` `motion` `gl` `tokens` `layout`
+Scopes: `hero` `about` `work` `skills` `employment` `writing` `contact` `cursor` `scroll` `motion` `gl` `tokens` `layout` `rules` `seo` `a11y` `resume` `content`
 
 ---
 
 # Build sequence — do not skip ahead
+The original 18 features are shipped. The current sequence is the cleanup below. Do not skip ahead.
+
 ```
-01  chore/scaffold       Next.js, TypeScript, folder structure
-02  chore/tokens         CSS custom properties, fonts, reset
-03  feat/layout          Root layout, providers, smooth scroll
-04  feat/cursor          Custom cursor, all states, magnetic
-05  feat/hero            Hero section, WebGL shader, particles
-06  feat/about           About section, scroll reveal, tonal shift
-07  feat/work            Work section, horizontal scroll, FLIP
-08  feat/skills          Force-directed graph, physics, interaction
-09  feat/employment      Typography timeline, scroll reveals
-10  feat/writing         Editorial grid, hover behaviors
-11  feat/contact         Contact section, copy interaction, pulse
-12  feat/transitions     Curtain transitions, CLIP
-13  feat/sound           Tone.js, ambient, interaction sounds
-14  feat/easter-eggs     All 7 hidden interactions
-15  feat/mobile          Mobile adaptations, touch behaviors
-16  perf/optimization    Bundle, lazy loading, Core Web Vitals
-17  chore/accessibility  Full audit, skip links, focus states
-18  chore/seo            Metadata, OG images, sitemap
+01  chore/rules-update              Align rules with new plan
+02  refactor/remove-skills-graph    Replace graph with plain grouped list, drop d3-force
+03  refactor/motion-diet            Remove sound, cursor, curtain, Lenis, pinned About, eggs except console, unused tokens
+04  feat/hero-clarity               Immediate text, visible role line
+05  feat/contact-resume             Real mailto plus copy, visible links, corrected resume
+06  feat/about-rewrite              New copy, simple two-column layout
+07  feat/work-case-studies          Mount Work, case study template, two projects
+08  feat/writing                    Mount Writing, real posts, post routes
+09  chore/seo-host                  Apex or www, canonical, sitemap, descriptions
+10  chore/audit-final               Text sizes, reduced motion default, Lighthouse, README, font TODOs, inline style and raw hex cleanup
 ```
