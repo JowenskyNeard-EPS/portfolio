@@ -26,7 +26,7 @@ export const employment: EmploymentEntry[] = [
   {
     id: '1password',
     company: '1Password',
-    role: 'Frontend Engineer',
+    role: 'Lead Frontend Engineer',
     startYear: '2021',
     endYear: '2025',
     description:
