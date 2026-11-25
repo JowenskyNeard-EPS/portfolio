@@ -1,41 +1,20 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useState } from 'react'
 
 import styles from './Writing.module.css'
 
 import { WritingCard } from '@/components/sections/writing/WritingCard'
 import { WritingFeatured } from '@/components/sections/writing/WritingFeatured'
+import { useWritingSectionReveal } from '@/components/sections/writing/useWritingSectionReveal'
+import type { WritingInteraction } from '@/components/sections/writing/writingInteraction'
 import { Label } from '@/components/ui/Label'
 import { featuredWriting, writingCards } from '@/content/writing'
-import { useCursor } from '@/hooks/useCursor'
-import { useSectionEnterSound } from '@/components/core/sound/useSectionEnterSound'
-import { useWritingSectionReveal } from '@/components/sections/writing/useWritingSectionReveal'
-import { CURSOR_STATES } from '@/lib/cursor'
-import type { WritingInteraction } from '@/components/sections/writing/writingInteraction'
 
 export const Writing = () => {
   const [hoveredId, setHoveredId] = useState<string | null>(null)
-  const { setState } = useCursor()
   const { sectionRef, labelRef, gridRef, titleInnerRef, cardRefs } =
     useWritingSectionReveal()
-
-  useSectionEnterSound(sectionRef)
-
-  useEffect(() => {
-    if (hoveredId) {
-      setState(CURSOR_STATES.text)
-      return
-    }
-
-    setState(CURSOR_STATES.default)
-  }, [hoveredId, setState])
-
-  useEffect(() => {
-    return () => {
-      setState(CURSOR_STATES.default)
-    }
-  }, [setState])
 
   const handleHover = useCallback((id: string | null) => {
     setHoveredId(id)

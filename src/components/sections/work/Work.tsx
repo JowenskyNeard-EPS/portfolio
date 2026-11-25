@@ -7,11 +7,8 @@ import styles from './Work.module.css'
 import { WorkSlide } from '@/components/sections/work/WorkSlide'
 import { projects } from '@/content/work'
 import { useIsMobile } from '@/hooks/useBreakpoint'
-import { useCursor } from '@/hooks/useCursor'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { useWorkSectionKeys } from '@/components/sections/work/useWorkSectionKeys'
-import { useSectionEnterSound } from '@/components/core/sound/useSectionEnterSound'
-import { CURSOR_STATES } from '@/lib/cursor'
 import { Flip, gsap, ScrollTrigger } from '@/lib/gsap'
 import { consumeReverseFlipState } from '@/lib/flipState'
 import { getWorkSlide } from '@/components/sections/work/workSlideRefs'
@@ -25,18 +22,7 @@ export const Work = () => {
   const hintRef = useRef<HTMLParagraphElement>(null)
   const isMobile = useIsMobile()
   const { prefersReducedMotion } = useReducedMotion()
-  const { setState } = useCursor()
   const handleSectionKeyDown = useWorkSectionKeys({ sectionRef })
-
-  useSectionEnterSound(sectionRef)
-
-  useEffect(() => {
-    setState(CURSOR_STATES.default)
-
-    return () => {
-      setState(CURSOR_STATES.default)
-    }
-  }, [setState])
 
   useEffect(() => {
     const section = sectionRef.current

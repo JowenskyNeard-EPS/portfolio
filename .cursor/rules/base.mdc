@@ -9,7 +9,7 @@ Audience: hiring managers reading in the first 30 seconds. See plan.mdc.
 
 # Stack
 Next.js 14 (App Router) · TypeScript strict · Tailwind CSS + CSS custom properties · GSAP 3 · Framer Motion 11 · Vercel
-Hero background only: Three.js + React Three Fiber. Being removed, do not add new usage: Lenis, d3-force, Tone.js, custom cursor, page-transition curtain.
+Hero background only: Three.js + React Three Fiber. Removed, do not add: Lenis, d3-force, Tone.js, custom cursor, page-transition curtain.
 
 # Content integrity
 - No invented projects, metrics, dates, employers, or skill context lines

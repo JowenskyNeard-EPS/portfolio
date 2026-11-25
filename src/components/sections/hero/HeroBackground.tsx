@@ -74,14 +74,5 @@ export const HeroBackground = ({
     )
   }
 
-  return (
-    <>
-      <div className={styles.background} aria-hidden="true" />
-      {!isMobile ? (
-        <span className={styles.hiddenVersion} aria-hidden="true">
-          v1.0.0
-        </span>
-      ) : null}
-    </>
-  )
+  return <div className={styles.background} aria-hidden="true" />
 }

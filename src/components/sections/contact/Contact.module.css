@@ -46,7 +46,6 @@
   color: var(--color-mist);
   text-decoration: none;
   transition: color 200ms var(--ease-enter);
-  cursor: none;
 }
 
 .email:hover,
@@ -107,7 +106,6 @@
   letter-spacing: var(--tracking-mono);
   color: var(--color-mist);
   text-decoration: none;
-  cursor: none;
   transition: color var(--duration-fast) var(--ease-enter);
 }
 

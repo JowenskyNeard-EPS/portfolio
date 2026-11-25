@@ -7,7 +7,6 @@
   background: transparent;
   text-align: left;
   width: 100%;
-  cursor: none;
   transition: opacity var(--duration-fast) var(--ease-enter);
 }
 

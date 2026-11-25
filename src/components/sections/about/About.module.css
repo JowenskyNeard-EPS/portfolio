@@ -1,7 +1,7 @@
 .section {
   position: relative;
   min-height: 100dvh;
-  background-color: var(--color-void);
+  background-color: var(--color-warm);
 }
 
 .grid {

@@ -7,13 +7,6 @@
 @tailwind utilities;
 
 @layer base {
-  html {
-    cursor: none;
-  }
-
-  html[data-cursor-disabled] {
-    cursor: auto;
-  }
   body {
     background-color: var(--color-void);
     color: var(--color-text);
@@ -21,9 +14,5 @@
     font-size: var(--text-body);
     line-height: var(--leading-body);
     letter-spacing: var(--tracking-ui);
-  }
-
-  html[data-inverted='true'] {
-    filter: invert(1) hue-rotate(180deg);
   }
 }

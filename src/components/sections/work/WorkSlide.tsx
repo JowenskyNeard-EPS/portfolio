@@ -8,12 +8,9 @@ import styles from './WorkSlide.module.css'
 
 import { Tag } from '@/components/ui/Tag'
 import type { Project } from '@/content/work'
-import { useCursor } from '@/hooks/useCursor'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
-import { useSound } from '@/hooks/useSound'
-import { CURSOR_STATES } from '@/lib/cursor'
 import { Flip } from '@/lib/gsap'
-import { setFlipState, setSkipNextTransition } from '@/lib/flipState'
+import { setFlipState } from '@/lib/flipState'
 import { IMAGE_BLUR_DATA_URL } from '@/lib/imagePlaceholder'
 import { registerWorkSlide } from '@/components/sections/work/workSlideRefs'
 
@@ -34,8 +31,6 @@ export const WorkSlide = ({ project, index, total }: WorkSlideProps) => {
   const slideRef = useRef<HTMLButtonElement | null>(null)
   const [isSettled, setIsSettled] = useState(false)
   const { prefersReducedMotion } = useReducedMotion()
-  const { setState } = useCursor()
-  const { playSound } = useSound()
 
   useEffect(() => {
     const slide = slideRef.current
@@ -59,15 +54,6 @@ export const WorkSlide = ({ project, index, total }: WorkSlideProps) => {
     }
   }, [])
 
-  const handlePointerEnter = (): void => {
-    setState(CURSOR_STATES.project)
-    playSound('project:hover')
-  }
-
-  const handlePointerLeave = (): void => {
-    setState(CURSOR_STATES.default)
-  }
-
   const handleClick = (): void => {
     const slide = slideRef.current
     if (!slide) {
@@ -81,7 +67,6 @@ export const WorkSlide = ({ project, index, total }: WorkSlideProps) => {
 
     const state = Flip.getState(slide)
     setFlipState(state)
-    setSkipNextTransition(true)
 
     Flip.to(state, {
       duration: 0.7,
@@ -113,8 +98,6 @@ export const WorkSlide = ({ project, index, total }: WorkSlideProps) => {
       className={slideClassName}
       data-project-id={project.id}
       aria-label={project.title}
-      onPointerEnter={handlePointerEnter}
-      onPointerLeave={handlePointerLeave}
       onClick={handleClick}
     >
       {isVideoPath(project.visual) ? (

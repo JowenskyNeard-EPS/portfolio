@@ -1,17 +1,11 @@
 'use client'
 
 import { useFrame, useThree } from '@react-three/fiber'
-import { useEffect, useMemo, useRef, useSyncExternalStore, type RefObject } from 'react'
+import { useEffect, useMemo, useRef, type RefObject } from 'react'
 import * as THREE from 'three'
 
-import { useHeroRevealTexture } from '@/components/gl/useHeroRevealTexture'
-import { useMousePosition } from '@/hooks/useMousePosition'
-import {
-  getHeroFormation,
-  getHeroShapeMode,
-  subscribeHeroFormation,
-} from '@/components/sections/hero/heroFormation'
 import { getShaderSource } from '@/components/gl/shaderSource'
+import { useMousePosition } from '@/hooks/useMousePosition'
 
 import noiseGlsl from '@/shaders/noise.glsl'
 import fragmentGlsl from '@/shaders/hero.frag.glsl'
@@ -31,30 +25,7 @@ export const HeroScene = ({ progressRef }: HeroSceneProps) => {
   const targetMouse = useRef(new THREE.Vector2(-1, -1))
   const { viewport, size } = useThree()
 
-  const formation = useSyncExternalStore(
-    subscribeHeroFormation,
-    getHeroFormation,
-    () => 0,
-  )
-
-  const shapeMode = useSyncExternalStore(
-    subscribeHeroFormation,
-    getHeroShapeMode,
-    () => 0,
-  )
-
-  const placeholderTexture = useMemo(() => {
-    const texture = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1)
-    texture.needsUpdate = true
-    return texture
-  }, [])
-
-  useHeroRevealTexture(materialRef, placeholderTexture)
-
-  const vertexShader = useMemo(
-    () => getShaderSource(vertexGlsl),
-    [],
-  )
+  const vertexShader = useMemo(() => getShaderSource(vertexGlsl), [])
 
   const fragmentShader = useMemo(
     () => `${getShaderSource(noiseGlsl)}\n${getShaderSource(fragmentGlsl)}`,
@@ -65,13 +36,10 @@ export const HeroScene = ({ progressRef }: HeroSceneProps) => {
     () => ({
       uTime: { value: 0 },
       uProgress: { value: 0 },
-      uFormation: { value: 0 },
-      uShapeMode: { value: 0 },
       uMouse: { value: new THREE.Vector2(-1, -1) },
       uResolution: { value: new THREE.Vector2(size.width, size.height) },
-      uRevealTexture: { value: placeholderTexture },
     }),
-    [placeholderTexture, size.height, size.width],
+    [size.height, size.width],
   )
 
   useFrame(({ clock }) => {
@@ -95,8 +63,6 @@ export const HeroScene = ({ progressRef }: HeroSceneProps) => {
 
     material.uniforms.uTime.value = clock.getElapsedTime()
     material.uniforms.uProgress.value = progressRef.current
-    material.uniforms.uFormation.value = formation
-    material.uniforms.uShapeMode.value = shapeMode
     material.uniforms.uResolution.value.set(size.width, size.height)
   })
 

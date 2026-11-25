@@ -2,7 +2,14 @@
 
 import { AnimatePresence, motion } from 'framer-motion'
 import dynamic from 'next/dynamic'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useState } from 'react'
+
+import styles from './Contact.module.css'
+
+import { useContactCopy } from '@/components/sections/contact/useContactCopy'
+import { useContactReveal } from '@/components/sections/contact/useContactReveal'
+import { personal } from '@/content/personal'
+import { useReducedMotion } from '@/hooks/useReducedMotion'
 
 const ContactParticles = dynamic(
   () =>
@@ -11,16 +18,6 @@ const ContactParticles = dynamic(
     })),
   { ssr: false },
 )
-import styles from './Contact.module.css'
-
-import { personal } from '@/content/personal'
-import { useContactCopy } from '@/components/sections/contact/useContactCopy'
-import { useContactReveal } from '@/components/sections/contact/useContactReveal'
-import { useCursor } from '@/hooks/useCursor'
-import { useSectionEnterSound } from '@/components/core/sound/useSectionEnterSound'
-import { useSound } from '@/hooks/useSound'
-import { useReducedMotion } from '@/hooks/useReducedMotion'
-import { CURSOR_STATES } from '@/lib/cursor'
 
 const copiedVariants = {
   hidden: { opacity: 0, y: 4 },
@@ -37,13 +34,9 @@ const copiedVariants = {
 }
 
 export const Contact = () => {
-  const { setState } = useCursor()
   const { prefersReducedMotion } = useReducedMotion()
   const [particlesActive, setParticlesActive] = useState(false)
-  const { playSound } = useSound()
-  const { copied, copyEmail } = useContactCopy(personal.email, () => {
-    playSound('contact:copy')
-  })
+  const { copied, copyEmail } = useContactCopy(personal.email)
 
   const handleRevealComplete = useCallback(() => {
     if (!prefersReducedMotion) {
@@ -58,16 +51,6 @@ export const Contact = () => {
     signalRef,
     socialRef,
   } = useContactReveal({ onRevealComplete: handleRevealComplete })
-
-  useSectionEnterSound(sectionRef)
-
-  useEffect(() => {
-    setState(CURSOR_STATES.contact)
-
-    return () => {
-      setState(CURSOR_STATES.default)
-    }
-  }, [setState])
 
   const sectionClassName = [
     styles.section,

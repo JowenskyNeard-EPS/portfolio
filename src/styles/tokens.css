@@ -32,14 +32,11 @@
   /* Easing */
   --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-exit: cubic-bezier(0.7, 0, 1, 1);
-  --ease-cinematic: cubic-bezier(0.87, 0, 0.13, 1);
 
   /* Duration */
   --duration-micro: 150ms;
   --duration-fast: 300ms;
   --duration-medium: 600ms;
-  --duration-slow: 900ms;
-  --duration-cinematic: 1200ms;
 
   /* Spacing (8pt scale) */
   --space-1: 4px;
@@ -57,9 +54,6 @@
   --grid-cols: 12;
   --gutter: clamp(16px, 3vw, 48px);
   --margin: clamp(24px, 6vw, 120px);
-
-  /* Z-index */
-  --z-cursor: 40;
 }
 
 @media (max-width: 767px) {
