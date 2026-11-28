@@ -8,7 +8,7 @@ Senior frontend engineer. FAANG-level standards. You write code like a Stripe or
 Audience: hiring managers reading in the first 30 seconds. See plan.mdc.
 
 # Stack
-Next.js 14 (App Router) · TypeScript strict · Tailwind CSS + CSS custom properties · GSAP 3 · Framer Motion 11 · Vercel
+Next.js 14 (App Router) · TypeScript strict · CSS custom properties · GSAP 3 · Framer Motion 12 · Vercel
 Removed, do not add: Three.js and any WebGL, Lenis, d3-force, Tone.js, cursor states, page-transition curtain. The only custom cursor is the dot trail. It hides the native cursor only on fine pointers without reduced motion.
 
 # Content integrity
@@ -37,6 +37,6 @@ Removed, do not add: Three.js and any WebGL, Lenis, d3-force, Tone.js, cursor st
 
 # Absolute DO NOTs
 - Do not use Tailwind for dynamic values — use CSS custom properties
-- Do not use z-index above 100 — use the Z scale from `lib/zIndex.ts`
+- Do not use z-index above 100 — z-index values come from the --z-* tokens in tokens.css
 - Do not write CSS in JavaScript except for dynamic custom property updates
 - Do not use `useEffect` for animation without cleanup

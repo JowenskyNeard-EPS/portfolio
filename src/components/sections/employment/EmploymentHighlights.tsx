@@ -38,7 +38,6 @@ export const EmploymentHighlights = ({
         <motion.ul
           id={highlightsId}
           className={styles.highlights}
-          aria-live="polite"
           variants={listVariants}
           initial="hidden"
           animate="visible"

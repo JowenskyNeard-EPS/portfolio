@@ -86,9 +86,12 @@ export const EmploymentItem = ({ entry, interaction }: EmploymentItemProps) => {
             className={styles.toggle}
             aria-expanded={interaction.isExpanded}
             aria-controls={highlightsId}
+            aria-label={`${interaction.isExpanded ? 'Hide' : 'Show'} highlights for ${entry.company}`}
             onClick={() => interaction.onToggle(entry.id)}
           >
-            {interaction.isExpanded ? '−' : '+'}
+            <span aria-hidden="true">
+              {interaction.isExpanded ? '−' : '+'}
+            </span>
           </button>
         ) : null}
       </div>
