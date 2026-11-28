@@ -57,6 +57,6 @@ LCP under 1.2s. The h1 is the LCP element and must never start at opacity 0. CLS
 
 ## Accessibility
 - prefers-reduced-motion: no animation beyond instant opacity
-- Full keyboard navigation. No skip link; the main landmark covers it.
+- Full keyboard navigation and a skip link to #main-content.
 - Visible focus ring on every interactive element
 - Semantic HTML, minimum 12px for any new text

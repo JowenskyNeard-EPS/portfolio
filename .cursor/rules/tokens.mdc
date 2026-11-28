@@ -18,6 +18,7 @@ alwaysApply: false
   --color-signal:  #C8FF00;
   --color-text:    #E8E8E0;
   --color-on-signal: #050505;
+  --color-glow:    #1a1a1a;
 }
 ```
 
@@ -40,7 +41,7 @@ alwaysApply: false
 --text-hero:    clamp(56px, 8vw, 120px);
 --text-section: clamp(32px, 4vw, 64px);
 --text-body:    clamp(15px, 1.2vw, 17px);
---text-label:   10px;
+--text-label:   12px;
 --text-mono:    13px;
 ```
 
@@ -92,17 +93,7 @@ alwaysApply: false
 ```
 
 ## Z-index scale — never exceed 100
-```ts
-export const Z = {
-  base:    0,
-  raised:  10,
-  overlay: 20,
-  header:  20,
-  modal:   30,
-  cursor:  40,
-  toast:   50,
-} as const
-```
+z-index values come from the --z-* tokens in tokens.css.
 
 ## CSS rules
 - Never hardcode hex values outside src/styles/tokens.css
@@ -110,4 +101,4 @@ export const Z = {
 - Use clamp() for all fluid values
 - BEM only when CSS Modules aren't available
 - Section vertical padding is var(--section-space) on top and bottom. Never stack extra padding between sections.
-- New text is 12px or larger. --text-label (10px) and other small text are raised in chore/audit-final.
+- All text is 12px or larger.

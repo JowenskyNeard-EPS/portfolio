@@ -30,7 +30,7 @@
   pointer-events: none;
   background: radial-gradient(
     ellipse at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    #1a1a1a 0%,
+    var(--color-glow) 0%,
     var(--color-void) 60%
   );
   transition: background 0.8s ease;
