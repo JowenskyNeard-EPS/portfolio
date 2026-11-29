@@ -1,0 +1,40 @@
+import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+
+import { Icon } from './Icon'
+
+const meta = {
+  title: 'UI/Icon',
+  component: Icon,
+  tags: ['autodocs'],
+  args: {
+    name: 'github',
+  },
+  argTypes: {
+    name: {
+      control: 'select',
+      options: ['github', 'linkedin', 'mail', 'file'],
+    },
+  },
+} satisfies Meta<typeof Icon>
+
+export default meta
+
+type Story = StoryObj<typeof meta>
+
+export const Default: Story = {}
+
+export const GitHub: Story = {
+  args: { name: 'github' },
+}
+
+export const LinkedIn: Story = {
+  args: { name: 'linkedin' },
+}
+
+export const Mail: Story = {
+  args: { name: 'mail' },
+}
+
+export const File: Story = {
+  args: { name: 'file' },
+}
