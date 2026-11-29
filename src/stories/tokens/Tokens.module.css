@@ -1,0 +1,126 @@
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-8);
+  color: var(--color-text);
+}
+
+.title {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--color-mist);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(var(--space-32), 14rem) minmax(0, 1fr) minmax(0, 1.5fr);
+  align-items: center;
+  gap: var(--space-6);
+  padding-block: var(--space-3);
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--color-mist) 30%, transparent);
+}
+
+.name,
+.value {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  overflow-wrap: anywhere;
+}
+
+.name {
+  color: var(--color-text);
+}
+
+.value {
+  color: var(--color-mist);
+}
+
+.preview {
+  display: flex;
+  align-items: center;
+  min-height: var(--space-8);
+  overflow: hidden;
+}
+
+.swatch {
+  width: var(--space-16);
+  height: var(--space-8);
+  border: 1px solid color-mix(in srgb, var(--color-mist) 50%, transparent);
+  background-color: var(--token);
+}
+
+.type {
+  font-family: var(--font-display);
+  font-size: var(--token);
+  line-height: var(--leading-display);
+  white-space: nowrap;
+}
+
+.space {
+  width: var(--token);
+  height: var(--space-3);
+  background-color: var(--color-signal);
+}
+
+.track {
+  display: flex;
+  width: var(--space-32);
+  border: 1px solid color-mix(in srgb, var(--color-mist) 50%, transparent);
+}
+
+.dot {
+  width: var(--space-4);
+  height: var(--space-4);
+  background-color: var(--color-signal);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dot {
+    transition: transform var(--duration) var(--ease);
+  }
+
+  .track:hover .dot {
+    transform: translateX(calc(var(--space-32) - var(--space-4) - 2px));
+  }
+}
+
+.layers {
+  position: relative;
+  width: var(--space-12);
+  height: var(--space-8);
+}
+
+.layerBase,
+.layerToken {
+  position: absolute;
+  width: var(--space-8);
+  height: var(--space-6);
+}
+
+.layerBase {
+  top: 0;
+  left: 0;
+  z-index: 0;
+  background-color: var(--color-mist);
+}
+
+.layerToken {
+  top: var(--space-2);
+  left: var(--space-4);
+  z-index: var(--token);
+  background-color: var(--color-signal);
+}
