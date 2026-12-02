@@ -40,3 +40,26 @@ Removed, do not add: Three.js and any WebGL, Lenis, d3-force, Tone.js, cursor st
 - Do not use z-index above 100 — z-index values come from the --z-* tokens in tokens.css
 - Do not write CSS in JavaScript except for dynamic custom property updates
 - Do not use `useEffect` for animation without cleanup
+
+# Code style
+
+## Naming
+- Use explicit names. `isMenuOpen`, not `open`. `projectList`, not `list`. `handleSubmitClick`, not `onClick2`.
+- No single-letter names except `i` in a simple index loop. Write `event`, not `e`.
+- No abbreviations, except `props`, `ref`, `id`, `url`.
+- Booleans start with `is`, `has`, `should`, or `can`.
+- Handlers inside a component start with `handle`. Callback props start with `on`.
+
+## Simplicity
+- Prefer simple code over clever code. If two approaches work, pick the one a new reader understands first.
+- No abstraction until the second real use. No generic helper for a single caller.
+- Use early returns. No more than two levels of nesting. No nested ternaries.
+- Keep functions short enough to read without scrolling, about 30 lines.
+- Do not add a dependency for something a few lines of code can do.
+
+## Organization
+- Components: PascalCase file, one per file, in src/components/ui, core, or sections.
+- Hooks in src/hooks, named useThing.ts. Utilities in src/lib. Types in src/types. Content in src/content.
+- Keep a component, its CSS module, and its story next to each other in the same folder.
+- Order inside a file: imports, types, constants, component. Constants and animation variants live above the component, never inside it.
+- The import order in components.mdc applies to every file, not only components.
