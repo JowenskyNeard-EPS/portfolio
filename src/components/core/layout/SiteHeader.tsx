@@ -21,6 +21,17 @@ export const SiteHeader = () => (
               </a>
             </li>
           ))}
+          <li>
+            <a
+              className={styles.sectionLink}
+              href={personal.storybook}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Storybook (opens in new tab)"
+            >
+              Storybook
+            </a>
+          </li>
         </ul>
       </nav>
 
