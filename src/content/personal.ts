@@ -11,6 +11,7 @@ export const personal = {
   email: 'wenskybr@gmail.com',
   github: 'https://github.com/jowenskyneard-eps',
   linkedin: 'https://linkedin.com/in/jowenskyneard',
+  storybook: 'https://storybook.jowensky.com',
   resume: {
     href: '/resume/Engineer_Resume.pdf',
     downloadAs: 'Jowensky_Neard_Resume.pdf',
