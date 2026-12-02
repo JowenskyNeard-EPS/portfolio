@@ -16,6 +16,24 @@
   background-size: 180px 180px;
 }
 
+.section::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 40%;
+  /* Above the fixed noise (5) so the fade ends at pure void, matching About. Below content (10). */
+  z-index: 6;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in srgb, var(--color-void) 30%, transparent) 40%,
+    color-mix(in srgb, var(--color-void) 75%, transparent) 75%,
+    var(--color-void) 100%
+  );
+}
+
 .backgroundWrap {
   position: fixed;
   inset: 0;
