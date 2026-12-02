@@ -24,10 +24,12 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {}
 
 export const GitHub: Story = {
+  name: 'GitHub',
   args: { name: 'github' },
 }
 
 export const LinkedIn: Story = {
+  name: 'LinkedIn',
   args: { name: 'linkedin' },
 }
 
