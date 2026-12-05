@@ -9,7 +9,8 @@ Audience: hiring managers reading in the first 30 seconds. See plan.mdc.
 
 # Stack
 Next.js 14 (App Router) · TypeScript strict · CSS custom properties · GSAP 3 · Framer Motion 12 · Vercel
-Removed, do not add: Three.js and any WebGL, Lenis, d3-force, Tone.js, cursor states, page-transition curtain. The only custom cursor is the dot trail. It hides the native cursor only on fine pointers without reduced motion.
+Removed, do not add: Lenis, d3-force, Tone.js, cursor states, page-transition curtain. The only custom cursor is the dot trail. It hides the native cursor only on fine pointers without reduced motion.
+Allowed: Three.js via @react-three/fiber in the hero scene only. Lazy-loaded after first paint, static poster fallback, synchronous WebGL2 check (no network), render loop paused off-screen, single frame under reduced motion, skipped on mobile. No WebGL anywhere else.
 
 # Content integrity
 - No invented projects, metrics, dates, employers, or skill context lines

@@ -38,7 +38,8 @@ Two projects ship first: a human-in-the-loop AI agent console (Python, FastAPI, 
 
 ## Motion
 - Light reveals on scroll: opacity and small y only. Nothing blocks reading.
-- No WebGL. The hero keeps a soft CSS pointer glow; every other section sits on plain void.
+- Allowed: Three.js via @react-three/fiber in the hero scene only. Lazy-loaded after first paint, static poster fallback, synchronous WebGL2 check (no network), render loop paused off-screen, single frame under reduced motion, skipped on mobile. No WebGL anywhere else.
+- The hero keeps a soft CSS pointer glow; every other section sits on plain void.
 - Custom cursor: a dot with an 8-dot trail replaces the native cursor on fine pointers only. No cursor states, no hover growth, no sound. Touch and reduced motion keep the native cursor.
 - Removed, do not rebuild or extend: sound (Tone.js), page-transition curtain, Lenis smooth scroll, pinned sections, parallax, skills force graph, Konami, logo-hold, idle-trail, gyro and skills-node easter eggs.
 - Keep the DevTools console message.
