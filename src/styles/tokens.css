@@ -58,6 +58,7 @@
   --header-height: 56px;
 
   /* Z-index */
+  --z-scene: 1;
   --z-header: 20;
   --z-cursor: 40;
 }
