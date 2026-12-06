@@ -2,6 +2,7 @@ import { Component, type ReactNode } from 'react'
 
 interface HeroSceneErrorBoundaryProps {
   children: ReactNode
+  onFailure: () => void
 }
 
 interface HeroSceneErrorBoundaryState {
@@ -16,6 +17,12 @@ export class HeroSceneErrorBoundary extends Component<
 
   static getDerivedStateFromError(): HeroSceneErrorBoundaryState {
     return { hasError: true }
+  }
+
+  componentDidCatch(): void {
+    const { onFailure } = this.props
+
+    onFailure()
   }
 
   render(): ReactNode {
