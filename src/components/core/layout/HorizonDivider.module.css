@@ -1,0 +1,33 @@
+.divider {
+  position: relative;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+/* The stroke is centered on the box's bottom edge. Lifting the box 0.5px keeps the full 1px above the seam. */
+.box {
+  --draw-ease: linear;
+
+  position: absolute;
+  bottom: 0.5px;
+  inset-inline: var(--margin);
+  height: 8px;
+}
+
+.ripples {
+  --draw-ease: var(--ease-enter);
+
+  position: absolute;
+  bottom: 0;
+  left: 4%;
+  width: 160px;
+  height: 8px;
+}
+
+@media (min-width: 768px) {
+  .divider {
+    --duration-draw: var(--duration-draw-long);
+  }
+}

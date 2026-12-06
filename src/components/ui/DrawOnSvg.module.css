@@ -18,6 +18,9 @@
   stroke-width: 1;
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
+}
+
+.svg:not([preserveAspectRatio='none']) path {
   vector-effect: non-scaling-stroke;
 }
 
@@ -27,8 +30,13 @@
 
 .svg[data-draw='drawn'] path {
   stroke-dashoffset: 0;
-  transition: stroke-dashoffset var(--duration-draw) var(--ease-enter)
-    calc(var(--draw-index, 0) * var(--motif-draw-stagger));
+  transition-property: stroke-dashoffset;
+  transition-duration: calc(var(--duration-draw) * var(--draw-span, 1));
+  transition-delay: calc(
+    var(--duration-draw) * var(--draw-start, 0) + var(--draw-index, 0) *
+      var(--motif-draw-stagger)
+  );
+  transition-timing-function: var(--draw-ease, var(--ease-enter));
 }
 
 @media (prefers-reduced-motion: reduce) {
