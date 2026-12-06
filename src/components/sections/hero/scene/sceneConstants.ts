@@ -4,6 +4,10 @@ export const CAMERA_FAR = 140
 export const CAMERA_POSITION: [number, number, number] = [0, 1.8, 18]
 export const CAMERA_ROTATION: [number, number, number] = [0, 0, 0]
 
+export const SKY_BRIGHTNESS_NIGHT = 1
+export const SKY_BRIGHTNESS_DAWN_DUSK = 0.6
+export const SKY_BRIGHTNESS_DAY = 0.3
+
 export const WATER_Y = 0
 export const BOAT_Z = -33
 export const BOAT_SCALE = 1.25

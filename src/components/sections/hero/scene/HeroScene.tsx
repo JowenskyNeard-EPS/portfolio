@@ -13,6 +13,7 @@ import { Reflection } from '@/components/sections/hero/scene/Reflection'
 import { RippleRings } from '@/components/sections/hero/scene/RippleRings'
 import { SceneClock } from '@/components/sections/hero/scene/SceneClock'
 import { SceneReadySignal } from '@/components/sections/hero/scene/SceneReadySignal'
+import { SkyLayer } from '@/components/sections/hero/scene/SkyLayer'
 import { Terrain } from '@/components/sections/hero/scene/Terrain'
 import { createMossGeometry } from '@/components/sections/hero/scene/mossGeometry'
 import { createMossMaterial } from '@/components/sections/hero/scene/mossMaterial'
@@ -89,6 +90,11 @@ export const HeroScene = ({ onFirstFrame }: HeroSceneProps) => {
           isAnimated={isAnimated}
         />
         <SceneReadySignal onReady={onFirstFrame} />
+        <SkyLayer
+          colors={colors}
+          uniforms={sceneUniforms}
+          isAnimated={isAnimated}
+        />
         <Terrain
           color={colors.mist}
           sampleHeight={sampleHeight}

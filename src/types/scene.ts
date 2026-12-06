@@ -13,6 +13,12 @@ export interface DrawWindow {
   end: number
 }
 
+export interface MoonPhase {
+  fraction: number
+  phase: number
+  waxing: boolean
+}
+
 export type OakId = 'foreground-left' | 'mid-right' | 'far-left'
 
 export interface MossAnchor {
