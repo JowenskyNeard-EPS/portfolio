@@ -8,18 +8,30 @@
 
 .poster {
   --poster-fade-duration: 400ms;
+  --poster-horizon: 54.5%;
 
   position: absolute;
   inset: 0;
-  background-color: color-mix(in srgb, var(--color-mist) 18%, transparent);
-  -webkit-mask-image: url('/hero/scene-poster.svg');
-  mask-image: url('/hero/scene-poster.svg');
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  mask-position: center;
-  -webkit-mask-size: cover;
-  mask-size: cover;
+  background-image: linear-gradient(var(--motif-stroke), var(--motif-stroke));
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  background-position: 0 var(--poster-horizon);
+}
+
+.poster[data-poster='full'] {
+  background-image: none;
+  background-color: var(--motif-stroke);
+  -webkit-mask: url('/hero/scene-poster.svg') center / cover no-repeat;
+  mask: url('/hero/scene-poster.svg') center / cover no-repeat;
+}
+
+@media (max-width: 767px) {
+  .poster {
+    background-image: none;
+    background-color: var(--motif-stroke);
+    -webkit-mask: url('/hero/scene-poster.svg') center / cover no-repeat;
+    mask: url('/hero/scene-poster.svg') center / cover no-repeat;
+  }
 }
 
 .posterHidden {

@@ -12,7 +12,10 @@ import { useIsMobile } from '@/hooks/useBreakpoint'
 
 import styles from './HeroSceneLoader.module.css'
 
-const SceneUnavailable: ComponentType<HeroSceneProps> = () => null
+// Rendering this throws, so a failed chunk reaches the error boundary's onFailure.
+const SceneUnavailable: ComponentType<HeroSceneProps> = () => {
+  throw new Error('Hero scene chunk failed to load')
+}
 
 const reportSceneLoadError = (error: unknown): void => {
   if (process.env.NODE_ENV === 'development') {
@@ -55,6 +58,7 @@ const scheduleAfterFirstPaint = (callback: () => void): (() => void) => {
 export const HeroSceneLoader = () => {
   const [isSceneRequested, setIsSceneRequested] = useState(false)
   const [isSceneReady, setIsSceneReady] = useState(false)
+  const [hasSceneFailed, setHasSceneFailed] = useState(false)
   const isMobile = useIsMobile()
 
   useEffect(() => {
@@ -63,7 +67,10 @@ export const HeroSceneLoader = () => {
     }
 
     return scheduleAfterFirstPaint(() => {
-      setIsSceneRequested(canUseWebGL2())
+      const canRenderScene = canUseWebGL2()
+
+      setIsSceneRequested(canRenderScene)
+      setHasSceneFailed(!canRenderScene)
     })
   }, [isMobile])
 
@@ -71,16 +78,24 @@ export const HeroSceneLoader = () => {
     setIsSceneReady(true)
   }, [])
 
+  const handleSceneFailure = useCallback(() => {
+    setHasSceneFailed(true)
+  }, [])
+
   const shouldRenderScene = isSceneRequested && !isMobile
-  const posterClassName = isSceneReady
+  const shouldHidePoster = isSceneReady && !hasSceneFailed
+  const posterClassName = shouldHidePoster
     ? `${styles.poster} ${styles.posterHidden}`
     : styles.poster
 
   return (
     <div className={styles.root} aria-hidden="true">
-      <div className={posterClassName} />
+      <div
+        className={posterClassName}
+        data-poster={hasSceneFailed ? 'full' : undefined}
+      />
       {shouldRenderScene ? (
-        <HeroSceneErrorBoundary>
+        <HeroSceneErrorBoundary onFailure={handleSceneFailure}>
           <HeroScene onFirstFrame={handleFirstFrame} />
         </HeroSceneErrorBoundary>
       ) : null}
