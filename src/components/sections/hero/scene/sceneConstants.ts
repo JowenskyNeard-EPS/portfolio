@@ -1,0 +1,39 @@
+export const CAMERA_FOV = 35
+export const CAMERA_NEAR = 0.1
+export const CAMERA_FAR = 140
+export const CAMERA_POSITION: [number, number, number] = [0, 1.8, 18]
+export const CAMERA_ROTATION: [number, number, number] = [0.066, 0, 0]
+
+const CAMERA_Z = CAMERA_POSITION[2]
+const NEAR_DISTANCE = 10
+const FAR_DISTANCE = 64
+const FAR_ALPHA = 0.03
+const FADE_CURVE = 0.75
+
+export const TAU = Math.PI * 2
+
+export const getCameraDistance = (z: number): number => CAMERA_Z - z
+
+export const clamp = (value: number, min: number, max: number): number => {
+  return Math.min(max, Math.max(min, value))
+}
+
+export const lerp = (from: number, to: number, amount: number): number => {
+  return from + (to - from) * amount
+}
+
+export const smoothstep = (amount: number): number => {
+  const clamped = clamp(amount, 0, 1)
+  return clamped * clamped * (3 - 2 * clamped)
+}
+
+export const getDepthAlpha = (z: number): number => {
+  const distance = getCameraDistance(z)
+  const depthAmount = clamp(
+    (distance - NEAR_DISTANCE) / (FAR_DISTANCE - NEAR_DISTANCE),
+    0,
+    1,
+  )
+
+  return lerp(1, FAR_ALPHA, Math.pow(depthAmount, FADE_CURVE))
+}
