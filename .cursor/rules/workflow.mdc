@@ -62,6 +62,11 @@ One sentence. What changed.
 - Do not run git commands unless the prompt asks for them.
 - Do not end with questions or offers to continue.
 
+## Cursor and git
+- Cursor never commits, stages, pushes, or switches branches. The user reviews the diff and commits.
+- Never create git worktrees or debug files inside the repo. Use /tmp and clean up.
+- Do not run `npm run build` in the repo while `next dev` is running (shared .next). Use a /tmp copy.
+
 ---
 
 # Branch naming
