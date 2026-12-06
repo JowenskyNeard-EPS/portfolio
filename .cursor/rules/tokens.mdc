@@ -26,6 +26,7 @@ alwaysApply: false
 - Used sparingly — one element per viewport maximum
 - Always feels emitting, never flat
 - Scarcity is what makes it electric
+- Motifs never use signal.
 
 ## Typography
 ```css
@@ -67,6 +68,17 @@ alwaysApply: false
   --duration-micro:      150ms;
   --duration-fast:       300ms;
   --duration-medium:     600ms;
+  --duration-draw:       1600ms;  /* 800ms at max-width 767px */
+  --duration-draw-long:  2400ms;  /* horizon divider line only */
+}
+```
+
+## Motif tokens
+```css
+:root {
+  --motif-stroke:        color-mix(in srgb, var(--color-mist) 25%, transparent);
+  --motif-stroke-faint:  color-mix(in srgb, var(--color-mist) 14%, transparent);
+  --motif-draw-stagger:  120ms;
 }
 ```
 

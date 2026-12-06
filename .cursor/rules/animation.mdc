@@ -64,6 +64,7 @@ export const staggerContainer = {
 ## Scroll rules
 - No pinning, no scrub, no parallax, no smooth-scroll library
 - Reveals use opacity and y under 24px, 600ms or less
+- Motif draw-on: a single stroke is 1800ms or less (--duration-draw); only the horizon divider line may use --duration-draw-long (2400ms). Once, CSS transition.
 
 ## Visibility
 - Text is visible in CSS by default
