@@ -37,6 +37,13 @@
   --duration-micro: 150ms;
   --duration-fast: 300ms;
   --duration-medium: 600ms;
+  --duration-draw: 1600ms;
+  --duration-draw-long: 2400ms;
+
+  /* Motif */
+  --motif-stroke: color-mix(in srgb, var(--color-mist) 25%, transparent);
+  --motif-stroke-faint: color-mix(in srgb, var(--color-mist) 14%, transparent);
+  --motif-draw-stagger: 120ms;
 
   /* Spacing (8pt scale) */
   --space-1: 4px;
@@ -69,5 +76,6 @@
     --text-section: clamp(24px, 6vw, 40px);
     --margin: clamp(16px, 5vw, 32px);
     --gutter: clamp(12px, 4vw, 24px);
+    --duration-draw: 800ms;
   }
 }

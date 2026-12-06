@@ -47,6 +47,8 @@ import styles from './Hero.module.css'
 | `<Label>` | Mono, 12px minimum, 0.05em tracking, muted |
 | `<Line>` | 1px rule, scaleX 0→1 on scroll entry |
 | `<Reveal>` | Fades in on scroll entry: opacity and y under 24px |
+| `<DrawOnSvg>` | Planned. aria-hidden SVG motif wrapper, strokes draw on once at scroll entry. See docs/scene-expansion-concept.md |
+| `<HorizonDivider>` | Planned. aria-hidden 1px horizon line between sections, optional seam motif slot. See docs/scene-expansion-concept.md |
 
 ## Section art direction
 | Section | Tone |

@@ -37,9 +37,9 @@ A sticky header holds section links (About, Skills, Experience) and icon links f
 Two projects ship first: a human-in-the-loop AI agent console (Python, FastAPI, React) and a design system showcase (tokens, Storybook, visual regression).
 
 ## Motion
-- Light reveals on scroll: opacity and small y only. Nothing blocks reading.
-- Allowed: Three.js via @react-three/fiber in the hero scene only. Lazy-loaded after first paint, static poster fallback, synchronous WebGL2 check (no network), render loop paused off-screen, single frame under reduced motion, skipped on mobile. No WebGL anywhere else. Site-wide expansion of the scene concept is a pending concept task; revisit the no-WebGL rule first.
-- The hero keeps a soft CSS pointer glow; every other section sits on plain void. The glow and the concentric-circle background are legacy and will be reviewed once the sky lands. Do not remove them before then.
+- Light reveals on scroll: opacity and small y only. Nothing blocks reading. Exception: motif draw-on (stroke-dashoffset, once, CSS only).
+- Allowed: Three.js via @react-three/fiber in the hero scene only. Lazy-loaded after first paint, static poster fallback, synchronous WebGL2 check (no network), render loop paused off-screen, single frame under reduced motion, skipped on mobile. No WebGL anywhere else. Decided: hybrid. Later sections use static SVG motifs; see docs/scene-expansion-concept.md.
+- Sections sit on void and carry aria-hidden SVG motifs and horizon dividers. No pointer glow. Motifs never use signal or sit inside the text measure.
 - Custom cursor: a dot with an 8-dot trail replaces the native cursor on fine pointers only. No cursor states, no hover growth, no sound. Touch and reduced motion keep the native cursor.
 - Removed, do not rebuild or extend: sound (Tone.js), page-transition curtain, Lenis smooth scroll, pinned sections, parallax, skills force graph, Konami, logo-hold, idle-trail, gyro and skills-node easter eggs, typed role headline and live time/weather DOM layer.
 - Parallax is allowed only as camera movement inside the hero scene canvas (pointer and scroll dolly). Nowhere else in the DOM.
