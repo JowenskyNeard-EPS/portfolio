@@ -1,0 +1,15 @@
+.frame {
+  position: relative;
+  width: 240px;
+  aspect-ratio: 2 / 1;
+  margin: var(--space-8);
+}
+
+.spacer {
+  height: 150vh;
+  padding: var(--space-8);
+  color: var(--color-mist);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-mono);
+}
