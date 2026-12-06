@@ -41,7 +41,7 @@ Two projects ship first: a human-in-the-loop AI agent console (Python, FastAPI, 
 - Allowed: Three.js via @react-three/fiber in the hero scene only. Lazy-loaded after first paint, static poster fallback, synchronous WebGL2 check (no network), render loop paused off-screen, single frame under reduced motion, skipped on mobile. No WebGL anywhere else. Site-wide expansion of the scene concept is a pending concept task; revisit the no-WebGL rule first.
 - The hero keeps a soft CSS pointer glow; every other section sits on plain void. The glow and the concentric-circle background are legacy and will be reviewed once the sky lands. Do not remove them before then.
 - Custom cursor: a dot with an 8-dot trail replaces the native cursor on fine pointers only. No cursor states, no hover growth, no sound. Touch and reduced motion keep the native cursor.
-- Removed, do not rebuild or extend: sound (Tone.js), page-transition curtain, Lenis smooth scroll, pinned sections, parallax, skills force graph, Konami, logo-hold, idle-trail, gyro and skills-node easter eggs.
+- Removed, do not rebuild or extend: sound (Tone.js), page-transition curtain, Lenis smooth scroll, pinned sections, parallax, skills force graph, Konami, logo-hold, idle-trail, gyro and skills-node easter eggs, typed role headline and live time/weather DOM layer.
 - Parallax is allowed only as camera movement inside the hero scene canvas (pointer and scroll dolly). Nowhere else in the DOM.
 - Keep the DevTools console message.
 
@@ -53,12 +53,13 @@ Done:
 2. Terrain, oaks, moss
 3. Water, reflections, boat, lantern
 - Draw-on reveal
+4. Sky (stars, moon with real phase, clouds, birds)
+5. Camera rig: pointer parallax (fine pointers, down-only vertical) and scroll dolly, constants in cameraRigConstants.ts
+
+Dropped: task 6, the DOM layer (typed role headline, live Charleston time and weather). Too close to the reference site. Do not build.
 
 Next:
-4. Sky: stars, moon with real phase, clouds, birds
-5. Camera parallax and scroll dolly
-6. DOM layer: typed role headline, live Charleston time and weather footer
-7. Performance and accessibility pass, including merging oak and reflection draw calls
+7. Performance and accessibility pass. Last scene task. Scope: pointerleave/blur camera reset, merge oak and reflection draw calls, reduced-motion and tablet oak-clipping review, moon quarter-phase and right-edge fix at about 1024x768, clouds and birds respecting sky brightness, production Lighthouse check.
 
 Task 4 spec:
 - Stars: one Points object, 140-220 seeded stars above the horizon, fixed pixel size, twinkle via per-star phase.
