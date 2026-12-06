@@ -1,33 +1,43 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useEffect, useMemo } from 'react'
 
 import type { BufferGeometry, Color } from 'three'
+
+import { createRevealLineMaterial } from '@/components/sections/hero/scene/revealMaterial'
+import type { SceneDrawUniform } from '@/types/scene'
 
 const OAK_OPACITY = 0.9
 
 interface OakProps {
   geometry: BufferGeometry
   color: Color
+  drawUniform: SceneDrawUniform
 }
 
-export const Oak = ({ geometry, color }: OakProps) => {
+export const Oak = ({ geometry, color, drawUniform }: OakProps) => {
+  const material = useMemo(
+    () => createRevealLineMaterial(color, OAK_OPACITY, drawUniform),
+    [color, drawUniform],
+  )
+
   useEffect(() => {
     return () => {
       geometry.dispose()
     }
   }, [geometry])
 
+  useEffect(() => {
+    return () => {
+      material.dispose()
+    }
+  }, [material])
+
   return (
-    <lineSegments geometry={geometry} frustumCulled={false}>
-      <lineBasicMaterial
-        color={color}
-        vertexColors
-        transparent
-        opacity={OAK_OPACITY}
-        depthWrite={false}
-        toneMapped={false}
-      />
-    </lineSegments>
+    <lineSegments
+      geometry={geometry}
+      material={material}
+      frustumCulled={false}
+    />
   )
 }

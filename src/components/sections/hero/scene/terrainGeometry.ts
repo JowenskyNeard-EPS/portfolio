@@ -1,5 +1,6 @@
 import type { BufferGeometry } from 'three'
 
+import { TERRAIN_DRAW_WINDOW } from '@/components/sections/hero/scene/drawOnTimeline'
 import { LineBuffer } from '@/components/sections/hero/scene/lineBuffer'
 import {
   TERRAIN_SEED_OFFSET,
@@ -57,6 +58,11 @@ const getRowZ = (rowIndex: number): number => {
   return lerp(NEAREST_ROW_Z, FARTHEST_ROW_Z, farAmount)
 }
 
+const getReveal = (drawOrder: number, pointIndex: number): number => {
+  const progress = (drawOrder + pointIndex / SEGMENTS_PER_ROW) / ROW_COUNT
+  return lerp(TERRAIN_DRAW_WINDOW.start, TERRAIN_DRAW_WINDOW.end, progress)
+}
+
 export const createTerrainGeometry = (
   sampleHeight: TerrainHeightSampler,
 ): BufferGeometry => {
@@ -67,11 +73,19 @@ export const createTerrainGeometry = (
     const z = getRowZ(rowIndex)
     const alpha = getDepthAlpha(z)
     const halfWidth = ROW_HALF_WIDTH_RATIO * getCameraDistance(z)
+    const drawOrder = ROW_COUNT - 1 - rowIndex
     let previousIndex = -1
 
     for (let pointIndex = 0; pointIndex <= SEGMENTS_PER_ROW; pointIndex += 1) {
       const x = lerp(-halfWidth, halfWidth, pointIndex / SEGMENTS_PER_ROW)
-      const vertexIndex = buffer.addVertex(x, sampleHeight(x, z), z, alpha)
+      const reveal = getReveal(drawOrder, pointIndex)
+      const vertexIndex = buffer.addVertex(
+        x,
+        sampleHeight(x, z),
+        z,
+        alpha,
+        reveal,
+      )
 
       if (previousIndex >= 0 && rng() > GAP_PROBABILITY) {
         buffer.addSegment(previousIndex, vertexIndex)

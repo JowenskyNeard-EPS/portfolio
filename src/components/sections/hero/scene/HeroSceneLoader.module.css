@@ -7,6 +7,8 @@
 }
 
 .poster {
+  --poster-fade-duration: 400ms;
+
   position: absolute;
   inset: 0;
   background-color: color-mix(in srgb, var(--color-mist) 18%, transparent);
@@ -18,4 +20,18 @@
   mask-position: center;
   -webkit-mask-size: cover;
   mask-size: cover;
+}
+
+.posterHidden {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--poster-fade-duration) ease,
+    visibility 0s linear var(--poster-fade-duration);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .posterHidden {
+    transition: none;
+  }
 }

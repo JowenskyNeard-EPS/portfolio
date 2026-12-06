@@ -12,6 +12,7 @@ import { Oak } from '@/components/sections/hero/scene/Oak'
 import { Reflection } from '@/components/sections/hero/scene/Reflection'
 import { RippleRings } from '@/components/sections/hero/scene/RippleRings'
 import { SceneClock } from '@/components/sections/hero/scene/SceneClock'
+import { SceneReadySignal } from '@/components/sections/hero/scene/SceneReadySignal'
 import { Terrain } from '@/components/sections/hero/scene/Terrain'
 import { createMossGeometry } from '@/components/sections/hero/scene/mossGeometry'
 import { createMossMaterial } from '@/components/sections/hero/scene/mossMaterial'
@@ -25,8 +26,9 @@ import {
   CAMERA_ROTATION,
 } from '@/components/sections/hero/scene/sceneConstants'
 import { createTerrainHeightSampler } from '@/components/sections/hero/scene/terrainGeometry'
+import { useDrawOnClock } from '@/components/sections/hero/scene/useDrawOnClock'
 import { useSceneActive } from '@/components/sections/hero/scene/useSceneActive'
-import type { SceneTimeUniform } from '@/types/scene'
+import type { SceneTimeUniform, SceneUniforms } from '@/types/scene'
 
 import styles from './HeroScene.module.css'
 
@@ -44,22 +46,32 @@ const CANVAS_CAMERA = {
   rotation: CAMERA_ROTATION,
 }
 
-export const HeroScene = () => {
+export interface HeroSceneProps {
+  onFirstFrame: () => void
+}
+
+export const HeroScene = ({ onFirstFrame }: HeroSceneProps) => {
   const sceneRef = useRef<HTMLDivElement>(null)
   const frameloop = useSceneActive(sceneRef)
+  const drawClock = useDrawOnClock(frameloop)
   const colors = useMemo(readSceneColors, [])
   const sampleHeight = useMemo(createTerrainHeightSampler, [])
   const oaks = useMemo(() => createOaks(sampleHeight), [sampleHeight])
   const oakGeometries = useMemo(() => oaks.map((oak) => oak.geometry), [oaks])
   const timeUniform = useMemo<SceneTimeUniform>(() => ({ value: 0 }), [])
+  const drawUniform = drawClock.uniform
+  const sceneUniforms = useMemo<SceneUniforms>(
+    () => ({ time: timeUniform, draw: drawUniform }),
+    [timeUniform, drawUniform],
+  )
   const boatRef = useRef<Group>(null)
   const mossGeometry = useMemo(
     () => createMossGeometry(oaks.flatMap((oak) => oak.anchors)),
     [oaks],
   )
   const mossMaterial = useMemo(
-    () => createMossMaterial(colors.mist, timeUniform),
-    [colors, timeUniform],
+    () => createMossMaterial(colors.mist, timeUniform, drawUniform),
+    [colors, timeUniform, drawUniform],
   )
   const isAnimated = frameloop !== 'demand'
 
@@ -71,10 +83,24 @@ export const HeroScene = () => {
         camera={CANVAS_CAMERA}
         frameloop={frameloop}
       >
-        <SceneClock timeUniform={timeUniform} isAnimated={isAnimated} />
-        <Terrain color={colors.mist} sampleHeight={sampleHeight} />
+        <SceneClock
+          timeUniform={timeUniform}
+          drawClock={drawClock}
+          isAnimated={isAnimated}
+        />
+        <SceneReadySignal onReady={onFirstFrame} />
+        <Terrain
+          color={colors.mist}
+          sampleHeight={sampleHeight}
+          drawUniform={drawUniform}
+        />
         {oaks.map((oak) => (
-          <Oak key={oak.id} geometry={oak.geometry} color={colors.paper} />
+          <Oak
+            key={oak.id}
+            geometry={oak.geometry}
+            color={colors.paper}
+            drawUniform={drawUniform}
+          />
         ))}
         <Moss geometry={mossGeometry} material={mossMaterial} />
         <Reflection
@@ -82,19 +108,25 @@ export const HeroScene = () => {
           mossGeometry={mossGeometry}
           mossMaterial={mossMaterial}
           color={colors.paper}
-          timeUniform={timeUniform}
+          uniforms={sceneUniforms}
         />
-        <RippleRings color={colors.mist} timeUniform={timeUniform} />
+        <RippleRings
+          color={colors.mist}
+          timeUniform={timeUniform}
+          drawUniform={drawUniform}
+        />
         <Boat
           groupRef={boatRef}
           colors={colors}
           timeUniform={timeUniform}
+          drawUniform={drawUniform}
           isAnimated={isAnimated}
         />
         <Lantern
           boatRef={boatRef}
           color={colors.signal}
           timeUniform={timeUniform}
+          drawUniform={drawUniform}
           isAnimated={isAnimated}
         />
       </Canvas>

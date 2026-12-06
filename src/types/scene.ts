@@ -1,16 +1,30 @@
 import type { BufferGeometry, IUniform } from 'three'
 
 export type SceneTimeUniform = IUniform<number>
+export type SceneDrawUniform = IUniform<number>
+
+export interface SceneUniforms {
+  time: SceneTimeUniform
+  draw: SceneDrawUniform
+}
+
+export interface DrawWindow {
+  start: number
+  end: number
+}
+
+export type OakId = 'foreground-left' | 'mid-right' | 'far-left'
 
 export interface MossAnchor {
   x: number
   y: number
   z: number
   hang: number
+  reveal: number
 }
 
 export interface OakPlacement {
-  id: string
+  id: OakId
   x: number
   z: number
   scale: number
@@ -21,7 +35,7 @@ export interface OakPlacement {
 }
 
 export interface OakModel {
-  id: string
+  id: OakId
   geometry: BufferGeometry
   anchors: MossAnchor[]
 }
