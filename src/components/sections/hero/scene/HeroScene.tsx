@@ -6,6 +6,7 @@ import { Canvas } from '@react-three/fiber'
 import type { Group } from 'three'
 
 import { Boat } from '@/components/sections/hero/scene/Boat'
+import { CameraRig } from '@/components/sections/hero/scene/CameraRig'
 import { Lantern } from '@/components/sections/hero/scene/Lantern'
 import { Moss } from '@/components/sections/hero/scene/Moss'
 import { Oak } from '@/components/sections/hero/scene/Oak'
@@ -90,6 +91,7 @@ export const HeroScene = ({ onFirstFrame }: HeroSceneProps) => {
           isAnimated={isAnimated}
         />
         <SceneReadySignal onReady={onFirstFrame} />
+        {isAnimated ? <CameraRig /> : null}
         <SkyLayer
           colors={colors}
           uniforms={sceneUniforms}
