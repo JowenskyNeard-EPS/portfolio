@@ -7,7 +7,6 @@
   --color-signal: #c8ff00;
   --color-on-signal: #050505;
   --color-text: #e8e8e0;
-  --color-glow: #1a1a1a;
 
   /* Typography — stacks; next/font overrides via CSS variables on <html> */
   --font-display: 'Editorial New', 'Freight Display', serif;

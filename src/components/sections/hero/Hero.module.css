@@ -34,26 +34,6 @@
   );
 }
 
-.backgroundWrap {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.background {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background: radial-gradient(
-    ellipse at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    var(--color-glow) 0%,
-    var(--color-void) 60%
-  );
-  transition: background 0.8s ease;
-}
-
 .grid {
   position: absolute;
   inset: 0;
