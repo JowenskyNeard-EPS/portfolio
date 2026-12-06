@@ -11,7 +11,7 @@ import {
   REFLECTION_VERTEX_SHADER,
 } from '@/components/sections/hero/scene/reflectionShader'
 import { WATER_Y } from '@/components/sections/hero/scene/sceneConstants'
-import type { SceneTimeUniform } from '@/types/scene'
+import type { SceneUniforms } from '@/types/scene'
 
 const OAK_REFLECTION_OPACITY = 0.35
 const RIPPLE_AMPLITUDE = 0.025
@@ -23,7 +23,7 @@ interface ReflectionProps {
   mossGeometry: BufferGeometry
   mossMaterial: ShaderMaterial
   color: Color
-  timeUniform: SceneTimeUniform
+  uniforms: SceneUniforms
 }
 
 export const Reflection = ({
@@ -31,7 +31,7 @@ export const Reflection = ({
   mossGeometry,
   mossMaterial,
   color,
-  timeUniform,
+  uniforms,
 }: ReflectionProps) => {
   const oakMaterial = useMemo(
     () =>
@@ -39,7 +39,8 @@ export const Reflection = ({
         vertexShader: REFLECTION_VERTEX_SHADER,
         fragmentShader: REFLECTION_FRAGMENT_SHADER,
         uniforms: {
-          uTime: timeUniform,
+          uTime: uniforms.time,
+          uDraw: uniforms.draw,
           uColor: { value: color },
           uOpacity: { value: OAK_REFLECTION_OPACITY },
           uRippleAmp: { value: RIPPLE_AMPLITUDE },
@@ -47,7 +48,7 @@ export const Reflection = ({
         transparent: true,
         depthWrite: false,
       }),
-    [color, timeUniform],
+    [color, uniforms],
   )
   const mossReflectionMaterial = useMemo(
     () => createMossReflectionMaterial(mossMaterial),

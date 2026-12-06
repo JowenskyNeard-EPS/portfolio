@@ -1,5 +1,6 @@
 import { Vector3 } from 'three'
 
+import { OAK_DRAW_WINDOWS } from '@/components/sections/hero/scene/drawOnTimeline'
 import { LineBuffer } from '@/components/sections/hero/scene/lineBuffer'
 import {
   OAK_SEED_OFFSET,
@@ -12,6 +13,7 @@ import {
 } from '@/components/sections/hero/scene/sceneConstants'
 import type { TerrainHeightSampler } from '@/components/sections/hero/scene/terrainGeometry'
 import type {
+  DrawWindow,
   MossAnchor,
   OakModel,
   OakPlacement,
@@ -23,6 +25,7 @@ interface BranchSpec {
   length: number
   radius: number
   depth: number
+  pathStart: number
 }
 
 interface OakContext {
@@ -30,6 +33,7 @@ interface OakContext {
   rng: Rng
   placement: OakPlacement
   anchorCandidates: MossAnchor[]
+  maxPathLength: number
 }
 
 const MAX_DEPTH = 4
@@ -70,6 +74,18 @@ const getTangent = (points: Vector3[], index: number): Vector3 => {
   return next.clone().sub(previous).normalize()
 }
 
+const getPathLengths = (points: Vector3[], pathStart: number): number[] => {
+  const pathLengths = [pathStart]
+
+  for (let index = 1; index < points.length; index += 1) {
+    pathLengths.push(
+      pathLengths[index - 1] + points[index].distanceTo(points[index - 1]),
+    )
+  }
+
+  return pathLengths
+}
+
 const sampleCenterline = (
   context: OakContext,
   spec: BranchSpec,
@@ -103,6 +119,7 @@ const strokeBranch = (
   context: OakContext,
   spec: BranchSpec,
   points: Vector3[],
+  pathLengths: number[],
 ): void => {
   const { buffer, rng, placement } = context
   const strokeCount = Math.max(
@@ -133,6 +150,7 @@ const strokeBranch = (
         point.y + normal.y * offsetAmount * radius,
         point.z,
         getDepthAlpha(point.z),
+        pathLengths[pointIndex],
       )
 
       if (previousIndex >= 0 && rng() > SEGMENT_GAP_PROBABILITY) {
@@ -148,6 +166,7 @@ const recordMossCandidates = (
   context: OakContext,
   spec: BranchSpec,
   points: Vector3[],
+  pathLengths: number[],
 ): void => {
   if (spec.depth < MOSS_MIN_DEPTH || spec.depth > MOSS_MAX_DEPTH) {
     return
@@ -163,15 +182,21 @@ const recordMossCandidates = (
       y: point.y - spec.radius * 0.5,
       z: point.z,
       hang: 0,
+      reveal: pathLengths[index],
     })
   })
 }
 
 const growBranch = (context: OakContext, spec: BranchSpec): void => {
   const points = sampleCenterline(context, spec)
+  const pathLengths = getPathLengths(points, spec.pathStart)
 
-  strokeBranch(context, spec, points)
-  recordMossCandidates(context, spec, points)
+  context.maxPathLength = Math.max(
+    context.maxPathLength,
+    pathLengths[pathLengths.length - 1],
+  )
+  strokeBranch(context, spec, points, pathLengths)
+  recordMossCandidates(context, spec, points, pathLengths)
 
   const childCount = CHILD_COUNT_BY_DEPTH[spec.depth]
 
@@ -197,6 +222,7 @@ const growBranch = (context: OakContext, spec: BranchSpec): void => {
       length: spec.length * (CHILD_LENGTH_SCALE + rng() * 0.14),
       radius: spec.radius * lerp(1, TAPER, spawnAmount) * CHILD_RADIUS_SCALE,
       depth: spec.depth + 1,
+      pathStart: pathLengths[pointIndex],
     })
   }
 }
@@ -205,6 +231,7 @@ const growLimbs = (
   context: OakContext,
   trunkSpec: BranchSpec,
   trunkPoints: Vector3[],
+  trunkPathLengths: number[],
 ): void => {
   const { rng, placement } = context
 
@@ -213,7 +240,8 @@ const growLimbs = (
     const reach = isAwayLimb ? -placement.reachDirection : placement.reachDirection
     const elevation = -0.05 + rng() * 0.35
     const spawnAmount = lerp(0.5, 1, limbIndex / (LIMB_COUNT - 1))
-    const origin = trunkPoints[Math.floor(spawnAmount * (trunkPoints.length - 1))]
+    const spawnIndex = Math.floor(spawnAmount * (trunkPoints.length - 1))
+    const origin = trunkPoints[spawnIndex]
     const lengthRatio = isAwayLimb ? 0.55 : 0.8 + rng() * 0.5
 
     growBranch(context, {
@@ -226,8 +254,27 @@ const growLimbs = (
       length: LIMB_LENGTH * placement.scale * lengthRatio,
       radius: trunkSpec.radius * LIMB_RADIUS_RATIO,
       depth: 1,
+      pathStart: trunkPathLengths[spawnIndex],
     })
   }
+}
+
+const normalizeReveals = (
+  context: OakContext,
+  drawWindow: DrawWindow,
+): void => {
+  const getReveal = (pathLength: number): number => {
+    return lerp(
+      drawWindow.start,
+      drawWindow.end,
+      pathLength / context.maxPathLength,
+    )
+  }
+
+  context.buffer.remapReveals(getReveal)
+  context.anchorCandidates.forEach((candidate) => {
+    candidate.reveal = getReveal(candidate.reveal)
+  })
 }
 
 const pickMossAnchors = (
@@ -247,6 +294,7 @@ const pickMossAnchors = (
       y: candidate.y,
       z: candidate.z + (rng() - 0.5) * 0.3 * placement.scale,
       hang: Math.max(0.2, Math.min(hang, groundClearance)),
+      reveal: candidate.reveal,
     })
   }
 
@@ -262,6 +310,7 @@ export const createOak = (
     rng: createSceneRng(OAK_SEED_OFFSET + placement.seedOffset),
     placement,
     anchorCandidates: [],
+    maxPathLength: 0,
   }
   const lean = TRUNK_LEAN * placement.reachDirection
   const trunkSpec: BranchSpec = {
@@ -274,11 +323,15 @@ export const createOak = (
     length: TRUNK_LENGTH * placement.scale,
     radius: TRUNK_RADIUS * placement.scale,
     depth: 0,
+    pathStart: 0,
   }
   const trunkPoints = sampleCenterline(context, trunkSpec)
+  const trunkPathLengths = getPathLengths(trunkPoints, 0)
 
-  strokeBranch(context, trunkSpec, trunkPoints)
-  growLimbs(context, trunkSpec, trunkPoints)
+  context.maxPathLength = trunkPathLengths[trunkPathLengths.length - 1]
+  strokeBranch(context, trunkSpec, trunkPoints, trunkPathLengths)
+  growLimbs(context, trunkSpec, trunkPoints, trunkPathLengths)
+  normalizeReveals(context, OAK_DRAW_WINDOWS[placement.id])
 
   return {
     id: placement.id,

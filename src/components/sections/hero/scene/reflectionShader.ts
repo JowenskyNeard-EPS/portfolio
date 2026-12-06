@@ -1,10 +1,13 @@
+import { REVEAL_GLSL } from '@/components/sections/hero/scene/revealGlsl'
 import { WATER_GLSL } from '@/components/sections/hero/scene/waterGlsl'
 
 export const REFLECTION_VERTEX_SHADER = /* glsl */ `
   uniform float uTime;
   uniform float uRippleAmp;
+  uniform float uDraw;
 
   attribute vec4 color;
+  attribute float aReveal;
 
   varying float vAlpha;
 
@@ -12,6 +15,7 @@ export const REFLECTION_VERTEX_SHADER = /* glsl */ `
   const float RIPPLE_SPEED = 1.3;
 
   ${WATER_GLSL}
+  ${REVEAL_GLSL}
 
   void main() {
     float depthBelowWater = max(position.y - WATER_Y, 0.0);
@@ -21,7 +25,8 @@ export const REFLECTION_VERTEX_SHADER = /* glsl */ `
     displaced.x += ripple * uRippleAmp * depthBelowWater;
 
     float waterMask = getWaterMask(position.x, position.z);
-    vAlpha = color.a * getDepthFade(depthBelowWater) * waterMask;
+    float revealFactor = getRevealFactor(aReveal + REFLECTION_DELAY, uDraw);
+    vAlpha = color.a * getDepthFade(depthBelowWater) * waterMask * revealFactor;
     gl_Position = projectionMatrix * modelViewMatrix * vec4(displaced, 1.0);
   }
 `

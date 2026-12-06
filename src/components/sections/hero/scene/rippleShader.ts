@@ -4,6 +4,9 @@ export const RIPPLE_VERTEX_SHADER = /* glsl */ `
   uniform float uMinRadius;
   uniform float uMaxRadius;
   uniform float uFlatten;
+  uniform float uDraw;
+  uniform float uAppearStart;
+  uniform float uAppearEnd;
 
   attribute vec3 aCenter;
   attribute vec2 aRing;
@@ -20,7 +23,8 @@ export const RIPPLE_VERTEX_SHADER = /* glsl */ `
     point.z += position.z * radius * uFlatten;
 
     float fadeIn = smoothstep(0.0, 0.12, progress);
-    vAlpha = aDepthAlpha * fadeIn * (1.0 - progress);
+    float appear = smoothstep(uAppearStart, uAppearEnd, uDraw);
+    vAlpha = aDepthAlpha * fadeIn * (1.0 - progress) * appear;
     gl_Position = projectionMatrix * modelViewMatrix * vec4(point, 1.0);
   }
 `

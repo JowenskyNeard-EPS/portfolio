@@ -1,16 +1,18 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
+import type { ComponentType } from 'react'
 
 import dynamic from 'next/dynamic'
 
 import { HeroSceneErrorBoundary } from '@/components/sections/hero/scene/HeroSceneErrorBoundary'
 import { canUseWebGL2 } from '@/components/sections/hero/scene/canUseWebGL2'
+import type { HeroSceneProps } from '@/components/sections/hero/scene/HeroScene'
 import { useIsMobile } from '@/hooks/useBreakpoint'
 
 import styles from './HeroSceneLoader.module.css'
 
-const SceneUnavailable = () => null
+const SceneUnavailable: ComponentType<HeroSceneProps> = () => null
 
 const reportSceneLoadError = (error: unknown): void => {
   if (process.env.NODE_ENV === 'development') {
@@ -52,6 +54,7 @@ const scheduleAfterFirstPaint = (callback: () => void): (() => void) => {
 
 export const HeroSceneLoader = () => {
   const [isSceneRequested, setIsSceneRequested] = useState(false)
+  const [isSceneReady, setIsSceneReady] = useState(false)
   const isMobile = useIsMobile()
 
   useEffect(() => {
@@ -64,14 +67,21 @@ export const HeroSceneLoader = () => {
     })
   }, [isMobile])
 
+  const handleFirstFrame = useCallback(() => {
+    setIsSceneReady(true)
+  }, [])
+
   const shouldRenderScene = isSceneRequested && !isMobile
+  const posterClassName = isSceneReady
+    ? `${styles.poster} ${styles.posterHidden}`
+    : styles.poster
 
   return (
     <div className={styles.root} aria-hidden="true">
-      <div className={styles.poster} />
+      <div className={posterClassName} />
       {shouldRenderScene ? (
         <HeroSceneErrorBoundary>
-          <HeroScene />
+          <HeroScene onFirstFrame={handleFirstFrame} />
         </HeroSceneErrorBoundary>
       ) : null}
     </div>

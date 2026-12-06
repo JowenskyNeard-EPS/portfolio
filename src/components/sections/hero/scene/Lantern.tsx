@@ -4,7 +4,6 @@ import { useEffect, useMemo, useRef } from 'react'
 import type { RefObject } from 'react'
 
 import { useFrame } from '@react-three/fiber'
-import { AdditiveBlending, ShaderMaterial } from 'three'
 import type { Color, Group, LineSegments, Mesh } from 'three'
 
 import {
@@ -12,11 +11,9 @@ import {
   LANTERN_LOCAL_Y,
 } from '@/components/sections/hero/scene/boatGeometry'
 import {
-  GLOW_FRAGMENT_SHADER,
-  GLOW_VERTEX_SHADER,
-  STREAK_FRAGMENT_SHADER,
-  STREAK_VERTEX_SHADER,
-} from '@/components/sections/hero/scene/lanternShader'
+  createGlowMaterial,
+  createStreakMaterial,
+} from '@/components/sections/hero/scene/lanternMaterial'
 import {
   LANTERN_SEED_OFFSET,
   createSceneRng,
@@ -28,13 +25,11 @@ import {
   WATER_Y,
 } from '@/components/sections/hero/scene/sceneConstants'
 import { createStreakGeometry } from '@/components/sections/hero/scene/streakGeometry'
-import type { SceneTimeUniform } from '@/types/scene'
+import type { SceneDrawUniform, SceneTimeUniform } from '@/types/scene'
 
 const GLOW_SIZE = 0.9
-const GLOW_OPACITY = 0.85
 const GLOW_Z_OFFSET = 0.05
 const GLOW_LOCAL_Y = LANTERN_LOCAL_Y * BOAT_SCALE
-const STREAK_OPACITY = 0.55
 const FLICKER_AMPLITUDE = 0.08
 const GLOW_ARGS: [number, number] = [GLOW_SIZE, GLOW_SIZE]
 
@@ -42,6 +37,7 @@ interface LanternProps {
   boatRef: RefObject<Group>
   color: Color
   timeUniform: SceneTimeUniform
+  drawUniform: SceneDrawUniform
   isAnimated: boolean
 }
 
@@ -49,6 +45,7 @@ export const Lantern = ({
   boatRef,
   color,
   timeUniform,
+  drawUniform,
   isAnimated,
 }: LanternProps) => {
   const glowRef = useRef<Mesh>(null)
@@ -57,39 +54,12 @@ export const Lantern = ({
   const flickerAmplitude = isAnimated ? FLICKER_AMPLITUDE : 0
   const seed = useMemo(() => createSceneRng(LANTERN_SEED_OFFSET)() * TAU, [])
   const glowMaterial = useMemo(
-    () =>
-      new ShaderMaterial({
-        vertexShader: GLOW_VERTEX_SHADER,
-        fragmentShader: GLOW_FRAGMENT_SHADER,
-        uniforms: {
-          uTime: timeUniform,
-          uSeed: { value: seed },
-          uFlickerAmp: { value: 0 },
-          uColor: { value: color },
-          uOpacity: { value: GLOW_OPACITY },
-        },
-        transparent: true,
-        depthWrite: false,
-        blending: AdditiveBlending,
-      }),
-    [color, seed, timeUniform],
+    () => createGlowMaterial({ color, seed, timeUniform, drawUniform }),
+    [color, seed, timeUniform, drawUniform],
   )
   const streakMaterial = useMemo(
-    () =>
-      new ShaderMaterial({
-        vertexShader: STREAK_VERTEX_SHADER,
-        fragmentShader: STREAK_FRAGMENT_SHADER,
-        uniforms: {
-          uTime: timeUniform,
-          uSeed: { value: seed },
-          uFlickerAmp: { value: 0 },
-          uColor: { value: color },
-          uOpacity: { value: STREAK_OPACITY },
-        },
-        transparent: true,
-        depthWrite: false,
-      }),
-    [color, seed, timeUniform],
+    () => createStreakMaterial({ color, seed, timeUniform, drawUniform }),
+    [color, seed, timeUniform, drawUniform],
   )
 
   useEffect(() => {

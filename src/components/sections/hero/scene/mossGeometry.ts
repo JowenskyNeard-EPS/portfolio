@@ -1,6 +1,10 @@
 import { BufferGeometry, Float32BufferAttribute } from 'three'
 
 import {
+  MOSS_ANCHOR_DELAY,
+  MOSS_GROW_DURATION,
+} from '@/components/sections/hero/scene/drawOnTimeline'
+import {
   MOSS_SEED_OFFSET,
   createSceneRng,
 } from '@/components/sections/hero/scene/rng'
@@ -23,6 +27,7 @@ export const createMossGeometry = (anchors: MossAnchor[]): BufferGeometry => {
   const hangs: number[] = []
   const tips: number[] = []
   const depthAlphas: number[] = []
+  const reveals: number[] = []
   const indices: number[] = []
 
   anchors.forEach((anchor) => {
@@ -33,6 +38,7 @@ export const createMossGeometry = (anchors: MossAnchor[]): BufferGeometry => {
     const bend = (rng() - 0.5) * anchor.hang * BEND_RATIO
     const depthDrift = (rng() - 0.5) * anchor.hang * DEPTH_DRIFT_RATIO
     const depthAlpha = getDepthAlpha(anchor.z)
+    const growStart = anchor.reveal + MOSS_ANCHOR_DELAY
 
     for (let pointIndex = 0; pointIndex < pointCount; pointIndex += 1) {
       const tip = pointIndex / (pointCount - 1)
@@ -48,6 +54,7 @@ export const createMossGeometry = (anchors: MossAnchor[]): BufferGeometry => {
       hangs.push(hang)
       tips.push(tip)
       depthAlphas.push(depthAlpha)
+      reveals.push(growStart + MOSS_GROW_DURATION * tip)
 
       if (pointIndex > 0) {
         indices.push(firstIndex + pointIndex - 1, firstIndex + pointIndex)
@@ -61,6 +68,7 @@ export const createMossGeometry = (anchors: MossAnchor[]): BufferGeometry => {
   geometry.setAttribute('aHang', new Float32BufferAttribute(hangs, 1))
   geometry.setAttribute('aTip', new Float32BufferAttribute(tips, 1))
   geometry.setAttribute('aDepthAlpha', new Float32BufferAttribute(depthAlphas, 1))
+  geometry.setAttribute('aReveal', new Float32BufferAttribute(reveals, 1))
   geometry.setIndex(indices)
   return geometry
 }

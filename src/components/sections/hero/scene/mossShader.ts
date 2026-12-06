@@ -1,15 +1,20 @@
+import { REVEAL_GLSL } from '@/components/sections/hero/scene/revealGlsl'
 import { WATER_GLSL } from '@/components/sections/hero/scene/waterGlsl'
 
 export const MOSS_VERTEX_SHADER = /* glsl */ `
   uniform float uTime;
   uniform float uWind;
+  uniform float uDraw;
 
   attribute float aPhase;
   attribute float aHang;
   attribute float aTip;
   attribute float aDepthAlpha;
+  attribute float aReveal;
 
   varying float vAlpha;
+
+  ${REVEAL_GLSL}
 
   #ifdef IS_REFLECTION
   ${WATER_GLSL}
@@ -24,7 +29,13 @@ export const MOSS_VERTEX_SHADER = /* glsl */ `
     swayed.x += sway;
     swayed.z += sway * 0.35;
 
-    vAlpha = aDepthAlpha * (1.0 - aTip * 0.9);
+    float reveal = aReveal;
+
+    #ifdef IS_REFLECTION
+    reveal += REFLECTION_DELAY;
+    #endif
+
+    vAlpha = aDepthAlpha * (1.0 - aTip * 0.9) * getRevealFactor(reveal, uDraw);
 
     #ifdef IS_REFLECTION
     float depthBelowWater = max(swayed.y - WATER_Y, 0.0);

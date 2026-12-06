@@ -9,15 +9,20 @@ export const GLOW_VERTEX_SHADER = /* glsl */ `
   uniform float uTime;
   uniform float uSeed;
   uniform float uFlickerAmp;
+  uniform float uDraw;
+  uniform float uAppearStart;
+  uniform float uAppearEnd;
 
   varying vec2 vUv;
   varying float vFlicker;
+  varying float vAppear;
 
   ${FLICKER_GLSL}
 
   void main() {
     vUv = uv;
     vFlicker = getFlicker(uTime, uSeed, uFlickerAmp);
+    vAppear = smoothstep(uAppearStart, uAppearEnd, uDraw);
     gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
   }
 `
@@ -28,13 +33,14 @@ export const GLOW_FRAGMENT_SHADER = /* glsl */ `
 
   varying vec2 vUv;
   varying float vFlicker;
+  varying float vAppear;
 
   const float FALLOFF_POWER = 2.4;
 
   void main() {
     float radial = clamp(length(vUv - 0.5) * 2.0, 0.0, 1.0);
     float falloff = pow(1.0 - radial, FALLOFF_POWER);
-    gl_FragColor = vec4(uColor, falloff * uOpacity * vFlicker);
+    gl_FragColor = vec4(uColor, falloff * uOpacity * vFlicker * vAppear);
     #include <colorspace_fragment>
   }
 `
@@ -43,6 +49,9 @@ export const STREAK_VERTEX_SHADER = /* glsl */ `
   uniform float uTime;
   uniform float uSeed;
   uniform float uFlickerAmp;
+  uniform float uDraw;
+  uniform float uAppearStart;
+  uniform float uAppearEnd;
 
   attribute float aPhase;
   attribute float aDepth;
@@ -59,7 +68,8 @@ export const STREAK_VERTEX_SHADER = /* glsl */ `
     vec3 shimmered = position;
     shimmered.x = shimmered.x * stretch + drift;
 
-    vAlpha = (1.0 - aDepth) * glint * getFlicker(uTime, uSeed, uFlickerAmp);
+    float appear = smoothstep(uAppearStart, uAppearEnd, uDraw);
+    vAlpha = (1.0 - aDepth) * glint * getFlicker(uTime, uSeed, uFlickerAmp) * appear;
     gl_Position = projectionMatrix * modelViewMatrix * vec4(shimmered, 1.0);
   }
 `
