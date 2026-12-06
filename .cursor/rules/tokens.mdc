@@ -94,6 +94,13 @@ alwaysApply: false
 
 ## Z-index scale — never exceed 100
 z-index values come from the --z-* tokens in tokens.css.
+```css
+:root {
+  --z-scene:  1;
+  --z-header: 20;
+  --z-cursor: 40;
+}
+```
 
 ## CSS rules
 - Never hardcode hex values outside src/styles/tokens.css

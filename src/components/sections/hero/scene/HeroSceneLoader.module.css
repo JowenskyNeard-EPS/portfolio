@@ -1,0 +1,21 @@
+.root {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-scene);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.poster {
+  position: absolute;
+  inset: 0;
+  background-color: color-mix(in srgb, var(--color-mist) 18%, transparent);
+  -webkit-mask-image: url('/hero/scene-poster.svg');
+  mask-image: url('/hero/scene-poster.svg');
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: cover;
+  mask-size: cover;
+}

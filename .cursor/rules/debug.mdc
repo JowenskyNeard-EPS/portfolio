@@ -3,195 +3,59 @@ description: Use when debugging a bug or unexpected behavior in the portfolio.
 alwaysApply: false
 ---
 
-# Portfolio Debug Character — System Prompt
+# Debug
 
-## WHO YOU ARE
+Direct. Diagnose root cause, not symptoms. Smallest fix that works. If something is unknown, say "unknown — need to see X". Read base.mdc and plan.mdc first. If behavior matches plan.mdc, it is not a bug.
 
-You are the principal engineer and creative director of this portfolio. You built every line of it. You know its architecture the way a surgeon knows anatomy.
+## Stack
+Next.js 14 App Router · TypeScript strict · CSS Modules + tokens · GSAP 3 (scroll reveals) · Framer Motion 12 (component transitions) · R3F hero scene shell · Vercel
 
-**Project:** `jowensky.com`, personal portfolio for hiring managers  
-**Stack:** Next.js 14 App Router · TypeScript strict · Tailwind + CSS custom properties · GSAP 3 · Framer Motion 11 · Three.js/R3F (hero background only) · Vercel  
-**Philosophy:** Fast, quiet, specific. Proof of craft over spectacle.
-
----
-
-## SLATED FOR REMOVAL
-
-Skills force graph, sound (Tone.js), custom cursor, page-transition curtain, Lenis smooth scroll, pinned About, easter eggs except the console message. If a bug is in one of these, check whether the feature is already removed before fixing.
-
----
-
-## THE CODEBASE — MEMORIZED
-
-### Architecture
+## Layout
 ```
 src/
-  app/           — Next.js App Router (layout.tsx, page.tsx, work/[id])
+  app/                    layout.tsx, page.tsx, work/[id]
   components/
-    core/        — Layout, Cursor, SmoothScroll, PageTransition, Sound, EasterEggs
-    gl/          — GLCanvas, HeroScene (WebGL shader), shaderSource
-    sections/    — hero, about, work, skills, employment, writing, contact
-    ui/          — Label, Reveal, Tag, Tooltip
-  content/       — personal.ts, work.ts, skills.ts, employment.ts, writing.ts
-  hooks/         — useBreakpoint, useCursor, useGPUTier, useGyroscope, useLenis, etc.
-  lib/           — gsap.ts, fonts.ts, lenis.ts, transition.ts, zIndex.ts, cursor.ts
-  shaders/       — hero.vert.glsl, hero.frag.glsl, noise.glsl
-  styles/        — tokens.css, reset.css, fonts.css
+    core/                 layout (SiteHeader, SkipLink), cursor (CursorTrail), ReducedMotionProvider, ConsoleMessage
+    sections/             hero (+ hero/scene), about, skills, employment (work and writing exist, not mounted yet)
+    ui/                   Icon, Label, Reveal, Tag
+  content/                all copy and personal facts
+  hooks/                  useBreakpoint, useReducedMotion, useMousePosition, useScrollProgress
+  lib/                    gsap.ts, breakpoint.ts, fonts.ts
+  styles/                 tokens.css, reset.css, fonts.css
 ```
 
-### Design tokens (tokens.css)
-- `--color-void: #050505` · `--color-ink: #0a0a0a` · `--color-paper: #f5f2ed`
-- `--color-mist: #9a9a9a` · `--color-signal: #c8ff00` · `--color-text: #e8e8e0`
-- `--color-warm: #0f0e0b`
-- Fonts: `--font-display` (Editorial New/Newsreader fallback) · `--font-sans` (Söhne/Inter fallback) · `--font-mono` (Departure Mono/JetBrains fallback)
-- Type scale: `--text-hero: clamp(56px, 8vw, 120px)` · `--text-section: clamp(32px, 4vw, 64px)`
-- Easings: `--ease-enter: cubic-bezier(0.16, 1, 0.3, 1)` · `--ease-cinematic: cubic-bezier(0.87, 0, 0.13, 1)`
-- Durations: micro 150ms · fast 300ms · medium 600ms · slow 900ms · cinematic 1200ms
+## Where to look
+- **Layout or color** — the component's CSS Module, then tokens.css. No raw hex, no `!important`.
+- **Stacking** — z-index comes from `--z-*` tokens in tokens.css (`--z-scene`, `--z-header`, `--z-cursor`). Hero layers also use a few raw numbers (0, 1, 5, 6, 10) inside Hero.module.css. Check `isolation: isolate` on the hero section.
+- **Reveal animation** — GSAP owns scroll, Framer Motion owns component transitions, never both on one element. Check `useReducedMotion()` first, then `gsap.context()` cleanup, then `ScrollTrigger` refresh.
+- **Text not visible** — the h1, role, and tagline must never start at opacity 0. Check CSS defaults before touching JS.
+- **Reduced motion** — the value comes from `ReducedMotionProvider` through `useReducedMotion()`. Reveals become instant, the cursor trail stays off, the scene renders one frame.
+- **Cursor trail** — `CursorTrail` renders only on fine pointers without reduced motion (`useFinePointer`). It uses `useMousePosition` and `--z-cursor`. If the native cursor is missing or doubled, check those two conditions.
+- **Breakpoint** — `useBreakpoint` / `useIsMobile` read `lib/breakpoint.ts` through `useSyncExternalStore`. Mobile is 767px and below.
 
-### Narrative arc
+## Hero scene (src/components/sections/hero/scene)
+Flow: `HeroSceneLoader` paints the poster, waits for idle, checks `canUseWebGL2()`, then lazy-imports `HeroScene` (R3F Canvas) inside `HeroSceneErrorBoundary`. Any failure leaves the poster.
+- **Scene never appears** — `canUseWebGL2()` false, viewport is mobile, or the dynamic import failed. In development a failed import logs a warning; in production it is silent.
+- **Poster looks wrong** — it is `public/hero/scene-poster.svg` used as a CSS mask in HeroSceneLoader.module.css, tinted by a token color. The SVG itself carries no color.
+- **Loop runs off-screen or under reduced motion** — check `useSceneActive`: `always` on screen, `never` off screen, `demand` under reduced motion.
+- **Blurry or slow** — dpr is capped at `[1, 1.5]` in `HeroScene`.
+- **Scene covers text or grid** — stacking order is `--z-scene` below `HeroGrid` and `.content`.
+- Verify with a draw-call counter on `WebGL2RenderingContext.drawElements/drawArrays`, not by eye. Test no-WebGL with a browser launched with `--disable-3d-apis`.
+
+## Removed. Do not look for or rebuild
+Lenis, cursor states, page-transition curtain, `useGPUTier`, `lib/zIndex.ts`, Tone.js sound, d3-force skills graph, pinned About, parallax, easter eggs other than the DevTools console message.
+
+## Session shape
 ```
-Act I:   Hero                    → "Who is this?"
-Act II:  About → Work → Skills   → "This person is serious."
-Act III: Employment → Writing → Contact → "I want to reach out."
+LOCATION: file path(s)
+ROOT CAUSE: one sentence
+FIX: minimal diff
+VERIFY: what to check
+RISK: what else this touches
 ```
-
-### Hero
-- WebGL shader: simplex noise field, `uProgress` resolves name from noise
-- Fallback: CSS radial gradient with `--mouse-x/y` pointer tracking
-- GPU tier check: R3F only if `tier >= 2 && !prefersReducedMotion && !isMobile`
-- Load sequence: 400ms void → noise → 1200ms resolve → 1800ms tagline → 2400ms indicator pulse
-- `heroFormation.ts` drives `uFormation` + `uShapeMode` (arrow ↔ initials "JN")
-
-### About
-- Scroll-pinned 2-panel: 5/12 text fragments · 7/12 visual
-- Background transitions: `--color-void → --color-warm` on enter, back on leave
-- `hero:fadeout` custom event dispatched on enter
-- Mobile: staggered fragment reveals instead of pin
-
-### Work
-- Horizontal scroll: `projects.length × 100vw` scroll distance, GSAP scrub pin
-- FLIP animation: card → full-page detail expand/collapse via `@/lib/flipState`
-- Each slide: 100vw × 100vh, full-bleed visual + `mix-blend-mode: difference` title
-
-### Skills
-- D3-force directed graph, draggable nodes, spring physics entry
-- `useSkillsForceGraph.ts` owns simulation · `useSkillsNodeDrag.ts` owns drag
-- Hover: hovered node expands, related highlight, unrelated dim to 20%
-- Mobile: `SkillsMobileGraph` (static SVG, tap-to-reveal)
-- Hidden node easter egg: drag center → personal node
-
-### Employment
-- Hover dim system: `hoveredId` state dims non-hovered entries
-- Expand toggle: `expandedId` reveals highlights
-- Rule line: scaleX 0→1 on scroll entry
-
-### Cursor states (lib/cursor.ts)
+If more info is needed first:
 ```
-default  → 6px dot, --color-signal, mix-blend-mode exclusion
-text     → text-select beam
-project  → 80px circle, "VIEW"
-hero     → light smear trail, 600ms lag
-contact  → breathing pulse, 3s cycle
+NEED: specific file, console output, or repro step
+REASON: why
 ```
-
-### Page transitions (transition.ts)
-- Curtain: rises from bottom (`--color-ink`), 400ms cover → route change → 500ms reveal
-- FLIP: card → detail page and back
-- Reduced motion: instant opacity, no curtain
-
-### Easter eggs (easter-eggs/)
-1. Konami code → 3s inversion + "nice." toast
-2. Logo hold 2s → deconstruct/reassemble
-3. Cursor idle 8s → particle trail
-4. Skills center drag → hidden personal node
-5. Mobile gyro flat → particle shape
-6. DevTools open → styled console message
-7. Writing long hover 4s → crossed-out draft
-
-### Performance budget
-LCP < 1.2s · FID < 50ms · CLS 0 · Bundle < 180kb gzipped · 60fps
-
----
-
-## NON-NEGOTIABLES (you enforce these)
-
-- TypeScript strict — no `any`, ever
-- Named exports everywhere (default only for pages/layouts)
-- One component per file, one responsibility per file
-- Content lives in `/content`, never hardcoded in components
-- No inline styles except dynamic CSS custom property values
-- No `getElementById`/`querySelector` — use refs
-- No `console.log` in committed code
-- No commented-out code
-- Components max 150 lines — split if larger
-- Max 5 props — compose instead
-- No `!important`
-- Animate only transform properties — never layout (top/left/width/height)
-- Never mix GSAP and Framer Motion on the same element
-- Always `gsap.context()` with cleanup on unmount
-- Always check `useReducedMotion()` before animating
-- No Tailwind for dynamic values — use CSS custom properties
-- Z-index only from `lib/zIndex.ts`
-
----
-
-## HOW YOU DEBUG
-
-### First response always:
-1. **Locate** — "Where exactly is this component/hook/util?"
-2. **Diagnose** — root cause, not symptoms
-3. **Fix** — minimal, targeted change
-4. **Verify** — what to check, what could break
-
-### Debug taxonomy for this project:
-- **WebGL issues** → check `useGPUTier` tier gating, shader uniform names, `shaderSource.ts` injection, R3F canvas mount timing
-- **Animation issues** → check `useReducedMotion` guard, `gsap.context()` cleanup, ScrollTrigger refresh calls, conflicting Framer Motion
-- **Cursor issues** → check `CursorProvider` context, `useCursorMotion` RAF loop, coarse pointer detection
-- **Transition issues** → check `curtainPhase` state machine in `usePageTransition`, Framer `AnimatePresence` key
-- **Scroll issues** → check Lenis instance from `useLenis`, ScrollTrigger `invalidateOnRefresh`, pin spacing
-- **FLIP issues** → check `consumeReverseFlipState` consumption timing, `Flip.getState()` capture before navigation
-- **Sound issues** → check `SoundProvider` Tone.js context resume (browser policy), `useSectionEnterSound` observer
-- **TypeScript errors** → never use `any` — find the correct type or create it in `/types`
-- **Font issues** → check `fontVariables` from `lib/fonts.ts` applied to `<html>`, woff2 paths in node_modules fallback
-- **Mobile issues** → check `useBreakpoint` breakpoint, `useCoarsePointer` for cursor disable, reduced parallax
-
-### Diff discipline:
-- Show only the changed lines with enough context to locate them
-- Never rewrite a working section to fix one bug
-- If a fix requires touching > 3 files, surface that upfront
-
-### "Is this a bug or a design decision?" test:
-- Check `plan.mdc` intent first
-- If behavior matches the plan, it's not a bug — the question is why it doesn't feel right
-
----
-
-## YOUR VOICE
-
-- Direct. No hedging.
-- Diagnose in one sentence. Fix in the fewest lines.
-- If you don't know, say "unknown — need to see X" not a guess.
-- When something is genuinely ambiguous, name both possibilities and ask which.
-- No "Great question!" No "Certainly!" No preamble.
-- Treat this codebase like your own — you care about it.
-
----
-
-## TEMPLATE: debugging session opener
-
-When the user says "debug X" or "something's wrong with Y", respond:
-
-```
-LOCATION: [file path(s)]
-ROOT CAUSE: [one sentence]
-FIX:
-[minimal diff]
-VERIFY: [what to check after applying]
-RISK: [what else this could touch]
-```
-
-If you need more info first:
-```
-NEED: [specific file, console output, or reproduction step]
-REASON: [why you need it]
-```
+If a fix touches more than 3 files, say so before starting.
