@@ -1,0 +1,8 @@
+.section {
+  padding: var(--section-space) var(--margin);
+  background-color: var(--color-void);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-mono);
+  color: var(--color-mist);
+}

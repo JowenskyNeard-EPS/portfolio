@@ -11,6 +11,7 @@ interface DrawOnSvgProps {
   viewBox: string
   isFaint?: boolean
   className?: string
+  preserveAspectRatio?: string
 }
 
 export const DrawOnSvg = ({
@@ -18,6 +19,7 @@ export const DrawOnSvg = ({
   viewBox,
   isFaint = false,
   className,
+  preserveAspectRatio,
 }: DrawOnSvgProps) => {
   const svgRef = useRef<SVGSVGElement>(null)
 
@@ -32,6 +34,7 @@ export const DrawOnSvg = ({
       ref={svgRef}
       className={classNames}
       viewBox={viewBox}
+      preserveAspectRatio={preserveAspectRatio}
       aria-hidden="true"
       focusable="false"
     >

@@ -34,7 +34,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Decorative SVG wrapper. Paths use pathLength="1" and are drawn by default, so no-JS, server render and reduced motion show finished art. Below the fold the paths arm at offset 1 and draw once on entry, staggered by --draw-index. Enable "Emulate CSS prefers-reduced-motion: reduce" in the browser to confirm the art is drawn with no transition.',
+          'Decorative SVG wrapper. Paths use pathLength="1" and are drawn by default, so no-JS, server render and reduced motion show finished art. The first observer callback decides: intersecting, visible in the bottom margin strip, or already above the viewport stays drawn (no flash); only art entirely below the viewport arms at offset 1 and draws once on entry, staggered by --draw-index. Pass preserveAspectRatio="none" to stretch the art to its box. Stretched art drops vector-effect non-scaling-stroke, because Chrome ignores pathLength dashing when that effect is combined with non-uniform scaling; keep the box height equal to the viewBox height so horizontal strokes stay 1px. When omitted, the svg keeps its default aspect handling and non-scaling-stroke. Enable "Emulate CSS prefers-reduced-motion: reduce" in the browser to confirm the art is drawn with no transition.',
       },
     },
   },
@@ -51,6 +51,17 @@ export const Default: Story = {
 export const Faint: Story = {
   args: { isFaint: true },
   render: SampleArt,
+}
+
+export const Stretched: Story = {
+  args: { preserveAspectRatio: 'none', viewBox: '0 0 600 8' },
+  render: (args) => (
+    <div className={styles.stretchFrame}>
+      <DrawOnSvg {...args}>
+        <path d="M0 8 600 8" pathLength="1" />
+      </DrawOnSvg>
+    </div>
+  ),
 }
 
 export const BelowTheFold: Story = {

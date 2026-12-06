@@ -12,14 +12,21 @@ const BANK_POINT_COUNT = 32
 const BANK_GAP_PROBABILITY = 0.1
 const MAX_BANK_AMPLITUDE = 8
 const BANK_PRECISION = 1
+const VARIANT_SHIFT = 7.3
 
-export const createBankPath = (width: number, amplitude: number): MotifPath => {
+export const createBankPath = (
+  width: number,
+  amplitude: number,
+  variant = 0,
+): MotifPath => {
   const sampleHeight = createTerrainHeightSampler()
-  const rng = createSceneRng(TERRAIN_SEED_OFFSET)
+  const rng = createSceneRng(TERRAIN_SEED_OFFSET + variant)
   const bankAmplitude = Math.min(amplitude, MAX_BANK_AMPLITUDE)
   const halfWidth = BANK_HALF_WIDTH_RATIO * getCameraDistance(BANK_ROW_Z)
   const heights = Array.from({ length: BANK_POINT_COUNT }, (_, pointIndex) => {
-    const x = lerp(-halfWidth, halfWidth, pointIndex / (BANK_POINT_COUNT - 1))
+    const x =
+      lerp(-halfWidth, halfWidth, pointIndex / (BANK_POINT_COUNT - 1)) +
+      variant * VARIANT_SHIFT
     return sampleHeight(x, BANK_ROW_Z)
   })
   const maxHeight = Math.max(...heights)

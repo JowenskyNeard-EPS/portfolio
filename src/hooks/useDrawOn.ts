@@ -42,6 +42,15 @@ export const useDrawOn = (svgRef: RefObject<SVGSVGElement | null>): void => {
             return
           }
 
+          const isEntirelyBelowViewport =
+            latestEntry.boundingClientRect.top >= window.innerHeight
+
+          if (!isEntirelyBelowViewport) {
+            svg.dataset.draw = 'drawn'
+            observer.disconnect()
+            return
+          }
+
           svg.dataset.draw = 'armed'
           return
         }
