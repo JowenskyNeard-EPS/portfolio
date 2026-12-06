@@ -1,0 +1,34 @@
+/* Anchored to the divider, whose line is the keel's resting edge. Never extends below the seam. */
+.boat {
+  --boat-width: 120px;
+
+  position: absolute;
+  bottom: 0.5px;
+  left: calc(var(--margin) + (100% - 2 * var(--margin)) * 0.775);
+  width: var(--boat-width);
+  margin-inline-start: calc(var(--boat-width) / -2);
+  aspect-ratio: var(--boat-aspect);
+  pointer-events: none;
+}
+
+/* The ripples finish at 1.02 of the divider draw, so the hull starts there, then the oar and post, then the lantern. */
+.boat path:nth-of-type(1) {
+  --draw-start: 1.02;
+  --draw-span: 0.2;
+}
+
+.boat path:nth-of-type(2) {
+  --draw-start: 1.22;
+  --draw-span: 0.1;
+}
+
+.boat path:nth-of-type(3) {
+  --draw-start: 1.32;
+  --draw-span: 0.05;
+}
+
+@media (max-width: 991px) {
+  .boat {
+    display: none;
+  }
+}
