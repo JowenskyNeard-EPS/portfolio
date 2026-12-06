@@ -3,6 +3,7 @@ import { Color } from 'three'
 export interface SceneColors {
   paper: Color
   mist: Color
+  signal: Color
 }
 
 const readColor = (style: CSSStyleDeclaration, propertyName: string): Color => {
@@ -15,5 +16,6 @@ export const readSceneColors = (): SceneColors => {
   return {
     paper: readColor(style, '--color-paper'),
     mist: readColor(style, '--color-mist'),
+    signal: readColor(style, '--color-signal'),
   }
 }

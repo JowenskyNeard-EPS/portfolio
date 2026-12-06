@@ -5,6 +5,8 @@ export const SCENE_SEED = 0x5c1e0a7
 export const TERRAIN_SEED_OFFSET = 11
 export const OAK_SEED_OFFSET = 23
 export const MOSS_SEED_OFFSET = 47
+export const RIPPLE_SEED_OFFSET = 61
+export const LANTERN_SEED_OFFSET = 73
 
 export const createRng = (seed: number): Rng => {
   let state = seed >>> 0

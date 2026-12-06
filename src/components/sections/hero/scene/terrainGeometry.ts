@@ -21,10 +21,14 @@ const NEAREST_ROW_Z = 8
 const FARTHEST_ROW_Z = -46
 const ROW_SPREAD_CURVE = 1.25
 const ROW_HALF_WIDTH_RATIO = 0.9
-const WATER_HALF_WIDTH_RATIO = 0.24
-const BANK_SPAN_RATIO = 0.3
+export const WATER_HALF_WIDTH_RATIO = 0.24
+export const BANK_SPAN_RATIO = 0.3
 const BANK_HEIGHT = 2.3
 const GAP_PROBABILITY = 0.1
+
+export const getWaterHalfWidth = (z: number): number => {
+  return WATER_HALF_WIDTH_RATIO * getCameraDistance(z)
+}
 
 export const createTerrainHeightSampler = (): TerrainHeightSampler => {
   const rng = createSceneRng(TERRAIN_SEED_OFFSET)

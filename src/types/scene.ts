@@ -1,4 +1,6 @@
-import type { BufferGeometry } from 'three'
+import type { BufferGeometry, IUniform } from 'three'
+
+export type SceneTimeUniform = IUniform<number>
 
 export interface MossAnchor {
   x: number
