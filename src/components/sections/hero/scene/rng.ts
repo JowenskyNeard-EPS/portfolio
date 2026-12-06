@@ -7,6 +7,9 @@ export const OAK_SEED_OFFSET = 23
 export const MOSS_SEED_OFFSET = 47
 export const RIPPLE_SEED_OFFSET = 61
 export const LANTERN_SEED_OFFSET = 73
+export const STAR_SEED_OFFSET = 89
+export const CLOUD_SEED_OFFSET = 97
+export const BIRD_SEED_OFFSET = 101
 
 export const createRng = (seed: number): Rng => {
   let state = seed >>> 0
