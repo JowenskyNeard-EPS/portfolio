@@ -3,13 +3,15 @@ import type { Metadata } from 'next'
 import { personal } from '@/content/personal'
 import { getSiteUrl } from '@/lib/site'
 
+const SITE_TITLE = personal.name
+
 export const baseMetadata: Metadata = {
   title: {
-    default: `${personal.name} — ${personal.title}`,
+    default: SITE_TITLE,
     template: `%s — ${personal.name}`,
   },
   description: personal.description,
-  keywords: ['software engineer', 'frontend', 'portfolio'],
+  keywords: ['full-stack engineer', 'frontend', 'portfolio'],
   authors: [{ name: personal.name }],
   creator: personal.name,
   metadataBase: getSiteUrl(),
@@ -30,12 +32,12 @@ export const baseMetadata: Metadata = {
     locale: 'en_US',
     url: '/',
     siteName: personal.name,
-    title: `${personal.name} — ${personal.title}`,
+    title: SITE_TITLE,
     description: personal.description,
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${personal.name} — ${personal.title}`,
+    title: SITE_TITLE,
     description: personal.description,
   },
   icons: {

@@ -1,13 +1,13 @@
 export const personal = {
   name: 'Jowensky Neard',
   domain: 'jowensky.com',
-  title: 'Software Engineer',
+  title: 'Full-stack Engineer',
   initials: 'JN',
   tagline: 'Quietly obsessed with how things work.',
   role:
     'Full-stack engineer. I build accessible interfaces and the systems behind them.',
   description:
-    'Software engineer quietly obsessed with how things work.',
+    'Full-stack engineer quietly obsessed with how things work.',
   email: 'wenskybr@gmail.com',
   github: 'https://github.com/jowenskyneard-eps',
   linkedin: 'https://linkedin.com/in/jowenskyneard',
