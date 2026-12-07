@@ -14,12 +14,13 @@ import { WATER_Y } from '@/components/sections/hero/scene/sceneConstants'
 import type { SceneUniforms } from '@/types/scene'
 
 const OAK_REFLECTION_OPACITY = 0.35
+const OAK_REFLECTION_RENDER_ORDER = 1
 const RIPPLE_AMPLITUDE = 0.025
 const MIRROR_SCALE: [number, number, number] = [1, -1, 1]
 const MIRROR_POSITION: [number, number, number] = [0, 2 * WATER_Y, 0]
 
 interface ReflectionProps {
-  oakGeometries: BufferGeometry[]
+  oakGeometry: BufferGeometry
   mossGeometry: BufferGeometry
   mossMaterial: ShaderMaterial
   color: Color
@@ -27,7 +28,7 @@ interface ReflectionProps {
 }
 
 export const Reflection = ({
-  oakGeometries,
+  oakGeometry,
   mossGeometry,
   mossMaterial,
   color,
@@ -69,16 +70,14 @@ export const Reflection = ({
 
   return (
     <>
-      {oakGeometries.map((geometry) => (
-        <lineSegments
-          key={geometry.uuid}
-          geometry={geometry}
-          material={oakMaterial}
-          scale={MIRROR_SCALE}
-          position={MIRROR_POSITION}
-          frustumCulled={false}
-        />
-      ))}
+      <lineSegments
+        geometry={oakGeometry}
+        material={oakMaterial}
+        renderOrder={OAK_REFLECTION_RENDER_ORDER}
+        scale={MIRROR_SCALE}
+        position={MIRROR_POSITION}
+        frustumCulled={false}
+      />
       <lineSegments
         geometry={mossGeometry}
         material={mossReflectionMaterial}

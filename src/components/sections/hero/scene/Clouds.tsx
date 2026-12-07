@@ -21,11 +21,17 @@ const CLOUDS_OPACITY = 0.3
 
 interface CloudsProps {
   color: Color
+  opacityScale: number
   timeUniform: SceneTimeUniform
   drawUniform: SceneDrawUniform
 }
 
-export const Clouds = ({ color, timeUniform, drawUniform }: CloudsProps) => {
+export const Clouds = ({
+  color,
+  opacityScale,
+  timeUniform,
+  drawUniform,
+}: CloudsProps) => {
   const geometry = useMemo(createCloudsGeometry, [])
   const material = useMemo(
     () =>
@@ -40,13 +46,13 @@ export const Clouds = ({ color, timeUniform, drawUniform }: CloudsProps) => {
           uHalfSpan: { value: CLOUD_HALF_SPAN },
           uEdgeStart: { value: CLOUD_EDGE_START },
           uColor: { value: color },
-          uOpacity: { value: CLOUDS_OPACITY },
+          uOpacity: { value: CLOUDS_OPACITY * opacityScale },
         },
         transparent: true,
         depthWrite: false,
         toneMapped: false,
       }),
-    [color, timeUniform, drawUniform],
+    [color, opacityScale, timeUniform, drawUniform],
   )
 
   useEffect(() => {

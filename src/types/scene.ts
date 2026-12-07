@@ -45,3 +45,8 @@ export interface OakModel {
   geometry: BufferGeometry
   anchors: MossAnchor[]
 }
+
+export interface OakScene {
+  geometry: BufferGeometry
+  anchors: MossAnchor[]
+}

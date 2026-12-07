@@ -8,7 +8,10 @@ import { Moon } from '@/components/sections/hero/scene/Moon'
 import { Stars } from '@/components/sections/hero/scene/Stars'
 import { getMoonPhase } from '@/components/sections/hero/scene/moonPhase'
 import type { SceneColors } from '@/components/sections/hero/scene/sceneColors'
-import { getSkyBrightness } from '@/components/sections/hero/scene/skyTime'
+import {
+  getSkyBrightness,
+  getSkyOpacityScales,
+} from '@/components/sections/hero/scene/skyTime'
 import type { SceneUniforms } from '@/types/scene'
 
 interface SkyLayerProps {
@@ -20,6 +23,10 @@ interface SkyLayerProps {
 export const SkyLayer = ({ colors, uniforms, isAnimated }: SkyLayerProps) => {
   const moonPhase = useMemo(() => getMoonPhase(new Date()), [])
   const brightness = useMemo(() => getSkyBrightness(new Date()), [])
+  const opacityScales = useMemo(
+    () => getSkyOpacityScales(brightness),
+    [brightness],
+  )
 
   return (
     <>
@@ -37,12 +44,14 @@ export const SkyLayer = ({ colors, uniforms, isAnimated }: SkyLayerProps) => {
       />
       <Clouds
         color={colors.mist}
+        opacityScale={opacityScales.clouds}
         timeUniform={uniforms.time}
         drawUniform={uniforms.draw}
       />
       {isAnimated ? (
         <Birds
           color={colors.paper}
+          opacityScale={opacityScales.birds}
           timeUniform={uniforms.time}
           drawUniform={uniforms.draw}
         />

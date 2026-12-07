@@ -7,6 +7,7 @@ import type { Group } from 'three'
 
 import { Boat } from '@/components/sections/hero/scene/Boat'
 import { CameraRig } from '@/components/sections/hero/scene/CameraRig'
+import { ContextLossGuard } from '@/components/sections/hero/scene/ContextLossGuard'
 import { Lantern } from '@/components/sections/hero/scene/Lantern'
 import { Moss } from '@/components/sections/hero/scene/Moss'
 import { Oak } from '@/components/sections/hero/scene/Oak'
@@ -18,7 +19,7 @@ import { SkyLayer } from '@/components/sections/hero/scene/SkyLayer'
 import { Terrain } from '@/components/sections/hero/scene/Terrain'
 import { createMossGeometry } from '@/components/sections/hero/scene/mossGeometry'
 import { createMossMaterial } from '@/components/sections/hero/scene/mossMaterial'
-import { createOaks } from '@/components/sections/hero/scene/oakPlacements'
+import { createOakScene } from '@/components/sections/hero/scene/oakPlacements'
 import { readSceneColors } from '@/components/sections/hero/scene/sceneColors'
 import {
   CAMERA_FAR,
@@ -50,16 +51,16 @@ const CANVAS_CAMERA = {
 
 export interface HeroSceneProps {
   onFirstFrame: () => void
+  onContextLost?: () => void
 }
 
-export const HeroScene = ({ onFirstFrame }: HeroSceneProps) => {
+export const HeroScene = ({ onFirstFrame, onContextLost }: HeroSceneProps) => {
   const sceneRef = useRef<HTMLDivElement>(null)
   const frameloop = useSceneActive(sceneRef)
   const drawClock = useDrawOnClock(frameloop)
   const colors = useMemo(readSceneColors, [])
   const sampleHeight = useMemo(createTerrainHeightSampler, [])
-  const oaks = useMemo(() => createOaks(sampleHeight), [sampleHeight])
-  const oakGeometries = useMemo(() => oaks.map((oak) => oak.geometry), [oaks])
+  const oakScene = useMemo(() => createOakScene(sampleHeight), [sampleHeight])
   const timeUniform = useMemo<SceneTimeUniform>(() => ({ value: 0 }), [])
   const drawUniform = drawClock.uniform
   const sceneUniforms = useMemo<SceneUniforms>(
@@ -68,8 +69,8 @@ export const HeroScene = ({ onFirstFrame }: HeroSceneProps) => {
   )
   const boatRef = useRef<Group>(null)
   const mossGeometry = useMemo(
-    () => createMossGeometry(oaks.flatMap((oak) => oak.anchors)),
-    [oaks],
+    () => createMossGeometry(oakScene.anchors),
+    [oakScene],
   )
   const mossMaterial = useMemo(
     () => createMossMaterial(colors.mist, timeUniform, drawUniform),
@@ -91,6 +92,7 @@ export const HeroScene = ({ onFirstFrame }: HeroSceneProps) => {
           isAnimated={isAnimated}
         />
         <SceneReadySignal onReady={onFirstFrame} />
+        {onContextLost ? <ContextLossGuard onContextLost={onContextLost} /> : null}
         {isAnimated ? <CameraRig /> : null}
         <SkyLayer
           colors={colors}
@@ -102,17 +104,14 @@ export const HeroScene = ({ onFirstFrame }: HeroSceneProps) => {
           sampleHeight={sampleHeight}
           drawUniform={drawUniform}
         />
-        {oaks.map((oak) => (
-          <Oak
-            key={oak.id}
-            geometry={oak.geometry}
-            color={colors.paper}
-            drawUniform={drawUniform}
-          />
-        ))}
+        <Oak
+          geometry={oakScene.geometry}
+          color={colors.paper}
+          drawUniform={drawUniform}
+        />
         <Moss geometry={mossGeometry} material={mossMaterial} />
         <Reflection
-          oakGeometries={oakGeometries}
+          oakGeometry={oakScene.geometry}
           mossGeometry={mossGeometry}
           mossMaterial={mossMaterial}
           color={colors.paper}

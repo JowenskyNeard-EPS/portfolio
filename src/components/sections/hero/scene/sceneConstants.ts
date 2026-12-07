@@ -8,6 +8,13 @@ export const SKY_BRIGHTNESS_NIGHT = 1
 export const SKY_BRIGHTNESS_DAWN_DUSK = 0.6
 export const SKY_BRIGHTNESS_DAY = 0.3
 
+export const CLOUDS_SCALE_NIGHT = 0.6
+export const CLOUDS_SCALE_DAWN_DUSK = 0.8
+export const CLOUDS_SCALE_DAY = 1
+export const BIRDS_SCALE_NIGHT = 0.5
+export const BIRDS_SCALE_DAWN_DUSK = 0.8
+export const BIRDS_SCALE_DAY = 1
+
 export const WATER_Y = 0
 export const BOAT_Z = -33
 export const BOAT_SCALE = 1.25
