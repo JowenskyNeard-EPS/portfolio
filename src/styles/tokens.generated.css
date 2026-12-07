@@ -1,0 +1,104 @@
+/* GENERATED FILE. DO NOT EDIT. Source: design-tokens/tokens.json. Run `npm run tokens:build`. */
+
+:root {
+  /* Palette: fixed colors. Never flips per theme. */
+  --color-void: oklch(0.11492 0 80.72);
+  --color-ink: oklch(0.14479 0 80.72);
+  --color-paper: oklch(0.96208 0.00739 80.72);
+  --color-mist: oklch(0.68622 0 80.72);
+  --color-signal: oklch(0.92812 0.23036 123.98);
+  --color-on-signal: oklch(0.11492 0 80.72);
+  --color-text: oklch(0.92878 0.01068 106.61);
+
+  /* Palette in sRGB hex, for consumers that cannot parse oklch (three.js). */
+  --color-void-srgb: #050505;
+  --color-ink-srgb: #0a0a0a;
+  --color-paper-srgb: #f5f2ed;
+  --color-mist-srgb: #9a9a9a;
+  --color-signal-srgb: #c8ff00;
+  --color-on-signal-srgb: #050505;
+  --color-text-srgb: #e8e8e0;
+
+  /* Ramp: neutral */
+  --color-neutral-50: oklch(0.985 0.003 80.72);
+  --color-neutral-100: oklch(0.96208 0.00739 80.72);
+  --color-neutral-200: oklch(0.905 0.0085 80.72);
+  --color-neutral-300: oklch(0.81 0.004 80.72);
+  --color-neutral-400: oklch(0.68622 0 80.72);
+  --color-neutral-500: oklch(0.56 0 80.72);
+  --color-neutral-600: oklch(0.45 0 80.72);
+  --color-neutral-700: oklch(0.34 0 80.72);
+  --color-neutral-800: oklch(0.235 0 80.72);
+  --color-neutral-900: oklch(0.14479 0 80.72);
+  --color-neutral-950: oklch(0.11492 0 80.72);
+
+  /* Ramp: signal */
+  --color-signal-50: oklch(0.975 0.05 123.98);
+  --color-signal-100: oklch(0.965 0.09 123.98);
+  --color-signal-200: oklch(0.95 0.14356 123.98);
+  --color-signal-300: oklch(0.92812 0.23036 123.98);
+  --color-signal-400: oklch(0.87 0.21592 123.98);
+  --color-signal-500: oklch(0.79 0.19607 123.98);
+  --color-signal-600: oklch(0.69 0.17 123.98);
+  --color-signal-700: oklch(0.58 0.14 123.98);
+  --color-signal-800: oklch(0.47 0.11 123.98);
+  --color-signal-900: oklch(0.37 0.08 123.98);
+  --color-signal-950: oklch(0.28 0.06 123.98);
+}
+
+/* Semantic roles: dark is the default theme. */
+:root,
+[data-theme='dark'] {
+  --color-surface: var(--color-void);
+  --color-surface-raised: var(--color-ink);
+  --color-on-surface: var(--color-text);
+  --color-on-surface-muted: var(--color-mist);
+  --color-border: var(--color-mist);
+  --color-accent: var(--color-signal);
+  --color-on-accent: var(--color-on-signal);
+}
+
+[data-theme='light'] {
+  --color-surface: var(--color-neutral-100);
+  --color-surface-raised: var(--color-neutral-50);
+  --color-on-surface: var(--color-neutral-900);
+  --color-on-surface-muted: var(--color-neutral-600);
+  --color-border: var(--color-neutral-500);
+  --color-accent: var(--color-signal-800);
+  --color-on-accent: var(--color-neutral-50);
+}
+
+/* Browsers without oklch() get sRGB hex. */
+@supports not (color: oklch(0 0 0)) {
+  :root {
+    --color-void: #050505;
+    --color-ink: #0a0a0a;
+    --color-paper: #f5f2ed;
+    --color-mist: #9a9a9a;
+    --color-signal: #c8ff00;
+    --color-on-signal: #050505;
+    --color-text: #e8e8e0;
+    --color-neutral-50: #fbfaf8;
+    --color-neutral-100: #f5f2ed;
+    --color-neutral-200: #e2dfd9;
+    --color-neutral-300: #c2c1be;
+    --color-neutral-400: #9a9a9a;
+    --color-neutral-500: #747474;
+    --color-neutral-600: #555555;
+    --color-neutral-700: #383838;
+    --color-neutral-800: #1e1e1e;
+    --color-neutral-900: #0a0a0a;
+    --color-neutral-950: #050505;
+    --color-signal-50: #f0fdd9;
+    --color-signal-100: #e7ffbb;
+    --color-signal-200: #daff90;
+    --color-signal-300: #c8ff00;
+    --color-signal-400: #b7ea00;
+    --color-signal-500: #a1ce00;
+    --color-signal-600: #86ac06;
+    --color-signal-700: #69870d;
+    --color-signal-800: #4e640e;
+    --color-signal-900: #37460f;
+    --color-signal-950: #232e08;
+  }
+}

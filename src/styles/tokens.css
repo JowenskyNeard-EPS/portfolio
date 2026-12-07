@@ -1,13 +1,6 @@
-:root {
-  /* Colors */
-  --color-void: #050505;
-  --color-ink: #0a0a0a;
-  --color-paper: #f5f2ed;
-  --color-mist: #9a9a9a;
-  --color-signal: #c8ff00;
-  --color-on-signal: #050505;
-  --color-text: #e8e8e0;
+@import './tokens.generated.css';
 
+:root {
   /* Typography — stacks; next/font overrides via CSS variables on <html> */
   --font-display: 'Editorial New', 'Freight Display', serif;
   --font-sans: 'Söhne', 'ABC Diatype', sans-serif;

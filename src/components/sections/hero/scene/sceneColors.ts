@@ -14,8 +14,8 @@ export const readSceneColors = (): SceneColors => {
   const style = getComputedStyle(document.documentElement)
 
   return {
-    paper: readColor(style, '--color-paper'),
-    mist: readColor(style, '--color-mist'),
-    signal: readColor(style, '--color-signal'),
+    paper: readColor(style, '--color-paper-srgb'),
+    mist: readColor(style, '--color-mist-srgb'),
+    signal: readColor(style, '--color-signal-srgb'),
   }
 }
