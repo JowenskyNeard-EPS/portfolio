@@ -41,14 +41,20 @@ import styles from './Hero.module.css'
 ```
 
 ## Atoms reference
-| Component | Behavior |
-|-----------|----------|
-| `<Tag>` | Mono text, 1px border, --color-signal on hover |
-| `<Label>` | Mono, 12px minimum, 0.05em tracking, muted |
-| `<Line>` | 1px rule, scaleX 0→1 on scroll entry |
-| `<Reveal>` | Fades in on scroll entry: opacity and y under 24px |
-| `<DrawOnSvg>` | Planned. aria-hidden SVG motif wrapper, strokes draw on once at scroll entry. See docs/scene-expansion-concept.md |
-| `<HorizonDivider>` | Planned. aria-hidden 1px horizon line between sections, optional seam motif slot. See docs/scene-expansion-concept.md |
+Atoms in `src/components/ui` use semantic tokens only (`npm run tokens:check` fails on palette names, ramp steps, raw hex or rgb/hsl there). Every interactive atom sets its own `:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }` in its CSS module.
+
+| Component | Status | Behavior |
+|-----------|--------|----------|
+| `<Tag>` | Built | Mono text, 1px `--color-border`, `--color-accent` border on hover, 44px high |
+| `<Label>` | Built | Mono, 12px minimum, 0.05em tracking, `--color-on-surface-muted` |
+| `<Icon>` | Built | Outline SVG, `aria-hidden`. Names: github, linkedin, mail, file, arrow-up-right |
+| `<Button>` | Built, not on the site | `solid` (accent) or `outline`, sizes `md` and `sm`, both 44px high. Native `<button>`, `type` defaults to `"button"`. One solid per view. Press scales 0.98 unless reduced motion |
+| `<Link>` | Built, not on the site | `next/link` for internal hrefs, `<a target="_blank" rel="noopener noreferrer">` plus hidden "(opens in a new tab)" and an arrow Icon for http(s) and `//` hrefs |
+| `<Disclosure>` | Built, not on the site | Button toggles an always-mounted `role="region"` panel. Framer Motion height and opacity at `--duration-fast`, `hidden` set after the exit finishes. Controlled or uncontrolled. Employment does not use it yet |
+| `<Reveal>` | Built | Mask reveal on scroll entry (GSAP): yPercent 100 to 0, 0.9s. No story |
+| `<DrawOnSvg>` | Built | aria-hidden SVG motif wrapper, strokes draw on once at scroll entry. See docs/scene-expansion-concept.md |
+| `<HorizonDivider>` | Built in `src/components/core/layout` | aria-hidden 1px horizon line between sections, optional seam motif slot |
+| `<Line>` | Not built | No file exists. Planned: 1px rule, scaleX 0 to 1 on scroll entry |
 
 ## Section art direction
 | Section | Tone |

@@ -32,6 +32,9 @@
   --duration-draw: 1600ms;
   --duration-draw-long: 2400ms;
 
+  /* Links */
+  --underline-offset: 0.25em;
+
   /* Motif timing */
   --motif-draw-stagger: 120ms;
 

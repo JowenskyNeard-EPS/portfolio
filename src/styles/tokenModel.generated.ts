@@ -84,6 +84,7 @@ export const tokenThemes: Record<ThemeName, readonly TokenSemanticRole[]> = {
     {"role":"border","cssName":"--color-border","targetCssName":"--color-mist","oklch":"oklch(0.68622 0 80.72)","hex":"#9a9a9a"},
     {"role":"accent","cssName":"--color-accent","targetCssName":"--color-signal","oklch":"oklch(0.92812 0.23036 123.98)","hex":"#c8ff00"},
     {"role":"on-accent","cssName":"--color-on-accent","targetCssName":"--color-on-signal","oklch":"oklch(0.11492 0 80.72)","hex":"#050505"},
+    {"role":"focus","cssName":"--color-focus","targetCssName":"--color-signal","oklch":"oklch(0.92812 0.23036 123.98)","hex":"#c8ff00"},
   ],
   light: [
     {"role":"surface","cssName":"--color-surface","targetCssName":"--color-neutral-100","oklch":"oklch(0.96208 0.00739 80.72)","hex":"#f5f2ed"},
@@ -93,6 +94,7 @@ export const tokenThemes: Record<ThemeName, readonly TokenSemanticRole[]> = {
     {"role":"border","cssName":"--color-border","targetCssName":"--color-neutral-500","oklch":"oklch(0.56 0 80.72)","hex":"#747474"},
     {"role":"accent","cssName":"--color-accent","targetCssName":"--color-signal-800","oklch":"oklch(0.47 0.11 123.98)","hex":"#4e640e"},
     {"role":"on-accent","cssName":"--color-on-accent","targetCssName":"--color-neutral-50","oklch":"oklch(0.985 0.003 80.72)","hex":"#fbfaf8"},
+    {"role":"focus","cssName":"--color-focus","targetCssName":"--color-signal-800","oklch":"oklch(0.47 0.11 123.98)","hex":"#4e640e"},
   ],
 }
 
@@ -104,6 +106,8 @@ export const tokenContrast: readonly TokenContrastResult[] = [
   {"theme":"dark","foreground":"accent","background":"surface","minimum":4.5,"use":"text","ratio":17.24,"apca":-95.7,"isPassing":true},
   {"theme":"dark","foreground":"on-accent","background":"accent","minimum":4.5,"use":"text","ratio":17.24,"apca":95,"isPassing":true},
   {"theme":"dark","foreground":"border","background":"surface","minimum":3,"use":"ui","ratio":7.24,"apca":-47.7,"isPassing":true},
+  {"theme":"dark","foreground":"focus","background":"surface","minimum":3,"use":"ui","ratio":17.24,"apca":-95.7,"isPassing":true},
+  {"theme":"dark","foreground":"focus","background":"surface-raised","minimum":3,"use":"ui","ratio":16.74,"apca":-95.6,"isPassing":true},
   {"theme":"light","foreground":"on-surface","background":"surface","minimum":4.5,"use":"text","ratio":17.73,"apca":98.3,"isPassing":true},
   {"theme":"light","foreground":"on-surface","background":"surface-raised","minimum":4.5,"use":"text","ratio":18.98,"apca":102.9,"isPassing":true},
   {"theme":"light","foreground":"on-surface-muted","background":"surface","minimum":4.5,"use":"text","ratio":6.68,"apca":78.4,"isPassing":true},
@@ -111,4 +115,6 @@ export const tokenContrast: readonly TokenContrastResult[] = [
   {"theme":"light","foreground":"accent","background":"surface","minimum":4.5,"use":"text","ratio":5.96,"apca":75.2,"isPassing":true},
   {"theme":"light","foreground":"on-accent","background":"accent","minimum":4.5,"use":"text","ratio":6.38,"apca":-84.5,"isPassing":true},
   {"theme":"light","foreground":"border","background":"surface","minimum":3,"use":"ui","ratio":4.19,"apca":64.9,"isPassing":true},
+  {"theme":"light","foreground":"focus","background":"surface","minimum":3,"use":"ui","ratio":5.96,"apca":75.2,"isPassing":true},
+  {"theme":"light","foreground":"focus","background":"surface-raised","minimum":3,"use":"ui","ratio":6.38,"apca":79.8,"isPassing":true},
 ]

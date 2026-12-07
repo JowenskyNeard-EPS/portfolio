@@ -1,6 +1,7 @@
 import type { Decorator, Preview } from '@storybook/nextjs-vite'
 
 import { fontVariables } from '../src/lib/fonts'
+import { withReducedMotion } from '../src/stories/theme/ReducedMotionDecorator'
 import { withTheme } from '../src/stories/theme/ThemeDecorator'
 import { ThemedDocsContainer } from '../src/stories/theme/ThemedDocsContainer'
 import {
@@ -19,7 +20,7 @@ const withFonts: Decorator = (Story) => (
 )
 
 const preview: Preview = {
-  decorators: [withFonts, withTheme],
+  decorators: [withFonts, withTheme, withReducedMotion],
   globalTypes: {
     [THEME_GLOBAL_NAME]: {
       description: 'Color theme. Sets data-theme on the preview.',

@@ -1,0 +1,4 @@
+.paragraph {
+  max-width: 60ch;
+  padding: var(--space-8);
+}

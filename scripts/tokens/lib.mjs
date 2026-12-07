@@ -13,6 +13,7 @@ export const PATHS = {
   css: path.join(root, 'src/styles/tokens.generated.css'),
   ts: path.join(root, 'src/styles/tokens.generated.ts'),
   model: path.join(root, 'src/styles/tokenModel.generated.ts'),
+  uiDir: path.join(root, 'src/components/ui'),
 }
 
 const PLACES = { lightness: 5, chroma: 5, hue: 2 }

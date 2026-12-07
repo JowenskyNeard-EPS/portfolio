@@ -16,7 +16,7 @@ scripts/tokens/tokens.test.mjs node --test wrapper around the same checks
 | --- | --- | --- |
 | Ramp | `--color-neutral-50..950`, `--color-signal-50..950` | Lightness, chroma, hue per step. Out-of-gamut steps are chroma-reduced by the generator. |
 | Palette | `--color-void`, `ink`, `paper`, `mist`, `signal`, `on-signal`, `text` | Fixed colors. Each is a ramp step (pinned to its legacy hex) or an explicit override (`text`). |
-| Semantic | `--color-surface`, `surface-raised`, `on-surface`, `on-surface-muted`, `border`, `accent`, `on-accent` | Flip per theme. New components use these. |
+| Semantic | `--color-surface`, `surface-raised`, `on-surface`, `on-surface-muted`, `border`, `accent`, `on-accent`, `focus` | Flip per theme. New components use these. |
 
 `tokenModel.generated.ts` holds the same model as plain data (ramps, palette, roles per theme, contrast results). The Storybook color docs read it, so they cannot drift from the CSS.
 

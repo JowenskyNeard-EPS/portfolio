@@ -10,7 +10,7 @@ Color is defined once, in OKLCH, in `design-tokens/tokens.json`. A generator tur
 
 - **Ramp**: `--color-neutral-50..950` and `--color-signal-50..950`. Lightness, chroma and hue per step. Steps outside sRGB get less chroma at the same lightness and hue.
 - **Palette**: `--color-void`, `ink`, `paper`, `mist`, `signal`, `on-signal`, `text`. Fixed colors. Each is a ramp step pinned to the value the site shipped with, or an explicit override (`text`). Names never change.
-- **Semantic**: `--color-surface`, `surface-raised`, `on-surface`, `on-surface-muted`, `border`, `accent`, `on-accent`. Roles that point at a palette color or ramp step. Components use these.
+- **Semantic**: `--color-surface`, `surface-raised`, `on-surface`, `on-surface-muted`, `border`, `accent`, `on-accent`, `focus`. Roles that point at a palette color or ramp step. Components use these.
 
 Components in `src/components/ui` use semantic tokens. Site sections still use palette names until they are migrated.
 

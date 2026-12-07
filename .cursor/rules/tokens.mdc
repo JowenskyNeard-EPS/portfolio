@@ -24,8 +24,12 @@ Ramps: `--color-neutral-{50..950}` and `--color-signal-{50..950}`. Prefer semant
 ```css
 --color-surface  --color-surface-raised  --color-on-surface
 --color-on-surface-muted  --color-border  --color-accent  --color-on-accent
+--color-focus
 ```
+- `--color-focus` is the focus ring color. It aliases the accent in each theme (palette signal in dark, signal-800 in light). Contrast pairs: focus on surface and on surface-raised, minimum 3 (ui).
 - New components use semantic tokens. `src/components/ui/` is migrated; site sections keep palette names until migrated.
+- UI guard: `npm run tokens:check` (printed as "UI token usage") and `tokens:test` fail if any CSS file under `src/components/ui/` references a palette name (`--color-void`, `ink`, `paper`, `mist`, `signal`, `on-signal`, `text`), a ramp step (`--color-neutral-*`, `--color-signal-<digits>`), or contains a raw hex or rgb()/hsl()/oklch() color. Stories CSS in that folder is covered too. `color-mix()` of semantic tokens is fine.
+- Focus ring: each interactive component sets `:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }` in its own CSS module. No global focus style. Never remove an outline without a replacement.
 - Motif strokes (`--motif-stroke`, `--motif-stroke-faint`) are derived from `--color-border` and follow the theme.
 - New color: add it to `tokens.json`, run `tokens:build`, commit all three generated files.
 - Hex is allowed only in generated files under `src/styles`. In TypeScript, import `paletteHex` from `@/styles/tokens.generated`.
@@ -78,6 +82,13 @@ Ramps: `--color-neutral-{50..950}` and `--color-signal-{50..950}`. Prefer semant
   --duration-medium:     600ms;
   --duration-draw:       1600ms;  /* 800ms at max-width 767px */
   --duration-draw-long:  2400ms;  /* horizon divider line only */
+}
+```
+
+## Link tokens
+```css
+:root {
+  --underline-offset:  0.25em;
 }
 ```
 
