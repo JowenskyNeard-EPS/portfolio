@@ -34,7 +34,17 @@ A sticky header holds section links (About, Skills, Experience) and icon links f
 6. Result, with numbers or honest limits
 7. Related posts
 
-Two projects ship first: a human-in-the-loop AI agent console (Python, FastAPI, React) and a design system showcase (tokens, Storybook, visual regression).
+The two case studies are:
+- (a) The design system showcase. Storybook, with storybook.jowensky.com as the intended host (the deploy is not configured in this repo). The design writeup is the case study on jowensky.com and links to it.
+- (b) An AI agent console with generative UI: Python, FastAPI, React, in its own repo. The agent returns structured JSON, React renders it as cards, tables and diffs, and a person approves or rejects. Plus a trace viewer, evals and tool calling.
+
+## Next tracks, in order
+1. Design system showcase on the existing Storybook: OKLCH tokens that generate light and dark themes, automated contrast checks per theme, visual regression in CI (Chromatic or Playwright screenshots in GitHub Actions; decide when we reach it), 1-2 components with real motion, accessibility checks, a short design writeup.
+2. Optional: one small custom-shader piece. The hero already uses custom GLSL (draw-on reveal, wing flap, water ripple displacement, cloud wrap), vertex-side only. Add a fragment-side effect only if wanted.
+3. Work and Writing sections mounted, with the two case studies. Work oak motif and Writing ripples follow when they mount.
+4. Agent console with generative UI, in its own chat and repo, linked from the site.
+
+The 1Password Contentful-to-React work is a case study text only, not a rebuilt demo.
 
 ## Motion
 - Light reveals on scroll: opacity and small y only. Nothing blocks reading. Exception: motif draw-on (stroke-dashoffset, once, CSS only).
