@@ -36,7 +36,7 @@ jobs:
         run: npm run tokens:build
 
       - name: Check tokens are committed
-        run: git diff --exit-code src/styles/tokens.generated.css src/styles/tokens.generated.ts
+        run: git diff --exit-code src/styles/tokens.generated.css src/styles/tokens.generated.ts src/styles/tokenModel.generated.ts
 
       - name: Check tokens
         run: npm run tokens:check

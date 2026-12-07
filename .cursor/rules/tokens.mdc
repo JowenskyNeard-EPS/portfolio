@@ -9,7 +9,7 @@ alwaysApply: false
 # Design tokens
 
 ## Colors
-Source of truth: `design-tokens/tokens.json` (OKLCH). `npm run tokens:build` generates `src/styles/tokens.generated.css` and `src/styles/tokens.generated.ts`. Never edit the generated files. CI fails on drift and on contrast failures (`npm run tokens:check`, `design-tokens/contrast.json`).
+Source of truth: `design-tokens/tokens.json` (OKLCH). `npm run tokens:build` generates `src/styles/tokens.generated.css`, `src/styles/tokens.generated.ts` and `src/styles/tokenModel.generated.ts` (ramps, palette, roles per theme, contrast results; the Storybook color docs read it). Never edit the generated files. CI fails on drift and on contrast failures (`npm run tokens:check`, `design-tokens/contrast.json`).
 
 ### Palette tokens: fixed colors
 Names never change and never flip per theme. Each has an `-srgb` hex sibling for code that cannot parse oklch (three.js reads `--color-paper-srgb`, `--color-mist-srgb`, `--color-signal-srgb`).
@@ -20,13 +20,14 @@ Names never change and never flip per theme. Each has an `-srgb` hex sibling for
 Ramps: `--color-neutral-{50..950}` and `--color-signal-{50..950}`. Prefer semantic tokens over ramp steps.
 
 ### Semantic tokens: flip per theme
-`:root` and `[data-theme='dark']` are the default. `[data-theme='light']` exists for Storybook and future use. The site has no theme toggle.
+`:root` and `[data-theme='dark']` are the default. `[data-theme='light']` exists for Storybook and future use. The site has no theme toggle. Storybook has a Theme toolbar (dark, light) that sets `data-theme` on the preview.
 ```css
 --color-surface  --color-surface-raised  --color-on-surface
 --color-on-surface-muted  --color-border  --color-accent  --color-on-accent
 ```
-- New components use semantic tokens. Existing components keep palette names until migrated.
-- New color: add it to `tokens.json`, run `tokens:build`, commit both generated files.
+- New components use semantic tokens. `src/components/ui/` is migrated; site sections keep palette names until migrated.
+- Motif strokes (`--motif-stroke`, `--motif-stroke-faint`) are derived from `--color-border` and follow the theme.
+- New color: add it to `tokens.json`, run `tokens:build`, commit all three generated files.
 - Hex is allowed only in generated files under `src/styles`. In TypeScript, import `paletteHex` from `@/styles/tokens.generated`.
 
 ## --color-signal rules
@@ -83,8 +84,8 @@ Ramps: `--color-neutral-{50..950}` and `--color-signal-{50..950}`. Prefer semant
 ## Motif tokens
 ```css
 :root {
-  --motif-stroke:        color-mix(in srgb, var(--color-mist) 25%, transparent);
-  --motif-stroke-faint:  color-mix(in srgb, var(--color-mist) 14%, transparent);
+  --motif-stroke:        color-mix(in srgb, var(--color-border) 25%, transparent);
+  --motif-stroke-faint:  color-mix(in srgb, var(--color-border) 14%, transparent);
   --motif-draw-stagger:  120ms;
 }
 ```

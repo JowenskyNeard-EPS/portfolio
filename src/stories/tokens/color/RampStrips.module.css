@@ -1,0 +1,55 @@
+.strips {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rampName {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  color: var(--color-on-surface);
+}
+
+.strip {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-mono);
+  color: var(--color-on-surface);
+}
+
+.chip {
+  display: block;
+  height: var(--space-12);
+  background-color: var(--swatch);
+  outline: 1px solid color-mix(in srgb, var(--color-border) 30%, transparent);
+  outline-offset: -1px;
+}
+
+.stepLabel {
+  color: var(--color-on-surface);
+}
+
+.hex {
+  color: var(--color-on-surface-muted);
+}
+
+.marker {
+  color: var(--color-on-surface-muted);
+  overflow-wrap: anywhere;
+}

@@ -5,5 +5,5 @@
   line-height: var(--leading-body);
   letter-spacing: var(--tracking-mono);
   text-transform: uppercase;
-  color: var(--color-mist);
+  color: var(--color-on-surface-muted);
 }

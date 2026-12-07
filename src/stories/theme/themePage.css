@@ -1,0 +1,4 @@
+html[data-theme] body {
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+}

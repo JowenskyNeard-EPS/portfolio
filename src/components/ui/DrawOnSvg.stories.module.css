@@ -8,7 +8,7 @@
 .spacer {
   height: 150vh;
   padding: var(--space-8);
-  color: var(--color-mist);
+  color: var(--color-on-surface-muted);
   font-family: var(--font-mono);
   font-size: var(--text-label);
   letter-spacing: var(--tracking-mono);

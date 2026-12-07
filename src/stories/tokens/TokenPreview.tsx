@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react'
 
 import styles from './Tokens.module.css'
 
-export type TokenKind = 'color' | 'type' | 'space' | 'duration' | 'ease' | 'z'
+export type TokenKind = 'type' | 'space' | 'duration' | 'ease' | 'z'
 
 interface TokenPreviewProps {
   kind: TokenKind
@@ -21,8 +21,6 @@ const motionVars = (kind: TokenKind, name: string): CSSProperties =>
 
 export const TokenPreview = ({ kind, name }: TokenPreviewProps) => {
   switch (kind) {
-    case 'color':
-      return <span className={styles.swatch} style={tokenVars(name)} />
     case 'type':
       return (
         <span className={styles.type} style={tokenVars(name)}>

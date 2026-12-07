@@ -4,15 +4,16 @@ import { fileURLToPath } from 'node:url'
 
 import {
   PATHS,
-  apcaContrast,
-  contrastRatio,
-  getThemeColors,
   isInSrgb,
   loadModel,
+  measureContrast,
   renderCss,
+  renderTokenModel,
   renderTs,
   toHex,
 } from './lib.mjs'
+
+export { measureContrast }
 
 export const checkRoundTrip = (model) =>
   model.palette
@@ -37,6 +38,7 @@ export const checkDrift = () => {
   const outputs = [
     [PATHS.css, renderCss(model)],
     [PATHS.ts, renderTs(model)],
+    [PATHS.model, renderTokenModel(model)],
   ]
   return outputs
     .filter(([filePath, expected]) => readFileSync(filePath, 'utf8') !== expected)
@@ -45,28 +47,6 @@ export const checkDrift = () => {
         `${path.relative(process.cwd(), filePath)} is stale, run npm run tokens:build`,
     )
 }
-
-export const measureContrast = (model) =>
-  Object.keys(model.themes).flatMap((themeName) => {
-    const colors = getThemeColors(model, themeName)
-    return model.pairs.map((pair) => {
-      const foreground = colors[pair.foreground]
-      const background = colors[pair.background]
-      const ratio = contrastRatio(foreground, background)
-      return {
-        theme: themeName,
-        foreground: pair.foreground,
-        background: pair.background,
-        foregroundHex: foreground,
-        backgroundHex: background,
-        minimum: pair.minimum,
-        use: pair.use,
-        ratio,
-        apca: apcaContrast(foreground, background),
-        isPassing: ratio >= pair.minimum,
-      }
-    })
-  })
 
 const printContrastTable = (results) => {
   const rows = results.map((result) => ({

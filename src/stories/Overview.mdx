@@ -1,0 +1,31 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Design System/Overview" />
+
+# Design system overview
+
+Color is defined once, in OKLCH, in `design-tokens/tokens.json`. A generator turns it into CSS and into the data these docs read. The docs cannot drift from the CSS because both come from the same model.
+
+## Layers
+
+- **Ramp**: `--color-neutral-50..950` and `--color-signal-50..950`. Lightness, chroma and hue per step. Steps outside sRGB get less chroma at the same lightness and hue.
+- **Palette**: `--color-void`, `ink`, `paper`, `mist`, `signal`, `on-signal`, `text`. Fixed colors. Each is a ramp step pinned to the value the site shipped with, or an explicit override (`text`). Names never change.
+- **Semantic**: `--color-surface`, `surface-raised`, `on-surface`, `on-surface-muted`, `border`, `accent`, `on-accent`. Roles that point at a palette color or ramp step. Components use these.
+
+Components in `src/components/ui` use semantic tokens. Site sections still use palette names until they are migrated.
+
+## Themes
+
+Each theme maps every semantic role to a ramp step or palette color. `dark` is the site as it ships. `light` uses the same ramps with the roles inverted, and the accent moves to a darker signal step so it passes contrast on the light surface.
+
+The site has no theme toggle. The Theme toolbar in Storybook sets `data-theme` on the preview, and the CSS variables follow it.
+
+## Contrast
+
+`design-tokens/contrast.json` lists the pairs that must pass in every theme. CI measures them with WCAG 2.x and fails below 4.5 for text and 3 for UI. APCA Lc is shown for information only and never fails a build.
+
+## Generated files
+
+`npm run tokens:build` writes `tokens.generated.css`, `tokens.generated.ts` and `tokenModel.generated.ts` in `src/styles`. `npm run tokens:check` fails when any of them is stale. Do not edit them by hand.
+
+See the [token README](https://github.com/JowenskyNeard-EPS/portfolio/blob/main/design-tokens/README.md) for the full workflow. Open **Design System / Tokens** for the color tables.
