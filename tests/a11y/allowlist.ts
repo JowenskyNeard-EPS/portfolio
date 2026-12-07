@@ -37,4 +37,9 @@ export const EXCLUDED_SELECTORS: readonly ExcludedSelector[] = [
     reason:
       "Storybook's own object editor in the Controls table (react-editable-json-tree) renders <li> without a <ul>. It appears when a prop is an array of nodes, for example Disclosure `children`. It is Storybook markup, not one of our components. Fails `listitem`.",
   },
+  {
+    selector: '.docblock-argstable span[aria-hidden="true"]',
+    reason:
+      "Storybook's boolean Control labels (True/False) in the docs ArgTypes table use Storybook chrome colors (~3.6:1 light, ~4.4:1 dark). Not our component UI. Appears only on docs pages that expose a boolean Control (Button, Disclosure, DrawOnSvg). Fails `color-contrast`.",
+  },
 ]

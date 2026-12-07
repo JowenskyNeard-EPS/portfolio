@@ -11,7 +11,28 @@ const meta = {
     href: '/work',
     children: 'Selected work',
   },
+  argTypes: {
+    href: {
+      control: 'text',
+      description:
+        'Destination. Internal paths use next/link. http(s) and // open in a new tab.',
+      table: { type: { summary: 'string' } },
+    },
+    children: {
+      control: 'text',
+      description: 'Visible link text. Name the destination, not "click here".',
+      table: { type: { summary: 'ReactNode' } },
+    },
+    className: {
+      control: false,
+      description: 'Optional class merged onto the link.',
+      table: { type: { summary: 'string' } },
+    },
+  },
   parameters: {
+    controls: {
+      include: ['href', 'children', 'className'],
+    },
     docs: {
       description: {
         component: [

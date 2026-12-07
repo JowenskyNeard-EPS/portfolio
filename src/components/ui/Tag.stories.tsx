@@ -9,6 +9,18 @@ const meta = {
   args: {
     children: 'Tag',
   },
+  argTypes: {
+    children: {
+      control: 'text',
+      description: 'Tag label.',
+      table: { type: { summary: 'ReactNode' } },
+    },
+    className: {
+      control: false,
+      description: 'Optional class merged onto the tag.',
+      table: { type: { summary: 'string' } },
+    },
+  },
 } satisfies Meta<typeof Tag>
 
 export default meta

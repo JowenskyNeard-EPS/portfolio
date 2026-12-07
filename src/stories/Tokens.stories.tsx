@@ -8,6 +8,7 @@ const meta = {
   component: TokenGallery,
   parameters: {
     layout: 'fullscreen',
+    controls: { disable: true },
   },
   argTypes: {
     activeTheme: { table: { disable: true } },
