@@ -18,6 +18,7 @@ const STARS_OPACITY = 0.9
 interface StarsProps {
   color: Color
   brightness: number
+  moonScreenX: number
   timeUniform: SceneTimeUniform
   drawUniform: SceneDrawUniform
 }
@@ -25,11 +26,15 @@ interface StarsProps {
 export const Stars = ({
   color,
   brightness,
+  moonScreenX,
   timeUniform,
   drawUniform,
 }: StarsProps) => {
   const pixelRatio = useThree((state) => state.viewport.dpr)
-  const geometry = useMemo(createStarsGeometry, [])
+  const geometry = useMemo(
+    () => createStarsGeometry(moonScreenX),
+    [moonScreenX],
+  )
   const material = useMemo(
     () =>
       new ShaderMaterial({

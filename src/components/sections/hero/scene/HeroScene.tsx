@@ -31,6 +31,7 @@ import {
 import { createTerrainHeightSampler } from '@/components/sections/hero/scene/terrainGeometry'
 import { useDrawOnClock } from '@/components/sections/hero/scene/useDrawOnClock'
 import { useSceneActive } from '@/components/sections/hero/scene/useSceneActive'
+import { useSceneFraming } from '@/components/sections/hero/scene/useSceneFraming'
 import type { SceneTimeUniform, SceneUniforms } from '@/types/scene'
 
 import styles from './HeroScene.module.css'
@@ -57,10 +58,14 @@ export interface HeroSceneProps {
 export const HeroScene = ({ onFirstFrame, onContextLost }: HeroSceneProps) => {
   const sceneRef = useRef<HTMLDivElement>(null)
   const frameloop = useSceneActive(sceneRef)
+  const framingScale = useSceneFraming(sceneRef)
   const drawClock = useDrawOnClock(frameloop)
   const colors = useMemo(readSceneColors, [])
   const sampleHeight = useMemo(createTerrainHeightSampler, [])
-  const oakScene = useMemo(() => createOakScene(sampleHeight), [sampleHeight])
+  const oakScene = useMemo(
+    () => createOakScene(sampleHeight, framingScale),
+    [sampleHeight, framingScale],
+  )
   const timeUniform = useMemo<SceneTimeUniform>(() => ({ value: 0 }), [])
   const drawUniform = drawClock.uniform
   const sceneUniforms = useMemo<SceneUniforms>(
@@ -98,6 +103,7 @@ export const HeroScene = ({ onFirstFrame, onContextLost }: HeroSceneProps) => {
           colors={colors}
           uniforms={sceneUniforms}
           isAnimated={isAnimated}
+          framingScale={framingScale}
         />
         <Terrain
           color={colors.mist}

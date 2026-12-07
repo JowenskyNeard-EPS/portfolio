@@ -37,7 +37,7 @@ interface Star {
   reveal: number
 }
 
-const createStar = (rng: Rng): Star | null => {
+const createStar = (rng: Rng, moonScreenX: number): Star | null => {
   const screenX = lerp(-STAR_MAX_SCREEN_X, STAR_MAX_SCREEN_X, rng())
   const screenY = lerp(STAR_MIN_SCREEN_Y, STAR_MAX_SCREEN_Y, rng())
   const sizeAmount = rng()
@@ -45,7 +45,7 @@ const createStar = (rng: Rng): Star | null => {
   const alphaAmount = rng()
   const reveal = lerp(STAR_REVEAL_WINDOW.start, STAR_REVEAL_WINDOW.end, rng())
 
-  if (isNearMoon(screenX, screenY)) {
+  if (isNearMoon(screenX, screenY, moonScreenX)) {
     return null
   }
 
@@ -66,14 +66,14 @@ const createStar = (rng: Rng): Star | null => {
   }
 }
 
-export const createStarsGeometry = (): BufferGeometry => {
+export const createStarsGeometry = (moonScreenX: number): BufferGeometry => {
   const rng = createSceneRng(STAR_SEED_OFFSET)
   const positions: number[] = []
   const attributes: number[] = []
   const reveals: number[] = []
 
   while (reveals.length < STAR_COUNT) {
-    const star = createStar(rng)
+    const star = createStar(rng, moonScreenX)
 
     if (!star) {
       continue

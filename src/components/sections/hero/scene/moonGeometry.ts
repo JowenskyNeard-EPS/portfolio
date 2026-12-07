@@ -10,7 +10,6 @@ import {
 import {
   MOON_DISTANCE,
   MOON_RADIUS,
-  MOON_SCREEN_X,
   MOON_SCREEN_Y,
   getSkyPlanePoint,
 } from '@/components/sections/hero/scene/skyLayout'
@@ -22,6 +21,7 @@ const HATCH_RADIUS_FACTORS = [0.84, 0.68, 0.52]
 const HATCH_LIT_MARGIN = 0.08
 const MIN_VISIBLE_FRACTION = 0.03
 const MAX_VISIBLE_FRACTION = 0.97
+const FULL_MOON_FRACTION = 1
 const LIT_FRACTION_RAMP = 6
 const LIT_LIMB_ALPHA = 1
 const DARK_LIMB_ALPHA = 0.22
@@ -35,11 +35,17 @@ interface MoonFrame {
   centerZ: number
   litSide: 1 | -1
   terminatorScale: number
+  fullAmount: number
 }
 
-const getArcReveal = (frame: MoonFrame, arcAmount: number): number => {
+type Hemisphere = 1 | -1
+
+const getArcReveal = (
+  hemisphere: Hemisphere,
+  arcAmount: number,
+): number => {
   const sweepAmount =
-    frame.litSide === 1 ? arcAmount * 0.5 : 0.5 + (1 - arcAmount) * 0.5
+    hemisphere === 1 ? arcAmount * 0.5 : 0.5 + (1 - arcAmount) * 0.5
 
   return lerp(MOON_DRAW_WINDOW.start, MOON_DRAW_WINDOW.end, sweepAmount)
 }
@@ -52,7 +58,12 @@ const addOutline = (frame: MoonFrame, litAlpha: number): void => {
     const angle = amount * TAU
     const x = MOON_RADIUS * Math.sin(angle)
     const y = MOON_RADIUS * Math.cos(angle)
-    const litness = clamp((frame.litSide * Math.sin(angle) + 0.1) / 0.2, 0, 1)
+    const limbLitness = clamp(
+      (frame.litSide * Math.sin(angle) + 0.1) / 0.2,
+      0,
+      1,
+    )
+    const litness = Math.max(limbLitness, frame.fullAmount)
     const reveal = lerp(MOON_DRAW_WINDOW.start, MOON_DRAW_WINDOW.end, amount)
     const vertexIndex = frame.buffer.addVertex(
       frame.centerX + x,
@@ -84,7 +95,7 @@ const addTerminator = (frame: MoonFrame): void => {
       frame.centerY + y,
       frame.centerZ,
       TERMINATOR_ALPHA,
-      getArcReveal(frame, amount),
+      getArcReveal(frame.litSide, amount),
     )
 
     if (previousIndex >= 0) {
@@ -95,14 +106,18 @@ const addTerminator = (frame: MoonFrame): void => {
   }
 }
 
-const addHatchArc = (frame: MoonFrame, radiusFactor: number): void => {
+const addHatchArc = (
+  frame: MoonFrame,
+  radiusFactor: number,
+  hemisphere: Hemisphere,
+): void => {
   const radius = MOON_RADIUS * radiusFactor
   let previousIndex = -1
 
   for (let step = 0; step <= ARC_SEGMENTS; step += 1) {
     const amount = step / ARC_SEGMENTS
     const angle = amount * Math.PI
-    const x = frame.litSide * radius * Math.sin(angle)
+    const x = hemisphere * radius * Math.sin(angle)
     const y = radius * Math.cos(angle)
     const terminatorX =
       Math.sqrt(Math.max(MOON_RADIUS * MOON_RADIUS - y * y, 0)) *
@@ -120,7 +135,7 @@ const addHatchArc = (frame: MoonFrame, radiusFactor: number): void => {
       frame.centerY + y,
       frame.centerZ,
       HATCH_ALPHA,
-      getArcReveal(frame, amount),
+      getArcReveal(hemisphere, amount),
     )
 
     if (previousIndex >= 0) {
@@ -131,9 +146,12 @@ const addHatchArc = (frame: MoonFrame, radiusFactor: number): void => {
   }
 }
 
-export const createMoonGeometry = (moonPhase: MoonPhase): BufferGeometry => {
+export const createMoonGeometry = (
+  moonPhase: MoonPhase,
+  moonScreenX: number,
+): BufferGeometry => {
   const [centerX, centerY, centerZ] = getSkyPlanePoint(
-    MOON_SCREEN_X,
+    moonScreenX,
     MOON_SCREEN_Y,
     MOON_DISTANCE,
   )
@@ -144,6 +162,12 @@ export const createMoonGeometry = (moonPhase: MoonPhase): BufferGeometry => {
     centerZ,
     litSide: moonPhase.waxing ? 1 : -1,
     terminatorScale: Math.cos(moonPhase.phase * TAU),
+    fullAmount: clamp(
+      (moonPhase.fraction - MAX_VISIBLE_FRACTION) /
+        (FULL_MOON_FRACTION - MAX_VISIBLE_FRACTION),
+      0,
+      1,
+    ),
   }
   const litAlpha = lerp(
     DARK_LIMB_ALPHA,
@@ -161,7 +185,9 @@ export const createMoonGeometry = (moonPhase: MoonPhase): BufferGeometry => {
   }
 
   HATCH_RADIUS_FACTORS.forEach((radiusFactor) => {
-    addHatchArc(frame, radiusFactor)
+    addHatchArc(frame, radiusFactor, frame.litSide)
+    // Only a gibbous or full moon is lit past the center line.
+    addHatchArc(frame, radiusFactor, frame.litSide === 1 ? -1 : 1)
   })
 
   return frame.buffer.toGeometry()

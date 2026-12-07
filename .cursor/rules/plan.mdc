@@ -55,11 +55,12 @@ Done:
 - Draw-on reveal
 4. Sky (stars, moon with real phase, clouds, birds)
 5. Camera rig: pointer parallax (fine pointers, down-only vertical) and scroll dolly, constants in cameraRigConstants.ts
+7a. Hygiene pass: pointerleave/blur camera reset, context-loss fallback, merged oak and reflection draw calls, accurate moon phase, clouds and birds respecting sky brightness.
+7b. Narrow-aspect framing and full-moon hatching. Below canvas aspect 1.6 (framing.ts, one scale from the scene size), oaks shrink toward the center and the moon moves inside the view; at 1.6 and above the frame is unchanged. Full and gibbous moons hatch both halves.
 
 Dropped: task 6, the DOM layer (typed role headline, live Charleston time and weather). Too close to the reference site. Do not build.
 
-Next:
-7. Performance and accessibility pass. Last scene task. Scope: pointerleave/blur camera reset, merge oak and reflection draw calls, reduced-motion and tablet oak-clipping review, moon quarter-phase and right-edge fix at about 1024x768, clouds and birds respecting sky brightness, production Lighthouse check.
+All hero scene tasks are done. The production Lighthouse check is run by hand on a production build.
 
 Task 4 spec:
 - Stars: one Points object, 140-220 seeded stars above the horizon, fixed pixel size, twinkle via per-star phase.
@@ -69,6 +70,17 @@ Task 4 spec:
 - Sky brightness: America/New_York local hour read once at mount. Night 1.0, dawn/dusk 0.6, day 0.3. No hue shift. Colors from tokens only; brightness factors are scene constants.
 - Draw-on timeline additions: stars 0.2-1.6, moon 0.4-1.6, clouds 1.0-2.4, birds 4.4-5.0. DRAW_DURATION may become 5.0.
 - Budget: at most 4 new draw calls (scene total <= 18).
+
+## Scene expansion track
+Hybrid, see docs/scene-expansion-concept.md. The hero stays the only WebGL scene; later sections use static SVG motifs.
+
+Done: rules update, DrawOnSvg, server-side motif paths, HorizonDivider seams, hero poster split, hero glow removal, About boat.
+
+Blocked until the section mounts: Work oak motif, Writing ripples.
+
+Deferred: closing motif.
+
+Skipped: time-of-day brightness.
 
 ## Content integrity
 - Facts about Jowensky come only from src/content files or from him directly.
