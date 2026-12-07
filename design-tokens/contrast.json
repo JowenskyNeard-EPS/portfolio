@@ -1,0 +1,12 @@
+{
+  "$description": "Required contrast pairs, applied to every theme. WCAG 2.x ratios: 4.5 for text, 3 for large text and UI.",
+  "pairs": [
+    { "foreground": "on-surface", "background": "surface", "minimum": 4.5, "use": "text" },
+    { "foreground": "on-surface", "background": "surface-raised", "minimum": 4.5, "use": "text" },
+    { "foreground": "on-surface-muted", "background": "surface", "minimum": 4.5, "use": "text" },
+    { "foreground": "on-surface-muted", "background": "surface-raised", "minimum": 4.5, "use": "text" },
+    { "foreground": "accent", "background": "surface", "minimum": 4.5, "use": "text" },
+    { "foreground": "on-accent", "background": "accent", "minimum": 4.5, "use": "text" },
+    { "foreground": "border", "background": "surface", "minimum": 3, "use": "ui" }
+  ]
+}

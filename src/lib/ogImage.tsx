@@ -3,16 +3,9 @@ import { createElement } from 'react'
 
 import { personal } from '@/content/personal'
 import { getAbsoluteUrl } from '@/lib/site'
+import { paletteHex } from '@/styles/tokens.generated'
 
 const D = 'div'
-
-const COLORS = {
-  void: '#050505',
-  ink: '#0a0a0a',
-  paper: '#f5f2ed',
-  signal: '#c8ff00',
-  mist: '#9a9a9a',
-} as const
 
 const FONT_DISPLAY = 'Georgia, Times New Roman, serif'
 const FONT_MONO = 'ui-monospace, Menlo, monospace'
@@ -37,8 +30,8 @@ export const createHomeOgImage = async ({
           width: '100%',
           height: '100%',
           padding: '80px',
-          backgroundColor: COLORS.void,
-          color: COLORS.paper,
+          backgroundColor: paletteHex.void,
+          color: paletteHex.paper,
           fontFamily: FONT_DISPLAY,
         },
       },
@@ -46,7 +39,7 @@ export const createHomeOgImage = async ({
         style: {
           width: 120,
           height: 4,
-          backgroundColor: COLORS.signal,
+          backgroundColor: paletteHex.signal,
         },
       }),
       createElement(
@@ -72,7 +65,7 @@ export const createHomeOgImage = async ({
               fontFamily: FONT_MONO,
               fontSize: 24,
               lineHeight: 1.4,
-              color: COLORS.mist,
+              color: paletteHex.mist,
             },
           },
           personal.tagline,
@@ -108,8 +101,8 @@ export const createProjectOgImage = async ({
           display: 'flex',
           width: '100%',
           height: '100%',
-          backgroundColor: COLORS.void,
-          color: COLORS.paper,
+          backgroundColor: paletteHex.void,
+          color: paletteHex.paper,
           fontFamily: FONT_DISPLAY,
         },
       },
@@ -133,7 +126,7 @@ export const createProjectOgImage = async ({
               fontSize: 18,
               letterSpacing: '0.08em',
               textTransform: 'uppercase',
-              color: COLORS.signal,
+              color: paletteHex.signal,
             },
           },
           personal.initials,
@@ -161,7 +154,7 @@ export const createProjectOgImage = async ({
                 fontFamily: FONT_MONO,
                 fontSize: 22,
                 lineHeight: 1.4,
-                color: COLORS.mist,
+                color: paletteHex.mist,
                 maxWidth: 520,
               },
             },
@@ -178,8 +171,8 @@ export const createProjectOgImage = async ({
             justifyContent: 'center',
             width: 420,
             padding: '48px',
-            borderLeft: `1px solid ${COLORS.mist}`,
-            backgroundColor: COLORS.ink,
+            borderLeft: `1px solid ${paletteHex.mist}`,
+            backgroundColor: paletteHex.ink,
           },
         },
         createElement('img', {

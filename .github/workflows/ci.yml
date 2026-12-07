@@ -32,5 +32,17 @@ jobs:
       - name: Lint
         run: npx eslint src --ext .ts,.tsx --max-warnings 0
 
+      - name: Build tokens
+        run: npm run tokens:build
+
+      - name: Check tokens are committed
+        run: git diff --exit-code src/styles/tokens.generated.css src/styles/tokens.generated.ts
+
+      - name: Check tokens
+        run: npm run tokens:check
+
+      - name: Test tokens
+        run: npm run tokens:test
+
       - name: Build
         run: npx next build

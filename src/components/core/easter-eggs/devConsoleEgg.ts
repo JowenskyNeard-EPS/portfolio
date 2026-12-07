@@ -1,4 +1,5 @@
 import { personal } from '@/content/personal'
+import { paletteHex } from '@/styles/tokens.generated'
 
 let hasLogged = false
 
@@ -30,6 +31,6 @@ export const logDevConsoleEgg = (): void => {
       '║                                ║\n' +
       '║  built with obsession.         ║\n' +
       '╚════════════════════════════════╝',
-    'color: #C8FF00; background: #050505; font-family: monospace; font-size: 12px; line-height: 1.6; padding: 8px;',
+    `color: ${paletteHex.signal}; background: ${paletteHex.void}; font-family: monospace; font-size: 12px; line-height: 1.6; padding: 8px;`,
   )
 }
