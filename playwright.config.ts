@@ -1,10 +1,9 @@
 import { defineConfig, devices } from '@playwright/test'
 
+import { BROWSER_CONTEXT, VIEWPORT } from './tests/browserSetup'
+
 const PORT = Number(process.env.VRT_PORT ?? 6106)
 const BASE_URL = `http://127.0.0.1:${PORT}`
-
-/** Fixed so every snapshot has the same layout width and the same 150vh stories. */
-const VIEWPORT = { width: 1280, height: 800 }
 
 /**
  * Allows 0.1% of pixels to differ. That absorbs sub-pixel anti-aliasing noise
@@ -40,12 +39,7 @@ export default defineConfig({
   },
   use: {
     baseURL: BASE_URL,
-    viewport: VIEWPORT,
-    reducedMotion: 'reduce',
-    colorScheme: 'dark',
-    deviceScaleFactor: 1,
-    locale: 'en-US',
-    timezoneId: 'UTC',
+    ...BROWSER_CONTEXT,
   },
   projects: [
     {

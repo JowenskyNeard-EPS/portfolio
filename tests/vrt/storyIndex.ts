@@ -34,12 +34,17 @@ const readIndex = (): StorybookIndex => {
   return JSON.parse(raw) as StorybookIndex
 }
 
-/** Every story in the built Storybook. Docs pages are not stories. */
-export const getAllStories = (): StoryEntry[] =>
+const readEntries = (type: IndexEntry['type']): StoryEntry[] =>
   Object.values(readIndex().entries)
-    .filter((entry) => entry.type === 'story')
+    .filter((entry) => entry.type === type)
     .map(({ id, title, name, tags = [] }) => ({ id, title, name, tags }))
     .sort((first, second) => first.id.localeCompare(second.id))
+
+/** Every story in the built Storybook. Docs pages are not stories. */
+export const getAllStories = (): StoryEntry[] => readEntries('story')
+
+/** Every docs page: the Overview MDX and each autodocs page. */
+export const getAllDocs = (): StoryEntry[] => readEntries('docs')
 
 /** Stories that take part in visual regression. Opt out with the `no-vrt` tag. */
 export const getVrtStories = (): StoryEntry[] =>
@@ -58,3 +63,6 @@ export const findStory = (title: string, name: string): StoryEntry => {
 
 export const buildStoryUrl = (id: string, theme: Theme): string =>
   `/iframe.html?id=${id}&viewMode=story&globals=theme:${theme}`
+
+export const buildDocsUrl = (id: string, theme: Theme): string =>
+  `/iframe.html?id=${id}&viewMode=docs&globals=theme:${theme}`

@@ -16,7 +16,9 @@
     "storybook:build": "storybook build",
     "vrt": "npm run storybook:build && playwright test",
     "vrt:docker": "npm run storybook:build && node scripts/vrt/docker.mjs test",
-    "vrt:update": "npm run storybook:build && node scripts/vrt/docker.mjs update"
+    "vrt:update": "npm run storybook:build && node scripts/vrt/docker.mjs update",
+    "a11y": "npm run storybook:build && playwright test --config playwright.a11y.config.ts",
+    "a11y:docker": "npm run storybook:build && node scripts/vrt/docker.mjs a11y"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.2.8",
@@ -31,6 +33,7 @@
     "three": "0.182.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.11.3",
     "@next/bundle-analyzer": "^16.2.6",
     "@playwright/test": "1.65.2",
     "@storybook/addon-a11y": "^10.6.9",
