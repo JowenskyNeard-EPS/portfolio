@@ -13,6 +13,7 @@ const MOON_OPACITY = 0.9
 interface MoonProps {
   color: Color
   moonPhase: MoonPhase
+  moonScreenX: number
   brightness: number
   drawUniform: SceneDrawUniform
 }
@@ -20,10 +21,14 @@ interface MoonProps {
 export const Moon = ({
   color,
   moonPhase,
+  moonScreenX,
   brightness,
   drawUniform,
 }: MoonProps) => {
-  const geometry = useMemo(() => createMoonGeometry(moonPhase), [moonPhase])
+  const geometry = useMemo(
+    () => createMoonGeometry(moonPhase, moonScreenX),
+    [moonPhase, moonScreenX],
+  )
   const material = useMemo(
     () =>
       createRevealLineMaterial(color, MOON_OPACITY * brightness, drawUniform),

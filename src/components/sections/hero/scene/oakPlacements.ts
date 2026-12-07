@@ -54,11 +54,29 @@ const mergeOakGeometries = (oaks: OakModel[]): BufferGeometry => {
   return mergedGeometry
 }
 
+// Below the full-framing aspect, oaks shrink toward the center with the view,
+// so each keeps its on-screen position instead of leaving the frame.
+const frameOakPlacement = (
+  placement: OakPlacement,
+  framingScale: number,
+): OakPlacement => {
+  if (framingScale >= 1) {
+    return placement
+  }
+
+  return {
+    ...placement,
+    x: placement.x * framingScale,
+    scale: placement.scale * framingScale,
+  }
+}
+
 export const createOakScene = (
   sampleHeight: TerrainHeightSampler,
+  framingScale: number,
 ): OakScene => {
   const oaks = OAK_PLACEMENTS.map((placement) =>
-    createOak(placement, sampleHeight),
+    createOak(frameOakPlacement(placement, framingScale), sampleHeight),
   )
 
   return {
