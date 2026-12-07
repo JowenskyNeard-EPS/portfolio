@@ -19,11 +19,17 @@ const BIRDS_FLAP_AMOUNT = 0.4
 
 interface BirdsProps {
   color: Color
+  opacityScale: number
   timeUniform: SceneTimeUniform
   drawUniform: SceneDrawUniform
 }
 
-export const Birds = ({ color, timeUniform, drawUniform }: BirdsProps) => {
+export const Birds = ({
+  color,
+  opacityScale,
+  timeUniform,
+  drawUniform,
+}: BirdsProps) => {
   const geometry = useMemo(createBirdsGeometry, [])
   const material = useMemo(
     () =>
@@ -37,13 +43,13 @@ export const Birds = ({ color, timeUniform, drawUniform }: BirdsProps) => {
           uFlapAmount: { value: BIRDS_FLAP_AMOUNT },
           uFadeDuration: { value: BIRD_FADE_DURATION },
           uColor: { value: color },
-          uOpacity: { value: BIRDS_OPACITY },
+          uOpacity: { value: BIRDS_OPACITY * opacityScale },
         },
         transparent: true,
         depthWrite: false,
         toneMapped: false,
       }),
-    [color, timeUniform, drawUniform],
+    [color, opacityScale, timeUniform, drawUniform],
   )
 
   useEffect(() => {

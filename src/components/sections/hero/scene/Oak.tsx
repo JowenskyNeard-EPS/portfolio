@@ -8,6 +8,7 @@ import { createRevealLineMaterial } from '@/components/sections/hero/scene/revea
 import type { SceneDrawUniform } from '@/types/scene'
 
 const OAK_OPACITY = 0.9
+const OAK_RENDER_ORDER = 1
 
 interface OakProps {
   geometry: BufferGeometry
@@ -37,6 +38,7 @@ export const Oak = ({ geometry, color, drawUniform }: OakProps) => {
     <lineSegments
       geometry={geometry}
       material={material}
+      renderOrder={OAK_RENDER_ORDER}
       frustumCulled={false}
     />
   )

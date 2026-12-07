@@ -1,8 +1,32 @@
 import {
+  BIRDS_SCALE_DAWN_DUSK,
+  BIRDS_SCALE_DAY,
+  BIRDS_SCALE_NIGHT,
+  CLOUDS_SCALE_DAWN_DUSK,
+  CLOUDS_SCALE_DAY,
+  CLOUDS_SCALE_NIGHT,
   SKY_BRIGHTNESS_DAWN_DUSK,
   SKY_BRIGHTNESS_DAY,
   SKY_BRIGHTNESS_NIGHT,
 } from '@/components/sections/hero/scene/sceneConstants'
+
+export interface SkyOpacityScales {
+  clouds: number
+  birds: number
+}
+
+const NIGHT_OPACITY_SCALES: SkyOpacityScales = {
+  clouds: CLOUDS_SCALE_NIGHT,
+  birds: BIRDS_SCALE_NIGHT,
+}
+const DAWN_DUSK_OPACITY_SCALES: SkyOpacityScales = {
+  clouds: CLOUDS_SCALE_DAWN_DUSK,
+  birds: BIRDS_SCALE_DAWN_DUSK,
+}
+const DAY_OPACITY_SCALES: SkyOpacityScales = {
+  clouds: CLOUDS_SCALE_DAY,
+  birds: BIRDS_SCALE_DAY,
+}
 
 const SKY_TIME_ZONE = 'America/New_York'
 const NIGHT_END_HOUR = 5
@@ -34,4 +58,16 @@ export const getSkyBrightness = (date: Date): number => {
   }
 
   return SKY_BRIGHTNESS_DAY
+}
+
+export const getSkyOpacityScales = (brightness: number): SkyOpacityScales => {
+  if (brightness >= SKY_BRIGHTNESS_NIGHT) {
+    return NIGHT_OPACITY_SCALES
+  }
+
+  if (brightness >= SKY_BRIGHTNESS_DAWN_DUSK) {
+    return DAWN_DUSK_OPACITY_SCALES
+  }
+
+  return DAY_OPACITY_SCALES
 }

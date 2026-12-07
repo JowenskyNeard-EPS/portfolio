@@ -46,12 +46,32 @@ export const CameraRig = () => {
       target.y = clamp((event.clientY / window.innerHeight) * 2 - 1, -1, 1)
     }
 
+    const handlePointerRest = (): void => {
+      target.x = 0
+      target.y = 0
+    }
+
+    const handleVisibilityChange = (): void => {
+      if (document.hidden) {
+        handlePointerRest()
+      }
+    }
+
+    const rootElement = document.documentElement
+
     window.addEventListener('pointermove', handlePointerMove, { passive: true })
+    window.addEventListener('blur', handlePointerRest)
+    document.addEventListener('visibilitychange', handleVisibilityChange)
+    rootElement.addEventListener('pointerleave', handlePointerRest)
+    rootElement.addEventListener('mouseleave', handlePointerRest)
 
     return () => {
       window.removeEventListener('pointermove', handlePointerMove)
-      target.x = 0
-      target.y = 0
+      window.removeEventListener('blur', handlePointerRest)
+      document.removeEventListener('visibilitychange', handleVisibilityChange)
+      rootElement.removeEventListener('pointerleave', handlePointerRest)
+      rootElement.removeEventListener('mouseleave', handlePointerRest)
+      handlePointerRest()
     }
   }, [isFinePointer])
 

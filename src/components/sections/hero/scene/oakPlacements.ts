@@ -1,6 +1,9 @@
+import type { BufferGeometry } from 'three'
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
+
 import { createOak } from '@/components/sections/hero/scene/oakGeometry'
 import type { TerrainHeightSampler } from '@/components/sections/hero/scene/terrainGeometry'
-import type { OakModel, OakPlacement } from '@/types/scene'
+import type { OakModel, OakPlacement, OakScene } from '@/types/scene'
 
 const OAK_PLACEMENTS: OakPlacement[] = [
   {
@@ -35,6 +38,31 @@ const OAK_PLACEMENTS: OakPlacement[] = [
   },
 ]
 
-export const createOaks = (sampleHeight: TerrainHeightSampler): OakModel[] => {
-  return OAK_PLACEMENTS.map((placement) => createOak(placement, sampleHeight))
+const mergeOakGeometries = (oaks: OakModel[]): BufferGeometry => {
+  // Transparent lines blend back to front, so merge the farthest oak first.
+  const geometries = oaks.map((oak) => oak.geometry).reverse()
+  const mergedGeometry = mergeGeometries(geometries)
+
+  geometries.forEach((geometry) => {
+    geometry.dispose()
+  })
+
+  if (!mergedGeometry) {
+    throw new Error('Oak geometries could not be merged')
+  }
+
+  return mergedGeometry
+}
+
+export const createOakScene = (
+  sampleHeight: TerrainHeightSampler,
+): OakScene => {
+  const oaks = OAK_PLACEMENTS.map((placement) =>
+    createOak(placement, sampleHeight),
+  )
+
+  return {
+    geometry: mergeOakGeometries(oaks),
+    anchors: oaks.flatMap((oak) => oak.anchors),
+  }
 }

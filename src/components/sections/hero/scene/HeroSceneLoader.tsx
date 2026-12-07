@@ -82,7 +82,7 @@ export const HeroSceneLoader = () => {
     setHasSceneFailed(true)
   }, [])
 
-  const shouldRenderScene = isSceneRequested && !isMobile
+  const shouldRenderScene = isSceneRequested && !isMobile && !hasSceneFailed
   const shouldHidePoster = isSceneReady && !hasSceneFailed
   const posterClassName = shouldHidePoster
     ? `${styles.poster} ${styles.posterHidden}`
@@ -96,7 +96,10 @@ export const HeroSceneLoader = () => {
       />
       {shouldRenderScene ? (
         <HeroSceneErrorBoundary onFailure={handleSceneFailure}>
-          <HeroScene onFirstFrame={handleFirstFrame} />
+          <HeroScene
+            onFirstFrame={handleFirstFrame}
+            onContextLost={handleSceneFailure}
+          />
         </HeroSceneErrorBoundary>
       ) : null}
     </div>
