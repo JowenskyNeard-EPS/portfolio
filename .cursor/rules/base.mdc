@@ -31,6 +31,7 @@ Allowed: Three.js via @react-three/fiber in the hero scene only. Lazy-loaded aft
 - No more than 5 props — compose instead
 - No `!important`
 - Never animate layout properties (top, left, width, height) — always transform properties (x, y, scale, rotation, opacity). Exception: stroke-dashoffset on aria-hidden SVG motif paths.
+- Exception: ui/Disclosure animates panel height with Framer Motion; the region stays mounted and reduced motion is instant.
 - Never mix animation libraries on the same element
 - Always use `gsap.context()` with cleanup on unmount
 - Always check `useReducedMotion()` before any animation

@@ -12,7 +12,7 @@ const meta = {
   argTypes: {
     name: {
       control: 'select',
-      options: ['github', 'linkedin', 'mail', 'file'],
+      options: ['github', 'linkedin', 'mail', 'file', 'arrow-up-right'],
     },
   },
 } satisfies Meta<typeof Icon>
@@ -39,4 +39,9 @@ export const Mail: Story = {
 
 export const File: Story = {
   args: { name: 'file' },
+}
+
+export const ArrowUpRight: Story = {
+  name: 'Arrow up right',
+  args: { name: 'arrow-up-right' },
 }

@@ -43,6 +43,7 @@ The two case studies are:
 2. Optional: one small custom-shader piece. The hero already uses custom GLSL (draw-on reveal, wing flap, water ripple displacement, cloud wrap), vertex-side only. Add a fragment-side effect only if wanted.
 3. Work and Writing sections mounted, with the two case studies. Work oak motif and Writing ripples follow when they mount.
 4. Agent console with generative UI, in its own chat and repo, linked from the site.
+5. Later: site theme toggle. Phase 1 migrates the site sections to semantic tokens, pixel-identical in dark. Phase 2 adds the toggle with a no-flash inline script, storage, and a prefers-color-scheme default. The hero stays dark in both themes (decided, option A).
 
 The 1Password Contentful-to-React work is a case study text only, not a rebuilt demo.
 

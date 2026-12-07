@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -48,6 +48,51 @@ export const checkDrift = () => {
     )
 }
 
+const PALETTE_NAME_PATTERN =
+  /--color-(?:void|ink|paper|mist|signal|on-signal|text)(?![a-z0-9_]|-\d)/gi
+const RAMP_STEP_PATTERN = /--color-(?:neutral|signal)-\d+/g
+const HEX_PATTERN = /#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})(?![\w-])/gi
+const COLOR_FUNCTION_PATTERN =
+  /\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\(/gi
+
+const UI_RULES = [
+  ['palette name', PALETTE_NAME_PATTERN],
+  ['ramp step', RAMP_STEP_PATTERN],
+  ['raw hex', HEX_PATTERN],
+  ['raw color function', COLOR_FUNCTION_PATTERN],
+]
+
+const blankComments = (source) =>
+  source.replace(/\/\*[\s\S]*?\*\//g, (comment) => comment.replace(/[^\n]/g, ' '))
+
+/** Returns "line N: kind `match`" for each non-semantic color reference in a CSS source. */
+export const findUiTokenViolations = (source) => {
+  const lines = blankComments(source).split('\n')
+  return lines.flatMap((line, index) =>
+    UI_RULES.flatMap(([kind, pattern]) =>
+      [...line.matchAll(pattern)].map(
+        (match) => `line ${index + 1}: ${kind} \`${match[0]}\``,
+      ),
+    ),
+  )
+}
+
+const listCssFiles = (directory) =>
+  readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const entryPath = path.join(directory, entry.name)
+    if (entry.isDirectory()) {
+      return listCssFiles(entryPath)
+    }
+    return entry.name.endsWith('.css') ? [entryPath] : []
+  })
+
+export const checkUiTokenUsage = (directory = PATHS.uiDir) =>
+  listCssFiles(directory).flatMap((filePath) =>
+    findUiTokenViolations(readFileSync(filePath, 'utf8')).map(
+      (violation) => `${path.relative(process.cwd(), filePath)} ${violation}`,
+    ),
+  )
+
 const printContrastTable = (results) => {
   const rows = results.map((result) => ({
     theme: result.theme,
@@ -76,6 +121,7 @@ export const runChecks = () => {
     'Round trip': checkRoundTrip(model),
     Gamut: [...checkGamut(model), ...checkPalettePinned(model)],
     Drift: checkDrift(),
+    'UI token usage': checkUiTokenUsage(),
     Contrast: contrastResults
       .filter((result) => !result.isPassing)
       .map(
@@ -91,6 +137,9 @@ const isMain = process.argv[1] === fileURLToPath(import.meta.url)
 if (isMain) {
   const { contrastResults, failures } = runChecks()
   printContrastTable(contrastResults)
+  console.log(
+    `UI token usage: ${listCssFiles(PATHS.uiDir).length} css files, ${failures['UI token usage'].length} violation(s)`,
+  )
   Object.entries(failures).forEach(([title, list]) => printFailures(title, list))
   const failureCount = Object.values(failures).reduce(
     (total, list) => total + list.length,

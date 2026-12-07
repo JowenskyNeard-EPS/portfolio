@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-export type IconName = 'github' | 'linkedin' | 'mail' | 'file'
+export type IconName = 'github' | 'linkedin' | 'mail' | 'file' | 'arrow-up-right'
 
 // Outline shapes from Feather Icons (MIT)
 const ICON_SHAPES: Record<IconName, ReactNode> = {
@@ -27,6 +27,12 @@ const ICON_SHAPES: Record<IconName, ReactNode> = {
       <line x1="16" y1="13" x2="8" y2="13" />
       <line x1="16" y1="17" x2="8" y2="17" />
       <polyline points="10 9 9 9 8 9" />
+    </>
+  ),
+  'arrow-up-right': (
+    <>
+      <line x1="7" y1="17" x2="17" y2="7" />
+      <polyline points="7 7 17 7 17 17" />
     </>
   ),
 }
