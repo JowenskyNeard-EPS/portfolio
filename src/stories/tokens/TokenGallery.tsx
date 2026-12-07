@@ -1,13 +1,20 @@
+import type { ThemeName } from '@/styles/tokenModel.generated'
+
+import { ColorDocs } from './color/ColorDocs'
 import styles from './Tokens.module.css'
 import { TokenSection } from './TokenSection'
 import { useRootTokens } from './useRootTokens'
 
-export const TokenGallery = () => {
+interface TokenGalleryProps {
+  activeTheme: ThemeName
+}
+
+export const TokenGallery = ({ activeTheme }: TokenGalleryProps) => {
   const tokens = useRootTokens()
 
   return (
     <div className={styles.gallery}>
-      <TokenSection title="Color" prefix="--color-" kind="color" tokens={tokens} />
+      <ColorDocs activeTheme={activeTheme} />
       <TokenSection title="Type scale" prefix="--text-" kind="type" tokens={tokens} />
       <TokenSection title="Spacing" prefix="--space-" kind="space" tokens={tokens} />
       <TokenSection

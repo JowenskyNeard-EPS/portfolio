@@ -1,8 +1,16 @@
 import type { Decorator, Preview } from '@storybook/nextjs-vite'
 
 import { fontVariables } from '../src/lib/fonts'
+import { withTheme } from '../src/stories/theme/ThemeDecorator'
+import { ThemedDocsContainer } from '../src/stories/theme/ThemedDocsContainer'
+import {
+  DEFAULT_THEME,
+  THEME_GLOBAL_NAME,
+  THEME_OPTIONS,
+} from '../src/stories/theme/themes'
 
 import '../src/app/globals.css'
+import '../src/stories/theme/themePage.css'
 
 const withFonts: Decorator = (Story) => (
   <div className={`${fontVariables} type-body`}>
@@ -11,18 +19,24 @@ const withFonts: Decorator = (Story) => (
 )
 
 const preview: Preview = {
-  decorators: [withFonts],
-  initialGlobals: {
-    backgrounds: { value: 'void' },
-  },
-  parameters: {
-    backgrounds: {
-      options: {
-        void: { name: 'void', value: 'var(--color-void)' },
-        ink: { name: 'ink', value: 'var(--color-ink)' },
-        paper: { name: 'paper', value: 'var(--color-paper)' },
+  decorators: [withFonts, withTheme],
+  globalTypes: {
+    [THEME_GLOBAL_NAME]: {
+      description: 'Color theme. Sets data-theme on the preview.',
+      toolbar: {
+        title: 'Theme',
+        icon: 'circlehollow',
+        items: THEME_OPTIONS.map(({ value, title }) => ({ value, title })),
+        dynamicTitle: true,
       },
     },
+  },
+  initialGlobals: {
+    [THEME_GLOBAL_NAME]: DEFAULT_THEME,
+  },
+  parameters: {
+    backgrounds: { disabled: true },
+    docs: { container: ThemedDocsContainer },
     controls: {
       matchers: {
         color: /(background|color)$/i,

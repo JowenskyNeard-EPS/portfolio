@@ -12,6 +12,7 @@ export const PATHS = {
   contrast: path.join(root, 'design-tokens/contrast.json'),
   css: path.join(root, 'src/styles/tokens.generated.css'),
   ts: path.join(root, 'src/styles/tokens.generated.ts'),
+  model: path.join(root, 'src/styles/tokenModel.generated.ts'),
 }
 
 const PLACES = { lightness: 5, chroma: 5, hue: 2 }
@@ -127,6 +128,7 @@ const buildPalette = (source) =>
         description: token.$description,
         isOverride: token.$extensions?.override === true,
         legacyHex: token.$extensions?.legacyHex,
+        aliasTarget: isAlias(token.$value) ? aliasPath(token.$value) : undefined,
         color,
         hex: toHex(color),
         wasMapped,
@@ -159,8 +161,14 @@ export const loadModel = () => {
   const source = readJson(PATHS.source)
   const ramps = buildRamps(source)
   const palette = buildPalette(source)
+  const pinnedRamps = ramps.map((entry) => ({
+    ...entry,
+    pinnedTo: palette
+      .filter((color) => color.aliasTarget === entry.path)
+      .map((color) => color.name),
+  }))
   const colorByPath = new Map(
-    [...ramps, ...palette].map((entry) => [entry.path, entry]),
+    [...pinnedRamps, ...palette].map((entry) => [entry.path, entry]),
   )
   const themes = Object.fromEntries(
     THEME_ORDER.map((themeName) => [
@@ -169,7 +177,7 @@ export const loadModel = () => {
     ]),
   )
   const { pairs } = readJson(PATHS.contrast)
-  return { ramps, palette, themes, pairs }
+  return { ramps: pinnedRamps, palette, themes, pairs }
 }
 
 const declarationLines = (entries, getValue) =>
@@ -271,4 +279,151 @@ export const apcaContrast = (foregroundHex, backgroundHex) => {
   }
   const sapc = (background ** 0.65 - text ** 0.62) * 1.14
   return sapc > -0.1 ? 0 : (sapc + 0.027) * 100
+}
+
+export const measureContrast = (model) =>
+  Object.keys(model.themes).flatMap((themeName) => {
+    const colors = getThemeColors(model, themeName)
+    return model.pairs.map((pair) => {
+      const foreground = colors[pair.foreground]
+      const background = colors[pair.background]
+      const ratio = contrastRatio(foreground, background)
+      return {
+        theme: themeName,
+        foreground: pair.foreground,
+        background: pair.background,
+        foregroundHex: foreground,
+        backgroundHex: background,
+        minimum: pair.minimum,
+        use: pair.use,
+        ratio,
+        apca: apcaContrast(foreground, background),
+        isPassing: ratio >= pair.minimum,
+      }
+    })
+  })
+
+const oklchByCssName = (model) =>
+  new Map(
+    [...model.palette, ...model.ramps].map((entry) => [
+      entry.cssName,
+      formatOklch(entry.color),
+    ]),
+  )
+
+/** Plain data for the Storybook color docs. Same model as the CSS, so the two cannot drift. */
+export const buildTokenModel = (model) => {
+  const oklchFor = oklchByCssName(model)
+  return {
+    ramps: model.ramps.map((entry) => ({
+      ramp: entry.ramp,
+      step: entry.step,
+      cssName: entry.cssName,
+      oklch: formatOklch(entry.color),
+      hex: entry.hex,
+      wasMapped: entry.wasMapped,
+      pinnedTo: entry.pinnedTo,
+    })),
+    palette: model.palette.map((entry) => ({
+      name: entry.name,
+      cssName: entry.cssName,
+      oklch: formatOklch(entry.color),
+      hex: entry.hex,
+      description: entry.description,
+      wasMapped: entry.wasMapped,
+    })),
+    themes: Object.fromEntries(
+      Object.entries(model.themes).map(([themeName, entries]) => [
+        themeName,
+        entries.map((entry) => ({
+          role: entry.role,
+          cssName: entry.cssName,
+          targetCssName: entry.targetCssName,
+          oklch: oklchFor.get(entry.targetCssName),
+          hex: entry.hex,
+        })),
+      ]),
+    ),
+    contrast: measureContrast(model).map((result) => ({
+      theme: result.theme,
+      foreground: result.foreground,
+      background: result.background,
+      minimum: result.minimum,
+      use: result.use,
+      ratio: round(result.ratio, 2),
+      apca: round(result.apca, 1),
+      isPassing: result.isPassing,
+    })),
+  }
+}
+
+const MODEL_TYPES = `export type ThemeName = 'dark' | 'light'
+
+export interface TokenRampStep {
+  ramp: string
+  step: string
+  cssName: string
+  oklch: string
+  hex: string
+  wasMapped: boolean
+  pinnedTo: readonly string[]
+}
+
+export interface TokenPaletteColor {
+  name: string
+  cssName: string
+  oklch: string
+  hex: string
+  description: string
+  wasMapped: boolean
+}
+
+export interface TokenSemanticRole {
+  role: string
+  cssName: string
+  targetCssName: string
+  oklch: string
+  hex: string
+}
+
+export interface TokenContrastResult {
+  theme: ThemeName
+  foreground: string
+  background: string
+  minimum: number
+  use: string
+  ratio: number
+  apca: number
+  isPassing: boolean
+}`
+
+const arrayLiteral = (items) =>
+  ['[', ...items.map((item) => `  ${JSON.stringify(item)},`), ']'].join('\n')
+
+const themesLiteral = (themes) =>
+  [
+    '{',
+    ...Object.entries(themes).map(
+      ([themeName, items]) =>
+        `  ${themeName}: ${arrayLiteral(items).replace(/\n/g, '\n  ')},`,
+    ),
+    '}',
+  ].join('\n')
+
+export const renderTokenModel = (model) => {
+  const data = buildTokenModel(model)
+  return [
+    `// ${HEADER}`,
+    '',
+    MODEL_TYPES,
+    '',
+    `export const tokenRamps: readonly TokenRampStep[] = ${arrayLiteral(data.ramps)}`,
+    '',
+    `export const tokenPalette: readonly TokenPaletteColor[] = ${arrayLiteral(data.palette)}`,
+    '',
+    `export const tokenThemes: Record<ThemeName, readonly TokenSemanticRole[]> = ${themesLiteral(data.themes)}`,
+    '',
+    `export const tokenContrast: readonly TokenContrastResult[] = ${arrayLiteral(data.contrast)}`,
+    '',
+  ].join('\n')
 }

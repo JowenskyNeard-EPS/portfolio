@@ -32,9 +32,7 @@
   --duration-draw: 1600ms;
   --duration-draw-long: 2400ms;
 
-  /* Motif */
-  --motif-stroke: color-mix(in srgb, var(--color-mist) 25%, transparent);
-  --motif-stroke-faint: color-mix(in srgb, var(--color-mist) 14%, transparent);
+  /* Motif timing */
   --motif-draw-stagger: 120ms;
 
   /* Spacing (8pt scale) */
@@ -60,6 +58,13 @@
   --z-scene: 1;
   --z-header: 20;
   --z-cursor: 40;
+}
+
+/* Motif strokes follow the theme: re-resolved wherever --color-border changes. */
+:root,
+[data-theme] {
+  --motif-stroke: color-mix(in srgb, var(--color-border) 25%, transparent);
+  --motif-stroke-faint: color-mix(in srgb, var(--color-border) 14%, transparent);
 }
 
 @media (max-width: 767px) {

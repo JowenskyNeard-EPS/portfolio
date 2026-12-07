@@ -1,0 +1,27 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-12);
+  height: var(--space-8);
+  border: 1px solid color-mix(in srgb, var(--color-border) 50%, transparent);
+  background-color: var(--chip-background);
+  color: var(--chip-foreground);
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+}
+
+.line {
+  display: block;
+  width: var(--space-6);
+  height: 2px;
+  background-color: var(--chip-foreground);
+}
+
+.result {
+  font-weight: 700;
+}
+
+.info {
+  color: var(--color-on-surface-muted);
+}

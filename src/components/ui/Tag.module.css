@@ -7,14 +7,14 @@
   font-size: var(--text-mono);
   line-height: var(--leading-body);
   letter-spacing: var(--tracking-mono);
-  color: var(--color-text);
-  border: 1px solid var(--color-mist);
+  color: var(--color-on-surface);
+  border: 1px solid var(--color-border);
   transition:
     border-color var(--duration-micro) ease,
     background-color var(--duration-micro) ease;
 }
 
 .tag:hover {
-  border-color: var(--color-signal);
-  background-color: color-mix(in srgb, var(--color-signal) 8%, transparent);
+  border-color: var(--color-accent);
+  background-color: color-mix(in srgb, var(--color-accent) 8%, transparent);
 }

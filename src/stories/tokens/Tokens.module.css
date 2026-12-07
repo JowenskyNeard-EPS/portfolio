@@ -3,7 +3,7 @@
   flex-direction: column;
   gap: var(--space-12);
   padding: var(--space-8);
-  color: var(--color-text);
+  color: var(--color-on-surface);
 }
 
 .title {
@@ -12,7 +12,7 @@
   font-size: var(--text-label);
   letter-spacing: var(--tracking-mono);
   text-transform: uppercase;
-  color: var(--color-mist);
+  color: var(--color-on-surface-muted);
 }
 
 .list {
@@ -30,7 +30,7 @@
   gap: var(--space-6);
   padding-block: var(--space-3);
   border-bottom: 1px solid
-    color-mix(in srgb, var(--color-mist) 30%, transparent);
+    color-mix(in srgb, var(--color-border) 30%, transparent);
 }
 
 .name,
@@ -42,11 +42,11 @@
 }
 
 .name {
-  color: var(--color-text);
+  color: var(--color-on-surface);
 }
 
 .value {
-  color: var(--color-mist);
+  color: var(--color-on-surface-muted);
 }
 
 .preview {
@@ -54,13 +54,6 @@
   align-items: center;
   min-height: var(--space-8);
   overflow: hidden;
-}
-
-.swatch {
-  width: var(--space-16);
-  height: var(--space-8);
-  border: 1px solid color-mix(in srgb, var(--color-mist) 50%, transparent);
-  background-color: var(--token);
 }
 
 .type {
@@ -73,19 +66,19 @@
 .space {
   width: var(--token);
   height: var(--space-3);
-  background-color: var(--color-signal);
+  background-color: var(--color-accent);
 }
 
 .track {
   display: flex;
   width: var(--space-32);
-  border: 1px solid color-mix(in srgb, var(--color-mist) 50%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-border) 50%, transparent);
 }
 
 .dot {
   width: var(--space-4);
   height: var(--space-4);
-  background-color: var(--color-signal);
+  background-color: var(--color-accent);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -115,12 +108,12 @@
   top: 0;
   left: 0;
   z-index: 0;
-  background-color: var(--color-mist);
+  background-color: var(--color-border);
 }
 
 .layerToken {
   top: var(--space-2);
   left: var(--space-4);
   z-index: var(--token);
-  background-color: var(--color-signal);
+  background-color: var(--color-accent);
 }
