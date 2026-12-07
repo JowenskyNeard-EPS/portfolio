@@ -43,3 +43,7 @@ PORTFOLIO_PLAN.md
 storybook-static
 playwright-report
 test-results
+
+# Accessibility run output
+a11y-report
+test-results-a11y

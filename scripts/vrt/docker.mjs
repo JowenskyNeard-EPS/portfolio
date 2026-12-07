@@ -2,12 +2,20 @@ import { spawnSync } from 'node:child_process'
 import { readFileSync, rmSync } from 'node:fs'
 import { resolve } from 'node:path'
 
-const MODES = ['test', 'update']
 const SNAPSHOT_DIR = resolve('tests/vrt/__snapshots__')
 
+/** `a11y` runs the accessibility specs in the same image, for parity with CI. */
+const MODES = {
+  test: [],
+  update: ['--update-snapshots'],
+  a11y: ['--config', 'playwright.a11y.config.ts'],
+}
+
 const mode = process.argv[2] ?? 'test'
-if (!MODES.includes(mode)) {
-  console.error(`Unknown mode "${mode}". Use one of: ${MODES.join(', ')}.`)
+if (!Object.hasOwn(MODES, mode)) {
+  console.error(
+    `Unknown mode "${mode}". Use one of: ${Object.keys(MODES).join(', ')}.`,
+  )
   process.exit(1)
 }
 
@@ -21,10 +29,9 @@ if (!/^\d+\.\d+\.\d+$/.test(version)) {
 /** Same image tag as the visual job in .github/workflows/ci.yml. */
 const image = `mcr.microsoft.com/playwright:v${version}-noble`
 
-const playwrightArgs = ['playwright', 'test']
+const playwrightArgs = ['playwright', 'test', ...MODES[mode]]
 if (mode === 'update') {
   rmSync(SNAPSHOT_DIR, { recursive: true, force: true })
-  playwrightArgs.push('--update-snapshots')
 }
 
 // amd64 matches the x64 GitHub runner, so Apple silicon hosts get the same pixels.

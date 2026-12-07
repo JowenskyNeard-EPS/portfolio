@@ -46,4 +46,4 @@ Use it only for a story that cannot render the same pixels twice. Say why in a c
 
 ## Why Linux only
 
-Fonts, text anti-aliasing and font hinting differ between macOS, Windows and Linux, so the same page produces different pixels. Baselines are made only inside the Playwright Docker image, which is the image the CI job runs in. The `@playwright/test` version, the Docker tag in `scripts/vrt/docker.mjs` (read from `package.json`) and the `container.image` tag in `.github/workflows/ci.yml` and `vrt-update.yml` must change together.
+Fonts, text anti-aliasing and font hinting differ between macOS, Windows and Linux, so the same page produces different pixels. Baselines are made only inside the Playwright Docker image, which is the image the CI job runs in. The `@playwright/test` version, the Docker tag in `scripts/vrt/docker.mjs` (read from `package.json`) and the `container.image` tag in `.github/workflows/ci.yml` (the `visual` and `a11y` jobs) and `vrt-update.yml` must change together.

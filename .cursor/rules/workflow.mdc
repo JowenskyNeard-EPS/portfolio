@@ -67,6 +67,10 @@ One sentence. What changed.
 - Never create git worktrees or debug files inside the repo. Use /tmp and clean up.
 - Do not run `npm run build` in the repo while `next dev` is running (shared .next). Use a /tmp copy.
 
+## Accessibility
+- UI changes must keep the `a11y` CI job (Accessibility) and the `visual` job green. Every story and docs page is scanned with axe-core in dark and light (see tests/a11y/README.md).
+- Fix a violation in the component. Never add a rule or selector to tests/a11y/allowlist.ts to make CI green without a written reason there and a note in the PR text.
+
 ## Visual regression
 - UI changes must keep the `visual` CI job green. Every story is screenshotted in dark and light (see tests/vrt/README.md).
 - An intentional visual change updates the baselines in the same PR (`npm run vrt:update`, or the `vrt-update` workflow artifact) and says what changed and why in the PR text.
