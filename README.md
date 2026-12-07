@@ -44,6 +44,17 @@ Bundle analysis:
 npm run analyze
 ```
 
+## Storybook
+
+```bash
+npm run storybook
+npm run storybook:build
+npm run vrt
+npm run a11y
+```
+
+Live: [storybook.jowensky.com](https://storybook.jowensky.com). Deploy on Vercel with the Other preset: `npm ci`, `npm run storybook:build`, output `storybook-static`. UI changes must keep Visual regression and Accessibility green.
+
 ## Content
 
 Placeholder copy and assets are intentional. Replace before shipping.
