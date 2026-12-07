@@ -67,6 +67,12 @@ One sentence. What changed.
 - Never create git worktrees or debug files inside the repo. Use /tmp and clean up.
 - Do not run `npm run build` in the repo while `next dev` is running (shared .next). Use a /tmp copy.
 
+## Visual regression
+- UI changes must keep the `visual` CI job green. Every story is screenshotted in dark and light (see tests/vrt/README.md).
+- An intentional visual change updates the baselines in the same PR (`npm run vrt:update`, or the `vrt-update` workflow artifact) and says what changed and why in the PR text.
+- Baselines are made only in the pinned Playwright Docker image. Never commit baselines generated on macOS or Windows.
+- Tag a story `no-vrt` only when it cannot render the same pixels twice, with a comment giving the reason.
+
 ---
 
 # Branch naming
