@@ -28,7 +28,39 @@ const meta = {
   tags: ['autodocs'],
   args: {
     viewBox: VIEW_BOX,
+    isFaint: false,
     children: null,
+  },
+  argTypes: {
+    viewBox: {
+      control: 'text',
+      description: 'SVG viewBox string.',
+      table: { type: { summary: 'string' } },
+    },
+    isFaint: {
+      control: 'boolean',
+      description: 'Uses the faint motif stroke token.',
+      table: {
+        type: { summary: 'boolean' },
+        defaultValue: { summary: 'false' },
+      },
+    },
+    preserveAspectRatio: {
+      control: 'text',
+      description:
+        'SVG preserveAspectRatio. Pass "none" to stretch; omit for default aspect handling.',
+      table: { type: { summary: 'string' } },
+    },
+    className: {
+      control: false,
+      description: 'Optional class merged onto the svg.',
+      table: { type: { summary: 'string' } },
+    },
+    children: {
+      control: false,
+      description: 'SVG path children. Use pathLength="1" for draw-on.',
+      table: { type: { summary: 'ReactNode' } },
+    },
   },
   parameters: {
     docs: {

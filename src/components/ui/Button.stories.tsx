@@ -10,12 +10,62 @@ const meta = {
   tags: ['autodocs'],
   args: {
     children: 'Send a message',
+    variant: 'solid',
+    size: 'md',
+    type: 'button',
+    disabled: false,
   },
   argTypes: {
-    variant: { control: 'inline-radio', options: ['solid', 'outline'] },
-    size: { control: 'inline-radio', options: ['md', 'sm'] },
+    children: {
+      control: 'text',
+      description: 'Button label.',
+      table: { type: { summary: 'ReactNode' } },
+    },
+    variant: {
+      control: 'radio',
+      options: ['solid', 'outline'],
+      description: 'Visual style. Use one solid Button per view.',
+      table: {
+        type: { summary: "'solid' | 'outline'" },
+        defaultValue: { summary: 'solid' },
+      },
+    },
+    size: {
+      control: 'radio',
+      options: ['md', 'sm'],
+      description: 'Size. Both keep a 44px high target.',
+      table: {
+        type: { summary: "'md' | 'sm'" },
+        defaultValue: { summary: 'md' },
+      },
+    },
+    type: {
+      control: 'select',
+      options: ['button', 'submit', 'reset'],
+      description: 'Native button type. Defaults to button so it never submits a form.',
+      table: {
+        type: { summary: "'button' | 'submit' | 'reset'" },
+        defaultValue: { summary: 'button' },
+      },
+    },
+    disabled: {
+      control: 'boolean',
+      description: 'Native disabled state. Removes the button from the tab order.',
+      table: {
+        type: { summary: 'boolean' },
+        defaultValue: { summary: 'false' },
+      },
+    },
+    className: {
+      control: false,
+      description: 'Optional class merged onto the button.',
+      table: { type: { summary: 'string' } },
+    },
   },
   parameters: {
+    controls: {
+      include: ['children', 'variant', 'size', 'type', 'disabled', 'className'],
+    },
     docs: {
       description: {
         component: [

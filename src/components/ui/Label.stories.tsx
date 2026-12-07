@@ -8,11 +8,27 @@ const meta = {
   tags: ['autodocs'],
   args: {
     children: 'Experience',
+    as: 'span',
   },
   argTypes: {
+    children: {
+      control: 'text',
+      description: 'Label text.',
+      table: { type: { summary: 'ReactNode' } },
+    },
     as: {
-      control: 'inline-radio',
+      control: 'radio',
       options: ['span', 'h2'],
+      description: 'Element to render. Use h2 when the label is a section heading.',
+      table: {
+        type: { summary: "'span' | 'h2'" },
+        defaultValue: { summary: 'span' },
+      },
+    },
+    className: {
+      control: false,
+      description: 'Optional class merged onto the label.',
+      table: { type: { summary: 'string' } },
     },
   },
 } satisfies Meta<typeof Label>

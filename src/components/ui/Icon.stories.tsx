@@ -13,6 +13,17 @@ const meta = {
     name: {
       control: 'select',
       options: ['github', 'linkedin', 'mail', 'file', 'arrow-up-right'],
+      description: 'Outline icon to render. Always aria-hidden.',
+      table: {
+        type: {
+          summary: "'github' | 'linkedin' | 'mail' | 'file' | 'arrow-up-right'",
+        },
+      },
+    },
+    className: {
+      control: false,
+      description: 'Optional class merged onto the svg.',
+      table: { type: { summary: 'string' } },
     },
   },
 } satisfies Meta<typeof Icon>

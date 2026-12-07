@@ -14,10 +14,42 @@ const meta = {
   tags: ['autodocs'],
   args: {
     label: 'Details',
+    defaultExpanded: false,
     children: [
       <p key="first">The panel stays in the DOM while it is collapsed.</p>,
       <p key="second">It is hidden from assistive tech and the tab order.</p>,
     ],
+  },
+  argTypes: {
+    label: {
+      control: 'text',
+      description: 'Trigger button text.',
+      table: { type: { summary: 'string' } },
+    },
+    defaultExpanded: {
+      control: 'boolean',
+      description: 'Initial open state when uncontrolled. Ignored when isExpanded is set.',
+      table: {
+        type: { summary: 'boolean' },
+        defaultValue: { summary: 'false' },
+      },
+    },
+    isExpanded: {
+      control: 'boolean',
+      description:
+        'Controlled open state. Leave unset for uncontrolled. Pair with onToggle in app code.',
+      table: { type: { summary: 'boolean' } },
+    },
+    onToggle: {
+      control: false,
+      description: 'Called with the next open state when the trigger is pressed.',
+      table: { type: { summary: '(isExpanded: boolean) => void' } },
+    },
+    children: {
+      control: false,
+      description: 'Panel content. Each direct child is wrapped for stagger.',
+      table: { type: { summary: 'ReactNode' } },
+    },
   },
   decorators: [
     (Story) => (
@@ -44,7 +76,24 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {}
+export const Default: Story = {
+  render: (args, { updateArgs }) => {
+    const handleToggle = (nextIsExpanded: boolean) => {
+      if (args.isExpanded !== undefined) {
+        updateArgs({ isExpanded: nextIsExpanded })
+      }
+      args.onToggle?.(nextIsExpanded)
+    }
+
+    return (
+      <Disclosure
+        key={String(args.defaultExpanded)}
+        {...args}
+        onToggle={handleToggle}
+      />
+    )
+  },
+}
 
 export const DefaultExpanded: Story = {
   args: { defaultExpanded: true },
