@@ -51,6 +51,7 @@ Atoms in `src/components/ui` use semantic tokens only (`npm run tokens:check` fa
 | `<Button>` | Built, not on the site | `solid` (accent) or `outline`, sizes `md` and `sm`, both 44px high. Native `<button>`, `type` defaults to `"button"`. One solid per view. Press scales 0.98 unless reduced motion |
 | `<Link>` | Built, not on the site | `next/link` for internal hrefs, `<a target="_blank" rel="noopener noreferrer">` plus hidden "(opens in a new tab)" and an arrow Icon for http(s) and `//` hrefs |
 | `<Disclosure>` | Built, not on the site | Button toggles an always-mounted `role="region"` panel. Framer Motion height and opacity at `--duration-fast`, `hidden` set after the exit finishes. Controlled or uncontrolled. Employment does not use it yet |
+| `<Yearbook>` | Built, not on the site | Spreads as an open book from 992px up (Framer Motion `rotateY` leaf + shade), stacked list below and on the server. Prev/Next, arrows, live region, `inert` inactive spreads in book mode. Employment does not use it yet |
 | `<Reveal>` | Built | Mask reveal on scroll entry (GSAP): yPercent 100 to 0, 0.9s. No story |
 | `<DrawOnSvg>` | Built | aria-hidden SVG motif wrapper, strokes draw on once at scroll entry. See docs/scene-expansion-concept.md |
 | `<HorizonDivider>` | Built in `src/components/core/layout` | aria-hidden 1px horizon line between sections, optional seam motif slot |
