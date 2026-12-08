@@ -1,0 +1,18 @@
+.frame {
+  width: min(100%, 1100px);
+  padding: var(--space-8);
+}
+
+.narrow {
+  width: 390px;
+  max-width: 100%;
+  padding: var(--space-4);
+}
+
+.art {
+  width: 100%;
+  height: auto;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.25;
+}

@@ -167,6 +167,211 @@ test.describe('Link', () => {
   })
 })
 
+test.describe('Yearbook', () => {
+  const TITLE = 'UI/Yearbook'
+
+  const readLiveRegion = (root: Locator): Locator =>
+    root.locator('[aria-live="polite"]')
+
+  const readSpreads = (root: Locator): Locator => root.getByRole('article')
+
+  const readActiveTitle = async (root: Locator): Promise<string> => {
+    const active = root.locator('article[data-active="true"]')
+    return (await active.locator('h3').innerText()).trim()
+  }
+
+  test('Next, Previous and arrow keys change the active spread', async ({
+    page,
+  }) => {
+    const root = await openStoryByName(page, TITLE, 'Default')
+    const previous = root.getByRole('button', { name: 'Previous' })
+    const next = root.getByRole('button', { name: 'Next' })
+    const firstTitle = await readActiveTitle(root)
+
+    await next.click()
+    const secondTitle = await readActiveTitle(root)
+    expect(secondTitle).not.toBe(firstTitle)
+
+    await previous.click()
+    await expect
+      .poll(async () => readActiveTitle(root))
+      .toBe(firstTitle)
+
+    await next.focus()
+    await page.keyboard.press('ArrowRight')
+    await expect
+      .poll(async () => readActiveTitle(root))
+      .toBe(secondTitle)
+
+    await page.keyboard.press('ArrowLeft')
+    await expect
+      .poll(async () => readActiveTitle(root))
+      .toBe(firstTitle)
+  })
+
+  test('only the active spread is reachable by Tab in book mode', async ({
+    page,
+  }) => {
+    const root = await openStoryByName(page, TITLE, 'Default')
+    await expect(root.locator('[data-mode="book"]')).toHaveCount(1)
+
+    const spreads = readSpreads(root)
+    const spreadCount = await spreads.count()
+    expect(spreadCount).toBeGreaterThan(1)
+
+    for (let index = 0; index < spreadCount; index += 1) {
+      const spread = spreads.nth(index)
+      const isActive =
+        (await spread.getAttribute('data-active')) === 'true'
+      const isInert = await spread.evaluate(
+        (element) => (element as HTMLElement).inert,
+      )
+      expect(isInert).toBe(!isActive)
+    }
+
+    const activeSpread = root.locator('article[data-active="true"]')
+    await activeSpread.evaluate((element) => {
+      const button = document.createElement('button')
+      button.textContent = 'Inside active spread'
+      element.appendChild(button)
+    })
+    const inactiveSpread = root.locator('article[data-active="false"]').first()
+    await inactiveSpread.evaluate((element) => {
+      const button = document.createElement('button')
+      button.textContent = 'Inside inactive spread'
+      element.appendChild(button)
+    })
+
+    const activeButton = root.getByRole('button', {
+      name: 'Inside active spread',
+    })
+    const inactiveButton = root.getByRole('button', {
+      name: 'Inside inactive spread',
+      includeHidden: true,
+    })
+
+    await pressTab(page, 1)
+    await expect(root.getByRole('button', { name: 'Next' })).toBeFocused()
+    await pressTab(page, 1)
+    await expect(activeButton).toBeFocused()
+    await expect(inactiveButton).not.toBeFocused()
+  })
+
+  test('live region updates when the spread changes', async ({ page }) => {
+    const root = await openStoryByName(page, TITLE, 'Default')
+    const liveRegion = readLiveRegion(root)
+    const next = root.getByRole('button', { name: 'Next' })
+    const firstMessage = (await liveRegion.innerText()).trim()
+    expect(firstMessage).toMatch(/^Chapter 1 of \d+: /)
+
+    await next.click()
+    await expect
+      .poll(async () => (await liveRegion.innerText()).trim())
+      .toMatch(/^Chapter 2 of \d+: /)
+    await expect
+      .poll(async () => (await liveRegion.innerText()).trim())
+      .not.toBe(firstMessage)
+  })
+
+  test('Previous is disabled at the start and Next at the end', async ({
+    page,
+  }) => {
+    const root = await openStoryByName(page, TITLE, 'Default')
+    const previous = root.getByRole('button', { name: 'Previous' })
+    const next = root.getByRole('button', { name: 'Next' })
+
+    await expect(previous).toBeDisabled()
+    await expect(next).toBeEnabled()
+
+    const lastRoot = await openStoryByName(page, TITLE, 'Last Spread')
+    await expect(
+      lastRoot.getByRole('button', { name: 'Previous' }),
+    ).toBeEnabled()
+    await expect(lastRoot.getByRole('button', { name: 'Next' })).toBeDisabled()
+  })
+
+  test('stacked viewport shows every spread without inert', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 800 })
+    const root = await openStoryByName(page, TITLE, 'Stacked')
+    await expect(root.locator('[data-mode="stack"]')).toHaveCount(1)
+
+    const spreads = readSpreads(root)
+    const spreadCount = await spreads.count()
+    expect(spreadCount).toBeGreaterThan(1)
+
+    for (let index = 0; index < spreadCount; index += 1) {
+      const spread = spreads.nth(index)
+      await expect(spread).toBeVisible()
+      const isInert = await spread.evaluate(
+        (element) => (element as HTMLElement).inert,
+      )
+      expect(isInert).toBe(false)
+    }
+  })
+
+  test('stack mode has no controls or live region; book mode has both', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 800 })
+    const stacked = await openStoryByName(page, TITLE, 'Stacked')
+    await expect(stacked.locator('[data-mode="stack"]')).toHaveCount(1)
+    await expect(
+      stacked.getByRole('button', { name: 'Previous' }),
+    ).toHaveCount(0)
+    await expect(stacked.getByRole('button', { name: 'Next' })).toHaveCount(0)
+    await expect(readLiveRegion(stacked)).toHaveCount(0)
+
+    const firstTitle = await readActiveTitle(stacked)
+    const section = stacked.getByRole('region', {
+      name: 'Experience yearbook',
+    })
+    await section.evaluate((element) => {
+      element.tabIndex = -1
+      element.focus()
+    })
+    await page.keyboard.press('ArrowRight')
+    await expect
+      .poll(async () => readActiveTitle(stacked))
+      .toBe(firstTitle)
+
+    await page.setViewportSize({ width: 1280, height: 800 })
+    const book = await openStoryByName(page, TITLE, 'Default')
+    await expect(book.locator('[data-mode="book"]')).toHaveCount(1)
+    await expect(book.getByRole('button', { name: 'Previous' })).toHaveCount(1)
+    await expect(book.getByRole('button', { name: 'Next' })).toHaveCount(1)
+    await expect(readLiveRegion(book)).toHaveCount(1)
+  })
+
+  test('reduced motion keeps transforms free of 3D during a change', async ({
+    page,
+  }) => {
+    const root = await openStoryByName(page, TITLE, 'Reduced Motion')
+    const next = root.getByRole('button', { name: 'Next' })
+
+    await next.click()
+    await page.waitForTimeout(50)
+
+    const hasThreeDTransform = await root.evaluate((element) => {
+      const nodes = Array.from(element.querySelectorAll('*'))
+      nodes.unshift(element)
+      return nodes.some((node) => {
+        if (!(node instanceof HTMLElement)) {
+          return false
+        }
+        const { transform } = getComputedStyle(node)
+        if (transform === 'none') {
+          return false
+        }
+        return /matrix3d|rotateY|rotate3d|perspective/i.test(transform)
+      })
+    })
+
+    expect(hasThreeDTransform).toBe(false)
+  })
+})
+
 test.describe('Focus indicator', () => {
   const FOCUS_CASES = [
     { name: 'Button', title: 'UI/Button', story: 'Default', role: 'button' },
