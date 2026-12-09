@@ -1,40 +1,26 @@
-import type { Variants } from 'framer-motion'
+import type { Transition, Variants } from 'framer-motion'
 
-import {
-  DURATION_FAST_SECONDS,
-  EASE_ENTER,
-  EASE_EXIT,
-} from '@/components/ui/disclosureMotion'
+import { EASE_ENTER, EASE_EXIT } from '@/components/ui/disclosureMotion'
 
-const enterTransition = { duration: DURATION_FAST_SECONDS, ease: EASE_ENTER }
-const exitTransition = { duration: DURATION_FAST_SECONDS, ease: EASE_EXIT }
+export const YEARBOOK_TURN_SECONDS = 0.7
 
-/** 3D leaf turn around the spine. Opacity pairs with the shade overlay. */
-export const leafVariants: Variants = {
-  active: {
-    rotateY: 0,
-    opacity: 1,
-    transition: enterTransition,
-  },
-  inactive: {
-    rotateY: -72,
+export const turnTransition: Transition = {
+  duration: YEARBOOK_TURN_SECONDS,
+  ease: EASE_ENTER,
+}
+
+export const reducedOutVariants: Variants = {
+  visible: { opacity: 1, transition: { duration: 0 } },
+  hidden: {
     opacity: 0,
-    transition: exitTransition,
+    transition: { duration: 0.3, ease: EASE_EXIT },
   },
 }
 
-export const shadeVariants: Variants = {
-  active: { opacity: 0, transition: enterTransition },
-  inactive: { opacity: 0.4, transition: exitTransition },
-}
-
-/** Reduced motion: opacity only, no rotateY or other transforms. */
-export const reducedLeafVariants: Variants = {
-  active: { opacity: 1, transition: enterTransition },
-  inactive: { opacity: 0, transition: exitTransition },
-}
-
-export const reducedShadeVariants: Variants = {
-  active: { opacity: 0, transition: enterTransition },
-  inactive: { opacity: 0, transition: exitTransition },
+export const reducedInVariants: Variants = {
+  hidden: { opacity: 0, transition: { duration: 0 } },
+  visible: {
+    opacity: 1,
+    transition: { duration: 0.3, ease: EASE_ENTER, delay: 0.3 },
+  },
 }

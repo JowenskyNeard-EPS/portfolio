@@ -4,40 +4,30 @@ export interface EmploymentEntry {
   role: string
   startYear: string
   endYear: string | 'Present'
-  description: string
-  highlights?: string[]
+  highlights: string[]
+  stack: string[]
+  superlative: string
+  moonPhase: number
+  isCurrent?: boolean
 }
 
+/** Oldest to newest. Consumers must not assume newest-first. */
 export const employment: EmploymentEntry[] = [
   {
-    id: 'epco',
-    company: 'EP+Co',
+    id: 'veda',
+    company: 'VEDA Data Solutions',
     role: 'Software Engineer',
-    startYear: '2025',
-    endYear: 'Present',
-    description:
-      'Joined an understaffed team against an imminent deadline — organized, shipped, and contributed to a follow-on contract that grew revenue by 13%.',
+    startYear: '2018',
+    endYear: '2019',
     highlights: [
-      'Architect and ship React, TypeScript, and Vite applications, integrating with a C# backend team',
-      'Built the Terraform AWS infrastructure for a document extraction pipeline, migrating it from EKS Fargate to ECS Fargate',
-      'Led adoption of agentic AI development — plan, implement, validate standards and shared Cursor and Claude rules files',
-      'Mentor a junior engineer through code reviews and pairing',
+      'Built an analytical dashboard with a remote data science team in React and Storybook',
+      "Set the team's testing standards with Jest unit and Cypress end-to-end tests",
+      'Optimized the internal platform with Next.js, TypeScript and AWS for a 33% performance boost',
+      'Implemented role-based access control with AWS Cognito under HIPAA',
     ],
-  },
-  {
-    id: '1password',
-    company: '1Password',
-    role: 'Lead Frontend Engineer',
-    startYear: '2021',
-    endYear: '2025',
-    description:
-      'Owned frontend systems at a global SaaS company — design systems, i18n infrastructure, and performance across web properties.',
-    highlights: [
-      'Engineered an AI-powered Smartling + Contentful integration cutting localization time by ~40% across all i18n markets',
-      'Delivered 10+ simultaneous frontend projects in Next.js and TypeScript with no major production incidents',
-      'Built reusable component libraries and design system patterns adopted across marketing and product teams',
-      'Built Datadog dashboards, alerting, and tracing for frontend observability',
-    ],
+    stack: ['React', 'Storybook', 'Jest', 'Cypress', 'Next.js', 'TypeScript', 'AWS Cognito'],
+    superlative: 'Most likely to write the test first.',
+    moonPhase: 0.12,
   },
   {
     id: 'recess',
@@ -45,24 +35,69 @@ export const employment: EmploymentEntry[] = [
     role: 'Software Engineer',
     startYear: '2019',
     endYear: '2021',
-    description:
-      'Built real-time collaboration, content recommendations, and in-app gamification features for a consumer fitness platform.',
     highlights: [
-      'Drove a 20% increase in user retention through dynamic content and gamification features in Svelte and GraphQL',
-      'Built a reusable scheduling tool for gym instructors, significantly reducing schedule management overhead',
+      'Built real-time collaboration features and fixed a WebSocket read-state race condition',
+      'Built a reusable scheduling tool for gym instructors on GraphQL APIs via Hasura',
+      'Shipped content recommendations and gamification, driving a 20% increase in retention',
+      'Built a fully responsive UI component system in Svelte and CSS3',
     ],
+    stack: ['Svelte', 'TypeScript', 'GraphQL', 'WebSockets', 'Hasura', 'Postgres', 'CSS3'],
+    superlative: 'Made people want to open the app.',
+    moonPhase: 0.32,
   },
   {
-    id: 'veda',
-    company: 'VEDA Data Solutions',
-    role: 'Software Engineer',
-    startYear: '2018',
-    endYear: '2019',
-    description:
-      'Delivered data analysis tooling for data scientists, with Storybook-driven component development and a 33% performance improvement.',
+    id: '1password',
+    company: '1Password',
+    role: 'Lead Frontend Engineer',
+    startYear: '2021',
+    endYear: '2025',
     highlights: [
-      'Implemented role-based access control with AWS Cognito under HIPAA',
-      'Established testing standards with Jest and Cypress end-to-end tests covering critical user flows',
+      'Built component libraries and design system patterns adopted across marketing and product',
+      'Enforced WCAG 2.1 AA accessibility across all user-facing surfaces',
+      'Improved page load metrics by refining Webpack configurations',
+      'Owned 10+ simultaneous Next.js projects with no major production incidents',
+      'Cut localization time ~40% with an AI-powered Smartling and Contentful integration',
     ],
+    stack: [
+      'Next.js',
+      'TypeScript',
+      'Tailwind CSS',
+      'Webpack',
+      'Contentful',
+      'Smartling',
+      'Datadog',
+    ],
+    superlative: 'Most likely to have a token for that.',
+    moonPhase: 0.6,
+  },
+  {
+    id: 'epco',
+    company: 'EP+Co',
+    role: 'Software Engineer',
+    startYear: '2025',
+    endYear: 'Present',
+    highlights: [
+      'Architect and ship single-page applications in React, TypeScript and Vite',
+      'Integrate against C# backend APIs and run sprint planning',
+      'Migrated a document extraction pipeline from EKS Fargate to ECS Fargate with Terraform',
+      'Delivered on time with an understaffed team, contributing to a contract that grew revenue 13%',
+      'Led agentic AI adoption with PIV standards and shared Cursor and Claude rules files',
+    ],
+    stack: [
+      'React',
+      'TypeScript',
+      'Vite',
+      'Terraform',
+      'ECS Fargate',
+      'EKS',
+      'Lambda',
+      'Step Functions',
+      'IAM',
+      'Cursor',
+      'Claude',
+    ],
+    superlative: 'Still shipping.',
+    moonPhase: 0.92,
+    isCurrent: true,
   },
 ]

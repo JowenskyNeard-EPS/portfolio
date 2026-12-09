@@ -2,8 +2,8 @@
 
 import { useLayoutEffect, useState, type RefObject } from 'react'
 
-/** Yearbook switches from stacked list to book layout at this width. */
-export const BOOK_MODE_MIN_WIDTH = 992
+/** Book mode at this Yearbook width (measured: box ≤3/2+5%; floor 880). */
+export const BOOK_MODE_MIN_WIDTH = 1000
 
 export const useBookMode = (
   elementRef: RefObject<HTMLElement | null>,

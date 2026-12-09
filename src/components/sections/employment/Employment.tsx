@@ -1,20 +1,27 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
+
+import dynamic from 'next/dynamic'
+
+import { Label } from '@/components/ui/Label'
+import { useReducedMotion } from '@/hooks/useReducedMotion'
+import { gsap } from '@/lib/gsap'
+import type { YearbookSpread } from '@/types/yearbook'
 
 import styles from './Employment.module.css'
 
-import { EmploymentItem } from '@/components/sections/employment/EmploymentItem'
-import { Label } from '@/components/ui/Label'
-import { employment } from '@/content/employment'
-import { useReducedMotion } from '@/hooks/useReducedMotion'
-import { gsap } from '@/lib/gsap'
+const Yearbook = dynamic(() =>
+  import('@/components/ui/Yearbook').then((mod) => ({ default: mod.Yearbook })),
+)
 
-export const Employment = () => {
+interface EmploymentProps {
+  spreads: YearbookSpread[]
+}
+
+export const Employment = ({ spreads }: EmploymentProps) => {
   const sectionRef = useRef<HTMLElement>(null)
   const labelRef = useRef<HTMLDivElement>(null)
-  const [hoveredId, setHoveredId] = useState<string | null>(null)
-  const [expandedId, setExpandedId] = useState<string | null>(null)
   const { prefersReducedMotion } = useReducedMotion()
 
   useEffect(() => {
@@ -52,14 +59,6 @@ export const Employment = () => {
     }
   }, [prefersReducedMotion])
 
-  const handleHover = useCallback((id: string | null) => {
-    setHoveredId(id)
-  }, [])
-
-  const handleToggle = useCallback((id: string) => {
-    setExpandedId((current) => (current === id ? null : id))
-  }, [])
-
   return (
     <section
       ref={sectionRef}
@@ -71,19 +70,8 @@ export const Employment = () => {
         <Label as="h2">Experience</Label>
       </div>
 
-      <div className={styles.list}>
-        {employment.map((entry) => (
-          <EmploymentItem
-            key={entry.id}
-            entry={entry}
-            interaction={{
-              isDimmed: hoveredId !== null && hoveredId !== entry.id,
-              isExpanded: expandedId === entry.id,
-              onHover: handleHover,
-              onToggle: handleToggle,
-            }}
-          />
-        ))}
+      <div className={styles.yearbook}>
+        <Yearbook label="Career chapters" spreads={spreads} />
       </div>
     </section>
   )

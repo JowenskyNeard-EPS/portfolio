@@ -26,6 +26,18 @@ if (!/^\d+\.\d+\.\d+$/.test(version)) {
   process.exit(1)
 }
 
+const existing = spawnSync(
+  'docker',
+  ['ps', '-q', '--filter', 'name=portfolio-playwright'],
+  { encoding: 'utf8' },
+)
+if ((existing.stdout ?? '').trim().length > 0) {
+  console.error(
+    'A Playwright container is already running. Stop it first: docker stop portfolio-playwright',
+  )
+  process.exit(1)
+}
+
 /** Same image tag as the visual job in .github/workflows/ci.yml. */
 const image = `mcr.microsoft.com/playwright:v${version}-noble`
 
@@ -38,6 +50,8 @@ if (mode === 'update') {
 const dockerArgs = [
   'run',
   '--rm',
+  '--name',
+  'portfolio-playwright',
   '--platform',
   'linux/amd64',
   '--ipc=host',
