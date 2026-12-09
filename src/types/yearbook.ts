@@ -13,7 +13,6 @@ export interface YearbookSpread {
   years: string
   role: string
   highlights: string[]
-  stack: string[]
   superlative?: string
   mark: YearbookMark
 }

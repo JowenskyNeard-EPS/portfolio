@@ -1,6 +1,26 @@
+/* One row template for both pages, the turn leaf faces included. */
 .yearbook {
+  --yearbook-row-header: calc(var(--text-label) * var(--leading-body));
+  --yearbook-row-title: calc(
+    var(--text-section) * var(--leading-display) * 2 + var(--space-3) +
+      var(--text-mono) * var(--leading-body)
+  );
+  --yearbook-row-footer: calc(
+    var(--text-body) * var(--leading-body) + var(--space-2) +
+      var(--text-label) * var(--leading-body)
+  );
+  --yearbook-rows: var(--yearbook-row-header) var(--yearbook-row-title) 1fr
+    var(--yearbook-row-footer);
+
   position: relative;
   color: var(--color-on-surface);
+}
+
+/* Narrow pages may wrap past the reserved lines; let those rows grow there. */
+.yearbook[data-mode='stack'] {
+  --yearbook-rows: var(--yearbook-row-header)
+    minmax(var(--yearbook-row-title), auto) 1fr
+    minmax(var(--yearbook-row-footer), auto);
 }
 
 .controls {
@@ -52,9 +72,12 @@
 
 .book {
   position: relative;
-  display: flex;
-  flex-direction: column;
+  display: grid;
   gap: var(--space-8);
+}
+
+.yearbook[data-mode='stack'] .book {
+  grid-auto-rows: 1fr;
 }
 
 .spread {
@@ -69,8 +92,10 @@
 
 .pageLeft,
 .pageRight {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: var(--yearbook-rows);
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--space-4);
   min-width: 0;
   min-height: 0;
   padding: var(--space-6);
@@ -85,52 +110,38 @@
 }
 
 .pageLeft {
-  justify-content: stretch;
-  gap: var(--space-4);
   border-right: 0;
 }
 
-.stack {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.stackLabel,
-.stackList {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: var(--text-mono);
-  letter-spacing: var(--tracking-mono);
-  line-height: var(--leading-body);
-  color: var(--color-on-surface-muted);
-}
-
-.stackLabel {
-  font-size: var(--text-label);
-  text-transform: uppercase;
-}
-
-.stackList {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  padding: 0;
-  list-style: none;
-  overflow-wrap: anywhere;
-}
-
 .pageRight {
-  justify-content: space-between;
-  gap: var(--space-4);
   border-left: 0;
 }
 
-.rightTop,
-.rightBottom {
+.chapter {
+  grid-row: 1;
+  align-self: center;
+}
+
+.titleBlock {
+  grid-row: 2;
   display: flex;
   flex-direction: column;
+  justify-content: flex-start;
   gap: var(--space-3);
+  min-height: 0;
+}
+
+.footer {
+  grid-row: 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.pageNumber {
+  grid-row: 4;
+  align-self: end;
 }
 
 .pageNumber,
@@ -142,10 +153,6 @@
   line-height: var(--leading-body);
   text-transform: uppercase;
   color: var(--color-on-surface-muted);
-}
-
-.pageCounter {
-  padding-top: var(--space-2);
 }
 
 .title {
@@ -162,7 +169,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  margin: 0;
+  margin: auto 0 0;
   font-family: var(--font-mono);
   font-size: var(--text-mono);
   letter-spacing: var(--tracking-mono);
@@ -179,6 +186,8 @@
 }
 
 .highlights {
+  grid-row: 3;
+  align-self: start;
   margin: 0;
   padding-left: var(--space-6);
   font-family: var(--font-sans);

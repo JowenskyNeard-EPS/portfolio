@@ -25,17 +25,9 @@ export const YearbookPageLeft = ({
         chapterNumber={formatPageNumber(index + 1)}
         markState={markState}
       />
-      {spread.stack.length > 0 ? (
-        <div className={styles.stack}>
-          <p className={styles.stackLabel}>Stack</p>
-          <ul className={styles.stackList}>
-            {spread.stack.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
-      <p className={styles.pageNumber}>{formatPageNumber(index * 2 + 1)}</p>
+      <p className={styles.pageNumber} data-yearbook-slot="page-number">
+        {formatPageNumber(index * 2 + 1)}
+      </p>
     </div>
   )
 }

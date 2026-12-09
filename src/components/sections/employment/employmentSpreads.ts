@@ -19,7 +19,6 @@ export const createEmploymentSpreads = (): YearbookSpread[] => {
     years: formatYearRange(entry.startYear, entry.endYear),
     role: entry.role,
     highlights: entry.highlights,
-    stack: entry.stack,
     superlative: entry.superlative,
     mark: {
       text: entry.company,
