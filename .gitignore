@@ -45,5 +45,6 @@ playwright-report
 test-results
 
 # Accessibility run output
-a11y-report
-test-results-a11y
+a11y-report*
+test-results*
+playwright-report*

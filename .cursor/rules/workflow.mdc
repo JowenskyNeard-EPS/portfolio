@@ -77,6 +77,14 @@ One sentence. What changed.
 - Baselines are made only in the pinned Playwright Docker image. Never commit baselines generated on macOS or Windows.
 - Tag a story `no-vrt` only when it cannot render the same pixels twice, with a comment giving the reason.
 
+## Resource discipline
+- One heavy command at a time, foreground only (docker a11y/vrt/update, storybook build, next build, Lighthouse, Playwright). Never in parallel or in background terminals.
+- No `next dev` or `storybook dev` from the agent. For measurements: one production server on a spare port, stop it before the next heavy command. Never touch port 3000.
+- Before and after every docker run, `docker ps` must be empty. Do not start a second copy because a run looks slow — check `docker ps` and the process list first.
+- Wrap long docker/build commands with `perl -e 'alarm shift; exec @ARGV' 1200 <command>` (macOS has no `timeout`). a11y ≈6–8 min and vrt ≈5 min under amd64 is normal; if over 15 minutes, stop, check `docker ps`, and report. After a killed run, `docker stop portfolio-playwright`.
+- Concurrent Playwright docker runs are blocked (`--name portfolio-playwright` in `scripts/vrt/docker.mjs`). Stop with `docker stop portfolio-playwright` if needed.
+- When a task ends: `docker ps` empty, no background terminals left.
+
 ---
 
 # Branch naming

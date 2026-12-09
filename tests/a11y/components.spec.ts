@@ -1,9 +1,15 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
 
+import { LINE_OFFSET_MS, WRITE_MS } from '../../src/lib/yearbookMarkTiming'
 import { findStory, THEMES, type Theme } from '../vrt/storyIndex'
 import { openStory } from '../vrt/storyPage'
 
 const MIN_FOCUS_OUTLINE_WIDTH = 2
+const MARK_SAMPLE_MS = 80
+const MARK_MAX_LINES = 3
+const MARK_SAMPLE_COUNT = Math.ceil(
+  (WRITE_MS + (MARK_MAX_LINES - 1) * LINE_OFFSET_MS + 300) / MARK_SAMPLE_MS,
+)
 
 const pressTab = async (page: Page, times: number): Promise<void> => {
   for (let i = 0; i < times; i += 1) {
@@ -176,9 +182,89 @@ test.describe('Yearbook', () => {
   const readSpreads = (root: Locator): Locator => root.getByRole('article')
 
   const readActiveTitle = async (root: Locator): Promise<string> => {
-    const active = root.locator('article[data-active="true"]')
-    return (await active.locator('h3').innerText()).trim()
+    const active = root.locator('article[data-active="true"]').first()
+    return ((await active.locator('h3').textContent()) ?? '').trim()
   }
+
+  interface LeafSnapshot {
+    ariaHidden: string | null
+    isInert: boolean
+    outgoingComplete: string | null
+    incomingComplete: string | null
+    incomingState: string | null
+  }
+
+  type LeafWindow = Window & { __yb?: LeafSnapshot }
+
+  /**
+   * Records the turn state the moment the leaf mounts. The turn lasts under 1s,
+   * so a slow emulated runner can finish it between two polls.
+   */
+  const recordLeafOnMount = (root: Locator): Promise<void> =>
+    root.evaluate((element) => {
+      const observer = new MutationObserver(() => {
+        const leaf = element.querySelector('[data-yearbook-leaf="true"]')
+        if (!(leaf instanceof HTMLElement)) {
+          return
+        }
+        const outgoing = element.querySelector(
+          'article[data-layer="turn-from"] [data-mark-state]',
+        )
+        const incoming = element.querySelector(
+          'article[data-layer="turn-to"] [data-mark-state]',
+        )
+        ;(window as LeafWindow).__yb = {
+          ariaHidden: leaf.getAttribute('aria-hidden'),
+          isInert: leaf.inert,
+          outgoingComplete: outgoing?.getAttribute('data-complete') ?? null,
+          incomingComplete: incoming?.getAttribute('data-complete') ?? null,
+          incomingState: incoming?.getAttribute('data-mark-state') ?? null,
+        }
+        observer.disconnect()
+      })
+      observer.observe(element, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+      })
+    })
+
+  const readLeafRecord = async (page: Page): Promise<LeafSnapshot> => {
+    await expect
+      .poll(
+        () => page.evaluate(() => (window as LeafWindow).__yb ?? null),
+        { timeout: 15000 },
+      )
+      .not.toBeNull()
+    const record = await page.evaluate(() => (window as LeafWindow).__yb)
+    if (!record) {
+      throw new Error('Leaf record missing after poll')
+    }
+    return record
+  }
+
+  /** Mark lines whose box leaves the left page, as "spread-id:line". */
+  const readMarkOverflow = (root: Locator): Promise<string[]> =>
+    root.evaluate((element) =>
+      Array.from(element.querySelectorAll('article')).flatMap((article) => {
+        const page = article.querySelector('[class*="pageLeft"]')
+        if (!(page instanceof HTMLElement)) {
+          return [`${article.dataset.spreadId}:no-page`]
+        }
+        const pageRect = page.getBoundingClientRect()
+        return Array.from(article.querySelectorAll('[data-mark-line]'))
+          .filter((line) => {
+            const rect = line.getBoundingClientRect()
+            return (
+              rect.left < pageRect.left - 0.5 ||
+              rect.right > pageRect.right + 0.5 ||
+              rect.top < pageRect.top - 0.5 ||
+              rect.bottom > pageRect.bottom + 0.5
+            )
+          })
+          .map((line) => `${article.dataset.spreadId}:${line.textContent}`)
+      }),
+    )
 
   test('Next, Previous and arrow keys change the active spread', async ({
     page,
@@ -189,8 +275,10 @@ test.describe('Yearbook', () => {
     const firstTitle = await readActiveTitle(root)
 
     await next.click()
+    await expect
+      .poll(async () => readActiveTitle(root))
+      .not.toBe(firstTitle)
     const secondTitle = await readActiveTitle(root)
-    expect(secondTitle).not.toBe(firstTitle)
 
     await previous.click()
     await expect
@@ -369,6 +457,156 @@ test.describe('Yearbook', () => {
     })
 
     expect(hasThreeDTransform).toBe(false)
+
+    const visibleArticleCount = await root.evaluate((element) => {
+      return Array.from(
+        element.querySelectorAll(
+          'article[data-layer="active"], article[data-layer="turn-from"], article[data-layer="turn-to"]',
+        ),
+      ).filter((article) => {
+        if (!(article instanceof HTMLElement)) {
+          return false
+        }
+        const wrapper = article.closest('[class*="reducedLayer"], [class*="reduced"]')
+        const opacitySource = wrapper instanceof HTMLElement ? wrapper : article
+        return Number(getComputedStyle(opacitySource).opacity) > 0.05
+      }).length
+    })
+    expect(visibleArticleCount).toBeLessThanOrEqual(1)
+  })
+
+  test('leaf duplicates are aria-hidden and inert during a turn', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    const root = await openStoryByName(page, TITLE, 'Default')
+    await page.waitForFunction(
+      () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    )
+    const next = root.getByRole('button', { name: 'Next' })
+    await recordLeafOnMount(root)
+    await next.click()
+
+    const leafState = await readLeafRecord(page)
+    expect(leafState.ariaHidden).toBe('true')
+    expect(leafState.isInert).toBe(true)
+  })
+
+  test('after a turn exactly one spread title is in the accessibility tree', async ({
+    page,
+  }) => {
+    const root = await openStoryByName(page, TITLE, 'Default')
+    const next = root.getByRole('button', { name: 'Next' })
+    await next.click()
+    const yearbook = root.locator('[data-mode="book"]')
+    await expect
+      .poll(async () => yearbook.getAttribute('data-turning'))
+      .toBe('false')
+    await expect
+      .poll(async () =>
+        root.evaluate((element) =>
+          Array.from(element.querySelectorAll('article')).filter(
+            (article) => !(article as HTMLElement).inert,
+          ).length,
+        ),
+      )
+      .toBe(1)
+    await expect(
+      root.locator('article[data-layer="active"]').getByRole('heading', {
+        level: 3,
+      }),
+    ).toHaveCount(1)
+  })
+
+  test('five rapid Next presses end on chapter 4 with the live region', async ({
+    page,
+  }) => {
+    const root = await openStoryByName(page, TITLE, 'Default')
+    const next = root.getByRole('button', { name: 'Next' })
+    for (let index = 0; index < 5; index += 1) {
+      await next.click({ force: true })
+    }
+    await expect
+      .poll(async () => (await readLiveRegion(root).innerText()).trim())
+      .toMatch(/^Chapter 4 of 4: /)
+    await expect
+      .poll(async () => readActiveTitle(root))
+      .toBe('Signal Yard, Junior Frontend Engineer')
+  })
+
+  test('the mark stays inside its left page at 1000, 1280 and 1920', async ({
+    page,
+  }) => {
+    for (const width of [1000, 1280, 1920]) {
+      await page.setViewportSize({ width, height: 900 })
+      for (const storyName of ['Default', 'Long Company Name']) {
+        const root = await openStoryByName(page, TITLE, storyName)
+        await expect(root.locator('[data-mark-line]').first()).toBeAttached()
+        await expect
+          .poll(async () => readMarkOverflow(root), {
+            message: `${storyName} at ${width}px`,
+          })
+          .toEqual([])
+      }
+    }
+  })
+
+  test('incoming mark stays blank during a turn then draws after landing', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    const root = await openStoryByName(page, TITLE, 'Default')
+    await page.waitForFunction(
+      () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    )
+    const next = root.getByRole('button', { name: 'Next' })
+    await recordLeafOnMount(root)
+    await next.click()
+
+    const yearbook = root.locator('[data-mode="book"]')
+    const midTurn = await readLeafRecord(page)
+    expect(midTurn.ariaHidden).toBe('true')
+    expect(midTurn.isInert).toBe(true)
+    expect(midTurn.outgoingComplete).toBe('true')
+    expect(midTurn.incomingComplete).toBe('false')
+    expect(midTurn.incomingState).toBe('blank')
+
+    await expect
+      .poll(async () => yearbook.getAttribute('data-turning'))
+      .toBe('false')
+
+    const liveMark = root.locator(
+      'article[data-layer="active"] [data-mark-state]',
+    )
+    const states: string[] = []
+    for (let sample = 0; sample < MARK_SAMPLE_COUNT; sample += 1) {
+      states.push((await liveMark.getAttribute('data-complete')) ?? '')
+      await page.waitForTimeout(MARK_SAMPLE_MS)
+    }
+    expect(states.every((state) => state === 'true' || state === 'false')).toBe(
+      true,
+    )
+    expect(states.includes('true')).toBe(true)
+    const firstTrue = states.indexOf('true')
+    expect(states.slice(firstTrue).every((state) => state === 'true')).toBe(
+      true,
+    )
+  })
+
+  test('reduced motion keeps the incoming mark complete during the fade', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    const root = await openStoryByName(page, TITLE, 'Reduced Motion')
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    const next = root.getByRole('button', { name: 'Next' })
+    await next.click()
+    await page.waitForTimeout(50)
+
+    const incoming = root.locator(
+      'article[data-layer="turn-to"] [data-mark-state]',
+    )
+    await expect(incoming).toHaveAttribute('data-complete', 'true')
   })
 })
 
