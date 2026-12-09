@@ -19,13 +19,19 @@ export const YearbookPageRight = ({
 
   return (
     <div className={styles.pageRight}>
-      <div className={styles.rightTop}>
-        <p className={styles.chapter}>{spread.chapter}</p>
-        <h3 id={titleId} className={styles.title}>
+      <p className={styles.chapter} data-yearbook-slot="header">
+        {spread.chapter}
+      </p>
+      <div className={styles.titleBlock}>
+        <h3
+          id={titleId}
+          className={styles.title}
+          data-yearbook-slot="title"
+        >
           <span className={styles.srOnly}>{`${spread.title}, `}</span>
           {spread.role}
         </h3>
-        <p className={styles.years}>
+        <p className={styles.years} data-yearbook-slot="years">
           {spread.years}
           {spread.mark.isCurrent ? (
             <span className={styles.currentDot} aria-hidden="true" />
@@ -33,17 +39,19 @@ export const YearbookPageRight = ({
         </p>
       </div>
       {highlights.length > 0 ? (
-        <ul className={styles.highlights}>
+        <ul className={styles.highlights} data-yearbook-slot="highlights">
           {highlights.map((highlight) => (
             <li key={highlight}>{highlight}</li>
           ))}
         </ul>
       ) : null}
-      <div className={styles.rightBottom}>
+      <div className={styles.footer}>
         {spread.superlative ? (
           <p className={styles.superlative}>{spread.superlative}</p>
         ) : null}
-        <p className={styles.pageCounter}>{pageCounter}</p>
+        <p className={styles.pageCounter} data-yearbook-slot="counter">
+          {pageCounter}
+        </p>
       </div>
     </div>
   )

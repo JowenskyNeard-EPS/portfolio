@@ -1,12 +1,15 @@
+/* Spans the page grid's header, title and body rows (Yearbook.module.css). */
 .mark {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
+  grid-row: 1 / 4;
+  display: grid;
+  grid-template-rows: subgrid;
   min-height: 0;
   color: var(--color-on-surface);
 }
 
 .header {
+  grid-row: 1;
+  align-self: center;
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -30,20 +33,25 @@
   color: var(--color-on-surface-muted);
 }
 
-/* The svg is absolutely placed, so the page height drives the stage, not the name. */
+/*
+ * The svg is absolutely placed, so the page height drives the stage, not the name.
+ * font-size is the body size the mark's cap top is matched to.
+ */
 .stage {
+  grid-row: 3;
   position: relative;
-  flex: 1;
   min-height: var(--space-32);
   width: 100%;
-  overflow: hidden;
+  font-size: var(--text-body);
 }
 
+/* Ascenders may rise a few px above the cap top, past the stage edge. */
 .svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  overflow: visible;
 }
 
 .line {

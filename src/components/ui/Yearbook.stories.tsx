@@ -20,7 +20,6 @@ const FIXTURE_SPREADS: YearbookSpread[] = [
       'Storybook-first review for every atom',
       'Keyboard contracts covered in Playwright',
     ],
-    stack: ['React', 'TypeScript', 'Storybook', 'Playwright'],
     superlative: 'Most likely to argue about a 2px outline',
     mark: { text: 'North Arc Studio', moonPhase: 0.2 },
   },
@@ -36,7 +35,6 @@ const FIXTURE_SPREADS: YearbookSpread[] = [
       'Replaced modal mazes with disclosures',
       'Documented the reduced-motion path',
     ],
-    stack: ['TypeScript', 'CSS Modules', 'Webpack'],
     superlative: 'Quietest pull request titles',
     mark: { text: 'Harbor Line', moonPhase: 0.45 },
   },
@@ -51,7 +49,6 @@ const FIXTURE_SPREADS: YearbookSpread[] = [
       'Fluid type scale for article pages',
       'Print-safe CSS for archive exports',
     ],
-    stack: ['HTML', 'CSS'],
     mark: { text: 'Cedar Press', moonPhase: 0.7 },
   },
   {
@@ -66,7 +63,6 @@ const FIXTURE_SPREADS: YearbookSpread[] = [
       'No custom controls without a native base',
       'Measured before adding a dependency',
     ],
-    stack: ['HTML', 'JavaScript'],
     superlative: 'Still reads the HTML first',
     mark: { text: 'Signal Yard', moonPhase: 0.9, isCurrent: true },
   },
@@ -121,7 +117,8 @@ const meta = {
       description: {
         component: [
           'An open book of spreads on wide viewports, and a stacked list below the measured book-mode width. Experience mounts it on the site.',
-          '**Usage.** Pass `label` and `spreads`. `initialIndex` selects the opening spread. Pair `onIndexChange` when the parent needs the active index. Each spread supplies chapter, title (company), years, role, up to five highlights, a stack list, optional superlative, and decorative `mark` (company name, moon phase, optional current flag). The company appears visually once, as the left-page mark.',
+          '**Usage.** Pass `label` and `spreads`. `initialIndex` selects the opening spread. Pair `onIndexChange` when the parent needs the active index. Each spread supplies chapter, title (company), years, role, up to five highlights, optional superlative, and decorative `mark` (company name, moon phase, optional current flag). The company appears visually once, as the left-page mark.',
+          '**Layout.** Both pages share one row template (header, title block, body, footer) set as custom properties on the spread, so the chapter line, years, highlights, page number and page counter sit at the same height on every spread. The title block reserves two lines of the role title with the years pinned to its bottom; the footer is reserved even without a superlative. The company mark is top-aligned so its cap height lines up with the first highlight.',
           '**Accessibility.** The root is a `<section>` named by `label`. Each spread is an `<article>` labelled by its heading: the role, with the company as a visually hidden prefix. Previous and Next are native buttons with 44px targets and `disabled` at the ends. ArrowLeft and ArrowRight move the active spread when focus is inside the section. In book mode inactive spreads are `inert`. A polite live region announces “Chapter N of M: title” after each change. The left-page mark is `aria-hidden`. During a page turn, leaf duplicates are `aria-hidden` and `inert`.',
           '**Motion.** In book mode, Framer Motion turns a right-half leaf ~950ms around the spine (front = current right page, back = next left page) with face shading and a cast shadow. Controls sit outside the perspective box; the book uses `overflow: clip`. When a page lands, the left-page name writes itself left to right (clip-path, ~700ms per line, lines overlapping). Reduced motion drops 3D, shows the name complete, and fades out then in sequentially so text never overlaps. Stack mode and SSR show a plain list with no flip.',
         ].join('\n\n'),

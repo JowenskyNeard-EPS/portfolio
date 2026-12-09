@@ -5,7 +5,6 @@ export interface EmploymentEntry {
   startYear: string
   endYear: string | 'Present'
   highlights: string[]
-  stack: string[]
   superlative: string
   moonPhase: number
   isCurrent?: boolean
@@ -25,7 +24,6 @@ export const employment: EmploymentEntry[] = [
       'Optimized the internal platform with Next.js, TypeScript and AWS for a 33% performance boost',
       'Implemented role-based access control with AWS Cognito under HIPAA',
     ],
-    stack: ['React', 'Storybook', 'Jest', 'Cypress', 'Next.js', 'TypeScript', 'AWS Cognito'],
     superlative: 'Most likely to write the test first.',
     moonPhase: 0.12,
   },
@@ -41,7 +39,6 @@ export const employment: EmploymentEntry[] = [
       'Shipped content recommendations and gamification, driving a 20% increase in retention',
       'Built a fully responsive UI component system in Svelte and CSS3',
     ],
-    stack: ['Svelte', 'TypeScript', 'GraphQL', 'WebSockets', 'Hasura', 'Postgres', 'CSS3'],
     superlative: 'Made people want to open the app.',
     moonPhase: 0.32,
   },
@@ -58,15 +55,6 @@ export const employment: EmploymentEntry[] = [
       'Owned 10+ simultaneous Next.js projects with no major production incidents',
       'Cut localization time ~40% with an AI-powered Smartling and Contentful integration',
     ],
-    stack: [
-      'Next.js',
-      'TypeScript',
-      'Tailwind CSS',
-      'Webpack',
-      'Contentful',
-      'Smartling',
-      'Datadog',
-    ],
     superlative: 'Most likely to have a token for that.',
     moonPhase: 0.6,
   },
@@ -82,19 +70,6 @@ export const employment: EmploymentEntry[] = [
       'Migrated a document extraction pipeline from EKS Fargate to ECS Fargate with Terraform',
       'Delivered on time with an understaffed team, contributing to a contract that grew revenue 13%',
       'Led agentic AI adoption with PIV standards and shared Cursor and Claude rules files',
-    ],
-    stack: [
-      'React',
-      'TypeScript',
-      'Vite',
-      'Terraform',
-      'ECS Fargate',
-      'EKS',
-      'Lambda',
-      'Step Functions',
-      'IAM',
-      'Cursor',
-      'Claude',
     ],
     superlative: 'Still shipping.',
     moonPhase: 0.92,

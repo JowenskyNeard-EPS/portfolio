@@ -10,14 +10,13 @@ import {
 import { MARK_INSET, useYearbookMarkLayout } from '@/hooks/useYearbookMarkLayout'
 import { MARK_LINE_GAP, moonTerminatorPath } from '@/lib/yearbookMarkLayout'
 import { LINE_OFFSET_MS, WRITE_MS } from '@/lib/yearbookMarkTiming'
+import { DISPLAY_CAP_HEIGHT } from '@/lib/yearbookTypeMetrics'
 import type { YearbookMark as YearbookMarkData } from '@/types/yearbook'
 
 import styles from './YearbookMark.module.css'
 
 export type { YearbookMarkState }
 
-/** Baseline sits this far below the top of a line box, as a share of font size. */
-const ASCENT = 0.82
 const WRITE_TIMING = {
   '--write-ms': `${WRITE_MS}ms`,
   '--line-offset-ms': `${LINE_OFFSET_MS}ms`,
@@ -46,7 +45,7 @@ export const YearbookMark = ({
     box.lines.length,
   )
   const lineHeight = box.fontSize * MARK_LINE_GAP
-  const blockTop = (box.height - lineHeight * box.lines.length) / 2
+  const firstBaseline = box.capTop + box.fontSize * DISPLAY_CAP_HEIGHT
 
   return (
     <div
@@ -57,7 +56,7 @@ export const YearbookMark = ({
       data-mark-state={resolvedState}
       data-writing={isWriting ? 'true' : 'false'}
     >
-      <div className={styles.header}>
+      <div className={styles.header} data-yearbook-slot="header">
         <svg className={styles.moon} viewBox="0 0 14 14" aria-hidden="true">
           <circle cx="7" cy="7" r="5.5" />
           <path d={moonTerminatorPath(7, 7, 5.5, mark.moonPhase ?? 0.5)} />
@@ -77,7 +76,7 @@ export const YearbookMark = ({
               className={styles.line}
               data-mark-line=""
               x={MARK_INSET}
-              y={blockTop + index * lineHeight + box.fontSize * ASCENT}
+              y={firstBaseline + index * lineHeight}
               fontSize={box.fontSize}
               fontFamily="var(--font-display)"
               fontWeight={500}

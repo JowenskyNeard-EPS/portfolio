@@ -1,6 +1,11 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
 
 import { LINE_OFFSET_MS, WRITE_MS } from '../../src/lib/yearbookMarkTiming'
+import {
+  DISPLAY_ASCENT,
+  DISPLAY_CAP_HEIGHT,
+  SANS_CAP_TOP,
+} from '../../src/lib/yearbookTypeMetrics'
 import { findStory, THEMES, type Theme } from '../vrt/storyIndex'
 import { openStory } from '../vrt/storyPage'
 
@@ -265,6 +270,113 @@ test.describe('Yearbook', () => {
           .map((line) => `${article.dataset.spreadId}:${line.textContent}`)
       }),
     )
+
+  interface SpreadLayout {
+    id: string
+    /** Slot tops in px below the article top, so stacked spreads compare too. */
+    slotTops: Record<string, number>
+    markCapTop: number
+    highlightCapTop: number
+  }
+
+  const LAYOUT_SLOTS = [
+    'headerLeft',
+    'headerRight',
+    'title',
+    'years',
+    'counter',
+    'pageNumber',
+  ] as const
+
+  const readSpreadLayout = (article: Locator): Promise<SpreadLayout> =>
+    article.evaluate(
+      (element, metrics) => {
+        const articleTop = element.getBoundingClientRect().top
+        const topOf = (node: Element | null | undefined): number =>
+          node ? node.getBoundingClientRect().top - articleTop : Number.NaN
+        const headers = element.querySelectorAll(
+          '[data-yearbook-slot="header"]',
+        )
+        const markLine = element.querySelector('[data-mark-line]')
+        const markSize = Number(markLine?.getAttribute('font-size'))
+        const highlight = element.querySelector(
+          '[data-yearbook-slot="highlights"] li',
+        )
+        const highlightSize = highlight
+          ? parseFloat(getComputedStyle(highlight).fontSize)
+          : Number.NaN
+        return {
+          id: (element as HTMLElement).dataset.spreadId ?? '',
+          slotTops: {
+            headerLeft: topOf(headers[0]),
+            headerRight: topOf(headers[1]),
+            title: topOf(element.querySelector('[data-yearbook-slot="title"]')),
+            years: topOf(element.querySelector('[data-yearbook-slot="years"]')),
+            counter: topOf(
+              element.querySelector('[data-yearbook-slot="counter"]'),
+            ),
+            pageNumber: topOf(
+              element.querySelector('[data-yearbook-slot="page-number"]'),
+            ),
+          },
+          markCapTop:
+            topOf(markLine) +
+            (metrics.displayAscent - metrics.displayCapHeight) * markSize,
+          highlightCapTop: topOf(highlight) + metrics.sansCapTop * highlightSize,
+        }
+      },
+      {
+        displayAscent: DISPLAY_ASCENT,
+        displayCapHeight: DISPLAY_CAP_HEIGHT,
+        sansCapTop: SANS_CAP_TOP,
+      },
+    )
+
+  const waitForFrames = (page: Page): Promise<void> =>
+    page.evaluate(
+      () =>
+        new Promise<void>((resolve) => {
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
+        }),
+    )
+
+  /** Every spread after it lands: turned to in book mode, as listed in stack mode. */
+  const readLandedLayouts = async (
+    page: Page,
+    root: Locator,
+  ): Promise<SpreadLayout[]> => {
+    const articles = readSpreads(root)
+    const spreadIds = await articles.evaluateAll((elements) =>
+      elements.map((element) => (element as HTMLElement).dataset.spreadId ?? ''),
+    )
+    const book = root.locator('[data-mode="book"]')
+    if ((await book.count()) === 0) {
+      await waitForFrames(page)
+      return Promise.all(
+        spreadIds.map((spreadId) =>
+          readSpreadLayout(
+            root.locator(`article[data-spread-id="${spreadId}"]`),
+          ),
+        ),
+      )
+    }
+    const next = root.getByRole('button', { name: 'Next' })
+    const active = root.locator('article[data-layer="active"]')
+    const layouts: SpreadLayout[] = []
+    for (let index = 0; index < spreadIds.length; index += 1) {
+      const spreadId = spreadIds[index]
+      if (index > 0) {
+        await next.click()
+      }
+      await expect(active).toHaveAttribute('data-spread-id', spreadId)
+      await expect
+        .poll(async () => book.getAttribute('data-turning'))
+        .toBe('false')
+      await waitForFrames(page)
+      layouts.push(await readSpreadLayout(active))
+    }
+    return layouts
+  }
 
   test('Next, Previous and arrow keys change the active spread', async ({
     page,
@@ -547,6 +659,42 @@ test.describe('Yearbook', () => {
             message: `${storyName} at ${width}px`,
           })
           .toEqual([])
+      }
+    }
+  })
+
+  test('page rows and the mark line up on every spread at 1000, 1280 and 1920', async ({
+    page,
+  }) => {
+    for (const width of [1000, 1280, 1920]) {
+      await page.setViewportSize({ width, height: 900 })
+      const root = await openStoryByName(page, TITLE, 'Default')
+      await expect(root.locator('[data-mark-line]').first()).toBeAttached()
+      const layouts = await readLandedLayouts(page, root)
+      expect(layouts).toHaveLength(4)
+
+      const [first] = layouts
+      for (const layout of layouts) {
+        const at = `${layout.id} at ${width}px`
+        for (const slot of LAYOUT_SLOTS) {
+          expect(layout.slotTops[slot], `${slot} top, ${at}`).not.toBeNaN()
+          expect(
+            Math.abs(layout.slotTops[slot] - first.slotTops[slot]),
+            `${slot} top vs ${first.id}, ${at}`,
+          ).toBeLessThanOrEqual(1)
+        }
+        expect(
+          Math.abs(layout.slotTops.headerLeft - layout.slotTops.headerRight),
+          `left vs right header, ${at}`,
+        ).toBeLessThanOrEqual(1)
+        expect(
+          Math.abs(layout.slotTops.counter - layout.slotTops.pageNumber),
+          `counter vs page number, ${at}`,
+        ).toBeLessThanOrEqual(1)
+        expect(
+          Math.abs(layout.markCapTop - layout.highlightCapTop),
+          `mark cap top vs first highlight cap top, ${at}`,
+        ).toBeLessThanOrEqual(2)
       }
     }
   })

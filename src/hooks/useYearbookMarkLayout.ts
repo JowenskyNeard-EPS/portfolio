@@ -3,20 +3,27 @@
 import { useLayoutEffect, useState, type RefObject } from 'react'
 
 import { layoutMarkLines, type MarkLayout } from '@/lib/yearbookMarkLayout'
+import { SANS_CAP_TOP } from '@/lib/yearbookTypeMetrics'
 
 /** Horizontal room kept free on each side of the name, in px. */
 export const MARK_INSET = 4
 const HEIGHT_FILL = 0.9
+const FALLBACK_BODY_SIZE = 16
 const FALLBACK_SIZE = { width: 320, height: 160 }
 
 interface YearbookMarkBox extends MarkLayout {
   width: number
   height: number
+  /** Cap top of the first line, in px below the stage top. */
+  capTop: number
 }
 
 const readFontFamily = (element: HTMLElement): string =>
   getComputedStyle(element).getPropertyValue('--font-display').trim() ||
   'serif'
+
+const readCapTop = (element: HTMLElement): number =>
+  parseFloat(getComputedStyle(element).fontSize) * SANS_CAP_TOP
 
 const widestLine = (svg: SVGSVGElement | null): number => {
   if (!svg) {
@@ -39,6 +46,7 @@ export const useYearbookMarkLayout = (
   const [box, setBox] = useState<YearbookMarkBox>({
     lines: [text],
     fontSize: 32,
+    capTop: FALLBACK_BODY_SIZE * SANS_CAP_TOP,
     ...FALLBACK_SIZE,
   })
 
@@ -54,14 +62,14 @@ export const useYearbookMarkLayout = (
       if (width <= 0 || height <= 0) {
         return
       }
-      const maxWidth = width - MARK_INSET * 2
+      const capTop = readCapTop(stage)
       const layout = layoutMarkLines(
         text,
-        maxWidth,
-        height * HEIGHT_FILL,
+        width - MARK_INSET * 2,
+        (height - capTop) * HEIGHT_FILL,
         readFontFamily(stage),
       )
-      setBox({ ...layout, width, height })
+      setBox({ ...layout, width, height, capTop })
     }
     updateLayout()
     document.fonts.ready.then(() => {
