@@ -1,11 +1,12 @@
 'use client'
 
-import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { useEffect, useRef } from 'react'
 
 import styles from './WorkDetail.module.css'
 
+import { WorkDetailMetrics } from '@/components/sections/work/WorkDetailMetrics'
+import { WorkDetailVisual } from '@/components/sections/work/WorkDetailVisual'
 import type { Project } from '@/content/work'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { Flip } from '@/lib/gsap'
@@ -13,14 +14,10 @@ import {
   consumeFlipState,
   setReverseFlipState,
 } from '@/lib/flipState'
-import { IMAGE_BLUR_DATA_URL } from '@/lib/imagePlaceholder'
 
 interface WorkDetailProps {
   project: Project
 }
-
-const isVideoPath = (path: string): boolean =>
-  path.endsWith('.mp4') || path.endsWith('.webm')
 
 export const WorkDetail = ({ project }: WorkDetailProps) => {
   const router = useRouter()
@@ -69,34 +66,22 @@ export const WorkDetail = ({ project }: WorkDetailProps) => {
 
   return (
     <article ref={pageRef} className={styles.page}>
-      <div ref={heroRef} className={styles.hero}>
-        {isVideoPath(project.visual) ? (
-          <video
-            className={styles.visual}
-            src={project.visual}
-            preload="none"
-            autoPlay
-            muted
-            loop
-            playsInline
-          />
-        ) : (
-          <Image
-            className={styles.visual}
+      {project.visual ? (
+        <div ref={heroRef} className={styles.hero}>
+          <WorkDetailVisual
             src={project.visual}
             alt={project.title}
-            fill
-            priority
-            placeholder="blur"
-            blurDataURL={IMAGE_BLUR_DATA_URL}
-            sizes="100vw"
+            className={styles.visual}
           />
-        )}
-      </div>
+        </div>
+      ) : null}
       <div className={styles.body}>
         <h1 className={styles.title}>{project.title}</h1>
         <p className={styles.description}>{project.description}</p>
-        <p className={styles.highlightsTitle}>Technical highlights</p>
+        <WorkDetailMetrics metrics={project.metrics} />
+        <h2 className={styles.highlightsTitle}>Why it matters</h2>
+        <p className={styles.description}>{project.whyItMatters}</p>
+        <h2 className={styles.highlightsTitle}>Technical highlights</h2>
         <ul className={styles.highlights}>
           {project.technicalHighlights.map((highlight) => (
             <li key={highlight}>{highlight}</li>

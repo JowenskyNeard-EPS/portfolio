@@ -1,0 +1,18 @@
+.section {
+  position: relative;
+  padding: var(--section-space) var(--margin);
+  background-color: var(--color-void);
+}
+
+.header {
+  margin-bottom: var(--space-8);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+  gap: var(--gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
