@@ -27,6 +27,7 @@
   flex-direction: column;
   gap: var(--space-8);
   padding: var(--margin);
+  padding-bottom: calc(var(--margin) + var(--space-16));
   max-width: 72rem;
 }
 
@@ -93,6 +94,11 @@
   bottom: var(--margin);
   left: var(--margin);
   z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
   font-family: var(--font-mono);
   font-size: var(--text-mono);
   letter-spacing: var(--tracking-mono);
@@ -104,4 +110,9 @@
 
 .back:hover {
   color: var(--color-signal);
+}
+
+.back:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
 }

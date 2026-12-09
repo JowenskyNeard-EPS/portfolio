@@ -3,6 +3,11 @@ export interface ProjectMetric {
   value: string
 }
 
+export interface ProjectLink {
+  label: string
+  href: string
+}
+
 export interface Project {
   id: string
   title: string
@@ -10,8 +15,7 @@ export interface Project {
   description: string
   tags: string[]
   visual?: string
-  liveUrl?: string
-  repoUrl?: string
+  links?: ProjectLink[]
   technicalHighlights: string[]
   whyItMatters: string
   metrics: ProjectMetric[]
@@ -24,6 +28,10 @@ export const projects: Project[] = [
     description:
       'OKLCH tokens that generate dark and light themes, with contrast, screenshot and accessibility checks in CI.',
     tags: ['OKLCH', 'Storybook', 'Playwright', 'axe-core', 'CSS custom properties'],
+    links: [
+      { label: 'Storybook', href: 'https://storybook.jowensky.com' },
+      { label: 'Source', href: 'https://github.com/JowenskyNeard-EPS/portfolio' },
+    ],
     technicalHighlights: [
       'Color is defined once in OKLCH. A build script generates the CSS for both themes, with an sRGB fallback.',
       'CI fails on token drift and on any text or UI pair below WCAG 4.5:1 or 3:1 in either theme.',
@@ -36,8 +44,8 @@ export const projects: Project[] = [
       { label: 'Design tokens', value: '87' },
       { label: 'UI components', value: '17' },
       { label: 'Storybook stories', value: '40' },
-      { label: 'VRT snapshots', value: '98' },
-      { label: 'Accessibility checks', value: '24' },
+      { label: 'VRT snapshots', value: '102' },
+      { label: 'Accessibility checks', value: '134' },
     ],
   },
 ]

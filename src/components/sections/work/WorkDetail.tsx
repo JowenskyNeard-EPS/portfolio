@@ -19,6 +19,8 @@ interface WorkDetailProps {
   project: Project
 }
 
+const EXTERNAL_HREF = /^(https?:)?\/\//
+
 export const WorkDetail = ({ project }: WorkDetailProps) => {
   const router = useRouter()
   const pageRef = useRef<HTMLElement>(null)
@@ -88,28 +90,24 @@ export const WorkDetail = ({ project }: WorkDetailProps) => {
           ))}
         </ul>
         <div className={styles.links}>
-          {project.liveUrl ? (
-            <a
-              className={styles.link}
-              href={project.liveUrl}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`View live site for ${project.title}`}
-            >
-              Live site
-            </a>
-          ) : null}
-          {project.repoUrl ? (
-            <a
-              className={styles.link}
-              href={project.repoUrl}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`View repository for ${project.title}`}
-            >
-              Repository
-            </a>
-          ) : null}
+          {project.links?.map((link) =>
+            EXTERNAL_HREF.test(link.href) ? (
+              <a
+                key={link.href}
+                className={styles.link}
+                href={link.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${link.label}, opens in a new tab`}
+              >
+                {link.label}
+              </a>
+            ) : (
+              <a key={link.href} className={styles.link} href={link.href}>
+                {link.label}
+              </a>
+            ),
+          )}
         </div>
       </div>
       <button
