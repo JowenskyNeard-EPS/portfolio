@@ -2,11 +2,13 @@ import type { Transition, Variants } from 'framer-motion'
 
 import { EASE_ENTER, EASE_EXIT } from '@/components/ui/disclosureMotion'
 
-export const YEARBOOK_TURN_SECONDS = 0.95
+export const YEARBOOK_TURN_SECONDS = 1.5
+
+export const TURN_EASE: [number, number, number, number] = [0.65, 0, 0.35, 1]
 
 export const turnTransition: Transition = {
   duration: YEARBOOK_TURN_SECONDS,
-  ease: EASE_ENTER,
+  ease: TURN_EASE,
 }
 
 export const reducedOutVariants: Variants = {

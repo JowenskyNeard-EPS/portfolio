@@ -12,8 +12,8 @@ import {
 import { YearbookPageLeft } from '@/components/ui/YearbookPageLeft'
 import { YearbookPageRight } from '@/components/ui/YearbookPageRight'
 import {
+  TURN_EASE,
   YEARBOOK_TURN_SECONDS,
-  turnTransition,
 } from '@/components/ui/yearbookMotion'
 import type { YearbookTurnState } from '@/hooks/useYearbookTurn'
 import type { YearbookSpread } from '@/types/yearbook'
@@ -67,7 +67,7 @@ export const YearbookTurnLeaf = ({
   useEffect(() => {
     const controls = animate(rotateY, isForward ? -180 : 0, {
       duration: YEARBOOK_TURN_SECONDS,
-      ease: turnTransition.ease,
+      ease: TURN_EASE,
       onComplete: () => onComplete(turn.toIndex),
     })
     return () => controls.stop()
