@@ -61,7 +61,7 @@ Adapter: one pure `geometryToPathData(geometry, { width, crop })` reads `positio
 | Seams | `HorizonDivider`, `bank` or `waterline` | previous section's bottom edge, 1px, <=0.8 kB | line, then ripples | kept, 800ms | none, in padding. Skills has mist rules per group: one divider above it only |
 | Work (not mounted) | oak canopy edge plus hanging moss, faint | top-right band, about 2.5:1 crop, 240-420px, <=4.5 kB; `WorkMotif` slot prop from `page.tsx` | trunk, limbs, moss at +0.6s | hidden (about 2 kB gz still ships) | high until layout exists: 16px clear of every text box at 768, 1024, 1280, 1440 |
 | Writing (not mounted) | 3 concentric ripple ellipses | right of the label, about 160px, <=0.5 kB; `WritingRipples` slot prop from `page.tsx` | outer ring last | hidden | low |
-| About | rowboat and wake on the About/Skills waterline, lantern a plain paper circle | `AboutBoat` is the `children` of the seam `HorizonDivider` in `page.tsx`; about 120px wide, 56px tall, <=1.2 kB, 75-80% x | line, then boat | hidden; hidden <=1024 (62ch text reaches about 86% x at 768) | none above 1024 |
+| About | rowboat and wake on the About/Skills waterline, lantern a plain paper circle | `HorizonBoat` (core/layout) is the `children` of the seam `HorizonDivider` in `page.tsx`; about 120px wide, 56px tall, <=1.2 kB, 77.5% x; a second one sits at 30% x on the Skills/Experience waterline | line, then boat | hidden; hidden <=1024 (62ch text reaches about 86% x at 768) | none above 1024 |
 | Skills | divider only | seam | n/a | kept | n/a |
 | Experience | divider above; closing motif deferred | n/a | n/a | n/a | n/a |
 
