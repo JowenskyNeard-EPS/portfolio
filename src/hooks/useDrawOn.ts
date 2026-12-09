@@ -6,9 +6,7 @@ import { useReducedMotion } from '@/hooks/useReducedMotion'
 
 const OBSERVER_ROOT_MARGIN = '0px 0px -15% 0px'
 
-export const useDrawOn = (
-  svgRef: RefObject<HTMLElement | SVGElement | null>,
-): void => {
+export const useDrawOn = (svgRef: RefObject<SVGSVGElement | null>): void => {
   const { prefersReducedMotion } = useReducedMotion()
 
   useEffect(() => {
