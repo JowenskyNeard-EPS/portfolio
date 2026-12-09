@@ -20,7 +20,7 @@ Decorative layer above the Skills list; spec in docs/skills-graph.md.
 - Simulation positions are written to the DOM via refs in rAF. Never React state per tick.
 - Pointer drag and hover only on `(hover: hover) and (pointer: fine)` devices.
 - Static settled layout under prefers-reduced-motion and on touch.
-- Async chunk budget <= 10 kB gz. First Load JS for `/` must not grow.
+- Async chunk budget <= 10 kB gz. First Load JS for `/` may grow by at most 1 kB gz (the IntersectionObserver gate); d3-force and the live layer stay in the async chunk (<= 10 kB gz).
 
 # Content integrity
 - No invented projects, metrics, dates, employers, or skill context lines
