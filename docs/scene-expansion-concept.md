@@ -6,6 +6,7 @@ Decision: the hero stays the only WebGL scene. Later sections inherit its line-a
 - One world: every motif is a fragment of the Charleston scene (oak, moss, still water, ripple, rowboat, lantern). Nothing abstract, nothing borrowed.
 - One WebGL moment: the hero canvas. No second context, no persistent canvas, no pinned sections, no parallax outside the hero canvas.
 - Motion is draw-on only: a stroke draws once as it enters view. No loops, no hover, no pointer or scroll coupling.
+- Exception: the skills graph (docs/skills-graph.md) is an interactive decorative layer; pointer coupling is allowed there only.
 - Decorative means `aria-hidden`, no focus, no text, `pointer-events: none`.
 - Content never waits on a motif: text is never gated, offset, or covered by one.
 

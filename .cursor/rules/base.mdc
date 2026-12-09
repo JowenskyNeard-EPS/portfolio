@@ -9,8 +9,18 @@ Audience: hiring managers reading in the first 30 seconds. See plan.mdc.
 
 # Stack
 Next.js 14 (App Router) · TypeScript strict · CSS custom properties · GSAP 3 · Framer Motion 12 · Vercel
-Removed, do not add: Lenis, d3-force, Tone.js, cursor states, page-transition curtain. The only custom cursor is the dot trail. It hides the native cursor only on fine pointers without reduced motion.
+Removed, do not add: Lenis, Tone.js, cursor states, page-transition curtain. The only custom cursor is the dot trail. It hides the native cursor only on fine pointers without reduced motion.
 Allowed: Three.js via @react-three/fiber in the hero scene only. Lazy-loaded after first paint, static poster fallback, synchronous WebGL2 check (no network), render loop paused off-screen, single frame under reduced motion, skipped on mobile. No WebGL anywhere else. Static SVG motifs are not WebGL.
+
+## Skills graph exception
+Decorative layer above the Skills list; spec in docs/skills-graph.md.
+- d3-force only. No other graph or physics library.
+- Lazy loaded: `next/dynamic` with `ssr: false`, mounted only after an IntersectionObserver gate.
+- `aria-hidden`, no tab stops. The grouped list stays the server-rendered content.
+- Simulation positions are written to the DOM via refs in rAF. Never React state per tick.
+- Pointer drag and hover only on `(hover: hover) and (pointer: fine)` devices.
+- Static settled layout under prefers-reduced-motion and on touch.
+- Async chunk budget <= 10 kB gz. First Load JS for `/` may grow by at most 1 kB gz (the IntersectionObserver gate); d3-force and the live layer stay in the async chunk (<= 10 kB gz).
 
 # Content integrity
 - No invented projects, metrics, dates, employers, or skill context lines
