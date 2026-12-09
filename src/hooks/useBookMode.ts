@@ -2,8 +2,12 @@
 
 import { useLayoutEffect, useState, type RefObject } from 'react'
 
-/** Book mode at this Yearbook width (measured: box ≤3/2+5%; floor 880). */
-export const BOOK_MODE_MIN_WIDTH = 1000
+/**
+ * Book mode at this Yearbook width, so a 768px viewport opens the book:
+ * 768 − 2 × --margin (6vw = 46.08) = 675.84; a 15px classic scrollbar leaves
+ * ~661; rounded down to 640. Titles scale to two lines from here (Yearbook.module.css).
+ */
+export const BOOK_MODE_MIN_WIDTH = 640
 
 export const useBookMode = (
   elementRef: RefObject<HTMLElement | null>,

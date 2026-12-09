@@ -1,4 +1,8 @@
+/* Ripple geometry is shared with HorizonBoat, which keeps clear of it. */
 .divider {
+  --ripples-start: 0.04;
+  --ripples-width: 160px;
+
   position: relative;
   height: 0;
   margin: 0;
@@ -21,8 +25,8 @@
 
   position: absolute;
   bottom: 0;
-  left: 4%;
-  width: 160px;
+  left: calc(100% * var(--ripples-start));
+  width: var(--ripples-width);
   height: 8px;
 }
 

@@ -271,13 +271,26 @@ test.describe('Yearbook', () => {
       }),
     )
 
+  /** Tablet portrait and landscape, then desktop. All are book mode. */
+  const BOOK_WIDTHS = [768, 820, 1024, 1280, 1920]
+
   interface SpreadLayout {
     id: string
     /** Slot tops in px below the article top, so stacked spreads compare too. */
     slotTops: Record<string, number>
     markCapTop: number
     highlightCapTop: number
+    titleLineCount: number
+    highlightsBottom: number
+    /** Top of the first footer line: the superlative, else the page counter. */
+    footerTop: number
   }
+
+  const readHorizontalOverflow = (root: Locator): Promise<number> =>
+    root.evaluate((element) => {
+      const { scrollWidth, clientWidth } = element.ownerDocument.documentElement
+      return scrollWidth - clientWidth
+    })
 
   const LAYOUT_SLOTS = [
     'headerLeft',
@@ -305,6 +318,15 @@ test.describe('Yearbook', () => {
         const highlightSize = highlight
           ? parseFloat(getComputedStyle(highlight).fontSize)
           : Number.NaN
+        const title = element.querySelector('[data-yearbook-slot="title"]')
+        const titleStyle = title ? getComputedStyle(title) : null
+        const titleLineBox = titleStyle?.lineHeight.endsWith('px')
+          ? parseFloat(titleStyle.lineHeight)
+          : Number(titleStyle?.lineHeight) * parseFloat(titleStyle?.fontSize ?? '')
+        const footerLines = Array.from(
+          element.querySelector('[data-yearbook-slot="counter"]')?.parentElement
+            ?.children ?? [],
+        )
         return {
           id: (element as HTMLElement).dataset.spreadId ?? '',
           slotTops: {
@@ -323,6 +345,14 @@ test.describe('Yearbook', () => {
             topOf(markLine) +
             (metrics.displayAscent - metrics.displayCapHeight) * markSize,
           highlightCapTop: topOf(highlight) + metrics.sansCapTop * highlightSize,
+          titleLineCount: title
+            ? Math.round(title.getBoundingClientRect().height / titleLineBox)
+            : Number.NaN,
+          highlightsBottom:
+            (element
+              .querySelector('[data-yearbook-slot="highlights"]')
+              ?.getBoundingClientRect().bottom ?? Number.NaN) - articleTop,
+          footerTop: Math.min(...footerLines.map(topOf)),
         }
       },
       {
@@ -646,10 +676,10 @@ test.describe('Yearbook', () => {
       .toBe('Signal Yard, Junior Frontend Engineer')
   })
 
-  test('the mark stays inside its left page at 1000, 1280 and 1920', async ({
+  test('the mark stays inside its left page at tablet and desktop widths', async ({
     page,
   }) => {
-    for (const width of [1000, 1280, 1920]) {
+    for (const width of BOOK_WIDTHS) {
       await page.setViewportSize({ width, height: 900 })
       for (const storyName of ['Default', 'Long Company Name']) {
         const root = await openStoryByName(page, TITLE, storyName)
@@ -663,19 +693,31 @@ test.describe('Yearbook', () => {
     }
   })
 
-  test('page rows and the mark line up on every spread at 1000, 1280 and 1920', async ({
+  test('page rows and the mark line up on every spread at tablet and desktop widths', async ({
     page,
   }) => {
-    for (const width of [1000, 1280, 1920]) {
+    test.setTimeout(120_000)
+    for (const width of BOOK_WIDTHS) {
       await page.setViewportSize({ width, height: 900 })
       const root = await openStoryByName(page, TITLE, 'Default')
+      await expect(root.locator('[data-mode="book"]')).toHaveCount(1)
       await expect(root.locator('[data-mark-line]').first()).toBeAttached()
       const layouts = await readLandedLayouts(page, root)
       expect(layouts).toHaveLength(4)
+      expect(
+        await readHorizontalOverflow(root),
+        `horizontal overflow at ${width}px`,
+      ).toBeLessThanOrEqual(0)
 
       const [first] = layouts
       for (const layout of layouts) {
         const at = `${layout.id} at ${width}px`
+        expect(layout.titleLineCount, `title lines, ${at}`).toBeLessThanOrEqual(2)
+        expect(Number.isFinite(layout.footerTop), `footer top, ${at}`).toBe(true)
+        expect(
+          layout.highlightsBottom,
+          `highlights bottom vs footer top, ${at}`,
+        ).toBeLessThanOrEqual(layout.footerTop)
         for (const slot of LAYOUT_SLOTS) {
           expect(layout.slotTops[slot], `${slot} top, ${at}`).not.toBeNaN()
           expect(

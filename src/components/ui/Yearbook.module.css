@@ -1,26 +1,8 @@
-/* One row template for both pages, the turn leaf faces included. */
+/* The query container for the title size, so cqw is the Yearbook width. */
 .yearbook {
-  --yearbook-row-header: calc(var(--text-label) * var(--leading-body));
-  --yearbook-row-title: calc(
-    var(--text-section) * var(--leading-display) * 2 + var(--space-3) +
-      var(--text-mono) * var(--leading-body)
-  );
-  --yearbook-row-footer: calc(
-    var(--text-body) * var(--leading-body) + var(--space-2) +
-      var(--text-label) * var(--leading-body)
-  );
-  --yearbook-rows: var(--yearbook-row-header) var(--yearbook-row-title) 1fr
-    var(--yearbook-row-footer);
-
   position: relative;
+  container-type: inline-size;
   color: var(--color-on-surface);
-}
-
-/* Narrow pages may wrap past the reserved lines; let those rows grow there. */
-.yearbook[data-mode='stack'] {
-  --yearbook-rows: var(--yearbook-row-header)
-    minmax(var(--yearbook-row-title), auto) 1fr
-    minmax(var(--yearbook-row-footer), auto);
 }
 
 .controls {
@@ -70,13 +52,33 @@
   border: 0;
 }
 
+/* One row template for both pages, the turn leaf faces included. The title row
+   reserves two lines of --yearbook-title-size, the size .title is set in. */
 .book {
+  --yearbook-title-size: var(--text-section);
+  --yearbook-row-header: calc(var(--text-label) * var(--leading-body));
+  --yearbook-row-title: calc(
+    var(--yearbook-title-size) * var(--leading-display) * 2 + var(--space-3) +
+      var(--text-mono) * var(--leading-body)
+  );
+  --yearbook-row-footer: calc(
+    var(--text-body) * var(--leading-body) + var(--space-2) +
+      var(--text-label) * var(--leading-body)
+  );
+  --yearbook-rows: var(--yearbook-row-header) var(--yearbook-row-title) 1fr
+    minmax(var(--yearbook-row-footer), auto);
+
   position: relative;
   display: grid;
   gap: var(--space-8);
 }
 
+/* Narrow pages may wrap past the reserved lines; let those rows grow there. */
 .yearbook[data-mode='stack'] .book {
+  --yearbook-rows: var(--yearbook-row-header)
+    minmax(var(--yearbook-row-title), auto) 1fr
+    minmax(var(--yearbook-row-footer), auto);
+
   grid-auto-rows: 1fr;
 }
 
@@ -158,7 +160,7 @@
 .title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: var(--text-section);
+  font-size: var(--yearbook-title-size);
   font-weight: 500;
   line-height: var(--leading-display);
   letter-spacing: var(--tracking-display);
@@ -219,7 +221,15 @@
   display: none;
 }
 
+/* Page content is 50cqw minus padding, border and half the spine. The widest
+   first line of a two-line role, "Senior Frontend", sets at 6.74em; 7em keeps
+   2% slack, so no role wraps to a third line at the book-mode minimum width. */
 .yearbook[data-mode='book'] .book {
+  --yearbook-title-size: min(
+    var(--text-section),
+    (50cqw - 2 * var(--space-6) - 1.5px) / 7
+  );
+
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   perspective: 2200px;
