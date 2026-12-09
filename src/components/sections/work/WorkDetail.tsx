@@ -78,6 +78,14 @@ export const WorkDetail = ({ project }: WorkDetailProps) => {
         </div>
       ) : null}
       <div className={styles.body}>
+        <button
+          type="button"
+          className={styles.back}
+          onClick={handleBack}
+          aria-label="Back to work"
+        >
+          ← back
+        </button>
         <h1 className={styles.title}>{project.title}</h1>
         <p className={styles.description}>{project.description}</p>
         <WorkDetailMetrics metrics={project.metrics} />
@@ -110,14 +118,6 @@ export const WorkDetail = ({ project }: WorkDetailProps) => {
           )}
         </div>
       </div>
-      <button
-        type="button"
-        className={styles.back}
-        onClick={handleBack}
-        aria-label="Back to work"
-      >
-        ← back
-      </button>
     </article>
   )
 }
