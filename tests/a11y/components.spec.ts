@@ -284,7 +284,11 @@ test.describe('Yearbook', () => {
     highlightsBottom: number
     /** Top of the first footer line: the superlative, else the page counter. */
     footerTop: number
+    /** Height of the article's parent: the book in book mode. */
+    bookHeight: number
   }
+
+  const MAX_HIGHLIGHTS_TO_FOOTER_GAP = 160
 
   const readHorizontalOverflow = (root: Locator): Promise<number> =>
     root.evaluate((element) => {
@@ -353,6 +357,8 @@ test.describe('Yearbook', () => {
               .querySelector('[data-yearbook-slot="highlights"]')
               ?.getBoundingClientRect().bottom ?? Number.NaN) - articleTop,
           footerTop: Math.min(...footerLines.map(topOf)),
+          bookHeight:
+            element.parentElement?.getBoundingClientRect().height ?? Number.NaN,
         }
       },
       {
@@ -737,7 +743,23 @@ test.describe('Yearbook', () => {
           Math.abs(layout.markCapTop - layout.highlightCapTop),
           `mark cap top vs first highlight cap top, ${at}`,
         ).toBeLessThanOrEqual(2)
+        expect(
+          Math.abs(layout.bookHeight - first.bookHeight),
+          `book height vs ${first.id}, ${at}`,
+        ).toBeLessThanOrEqual(1)
       }
+
+      const smallestGap = Math.min(
+        ...layouts.map((layout) => layout.footerTop - layout.highlightsBottom),
+      )
+      test.info().annotations.push({
+        type: 'yearbook-layout',
+        description: `${width}px: book ${first.bookHeight.toFixed(1)}px, smallest highlights-to-footer gap ${smallestGap.toFixed(1)}px`,
+      })
+      expect(
+        smallestGap,
+        `smallest highlights-to-footer gap at ${width}px`,
+      ).toBeLessThanOrEqual(MAX_HIGHLIGHTS_TO_FOOTER_GAP)
     }
   })
 
@@ -798,6 +820,68 @@ test.describe('Yearbook', () => {
     )
     await expect(incoming).toHaveAttribute('data-complete', 'true')
   })
+})
+
+test.describe('WorkCard', () => {
+  const TITLE = 'UI/WorkCard'
+  /** 8rem columns in the 32rem story frame: two across at 1280, one at 390. */
+  const METRIC_LAYOUTS = [
+    { width: 1280, minPerRow: 2 },
+    { width: 390, minPerRow: 1 },
+  ]
+
+  interface MetricBox {
+    rowTop: number
+    valueTop: number
+    valueBottom: number
+    labelTop: number
+  }
+
+  const readMetricBoxes = (root: Locator): Promise<MetricBox[]> =>
+    root.locator('dl > div').evaluateAll((metrics) =>
+      metrics.map((metric) => {
+        const value = metric.querySelector('dd')?.getBoundingClientRect()
+        const label = metric.querySelector('dt')?.getBoundingClientRect()
+        return {
+          rowTop: metric.getBoundingClientRect().top,
+          valueTop: value?.top ?? Number.NaN,
+          valueBottom: value?.bottom ?? Number.NaN,
+          labelTop: label?.top ?? Number.NaN,
+        }
+      }),
+    )
+
+  for (const { width, minPerRow } of METRIC_LAYOUTS) {
+    test(`metric values and labels share rows at ${width}px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 900 })
+      const root = await openStoryByName(page, TITLE, 'Default')
+      const boxes = await readMetricBoxes(root)
+      expect(boxes).toHaveLength(3)
+
+      const rows = new Map<number, MetricBox[]>()
+      for (const box of boxes) {
+        const rowKey = Math.round(box.rowTop)
+        rows.set(rowKey, [...(rows.get(rowKey) ?? []), box])
+      }
+      expect(
+        Math.max(...Array.from(rows.values(), (row) => row.length)),
+        `metrics sharing a row at ${width}px`,
+      ).toBeGreaterThanOrEqual(minPerRow)
+
+      for (const row of Array.from(rows.values())) {
+        const [first] = row
+        for (const box of row) {
+          expect(Math.abs(box.valueTop - first.valueTop)).toBeLessThanOrEqual(1)
+          expect(Math.abs(box.labelTop - first.labelTop)).toBeLessThanOrEqual(1)
+        }
+      }
+      for (const box of boxes) {
+        expect(box.labelTop).toBeGreaterThanOrEqual(box.valueBottom - 0.5)
+      }
+    })
+  }
 })
 
 test.describe('Focus indicator', () => {

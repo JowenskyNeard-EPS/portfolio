@@ -81,7 +81,7 @@ interface ProjectOgImageOptions {
   height: number
   title: string
   description: string
-  visualSrc: string
+  visualSrc?: string
 }
 
 export const createProjectOgImage = async ({
@@ -91,7 +91,29 @@ export const createProjectOgImage = async ({
   description,
   visualSrc,
 }: ProjectOgImageOptions): Promise<ImageResponse> => {
-  const visualUrl = getAbsoluteUrl(visualSrc)
+  const visualPanel = visualSrc
+    ? createElement(
+        D,
+        {
+          style: {
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            width: 420,
+            padding: '48px',
+            borderLeft: `1px solid ${paletteHex.mist}`,
+            backgroundColor: paletteHex.ink,
+          },
+        },
+        createElement('img', {
+          src: getAbsoluteUrl(visualSrc),
+          alt: '',
+          width: 320,
+          height: 320,
+          style: { objectFit: 'contain' },
+        }),
+      )
+    : null
 
   return new ImageResponse(
     createElement(
@@ -162,27 +184,7 @@ export const createProjectOgImage = async ({
           ),
         ),
       ),
-      createElement(
-        D,
-        {
-          style: {
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            width: 420,
-            padding: '48px',
-            borderLeft: `1px solid ${paletteHex.mist}`,
-            backgroundColor: paletteHex.ink,
-          },
-        },
-        createElement('img', {
-          src: visualUrl,
-          alt: '',
-          width: 320,
-          height: 320,
-          style: { objectFit: 'contain' },
-        }),
-      ),
+      visualPanel,
     ),
     { width, height },
   )

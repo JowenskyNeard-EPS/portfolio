@@ -20,7 +20,7 @@ export async function generateMetadata({
     return {}
   }
 
-  const visualUrl = getAbsoluteUrl(project.visual)
+  const visualUrls = project.visual ? [getAbsoluteUrl(project.visual)] : undefined
 
   return {
     title: project.title,
@@ -28,13 +28,13 @@ export async function generateMetadata({
     openGraph: {
       title: project.title,
       description: project.description,
-      images: [{ url: visualUrl }],
+      images: visualUrls,
     },
     twitter: {
       card: 'summary_large_image',
       title: project.title,
       description: project.description,
-      images: [visualUrl],
+      images: visualUrls,
     },
   }
 }

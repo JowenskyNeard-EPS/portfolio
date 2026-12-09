@@ -1,0 +1,4 @@
+.frame {
+  max-width: 32rem;
+  padding: var(--space-8);
+}

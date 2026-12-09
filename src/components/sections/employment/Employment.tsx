@@ -70,9 +70,7 @@ export const Employment = ({ spreads }: EmploymentProps) => {
         <Label as="h2">Experience</Label>
       </div>
 
-      <div className={styles.yearbook}>
-        <Yearbook label="Career chapters" spreads={spreads} />
-      </div>
+      <Yearbook label="Career chapters" spreads={spreads} />
     </section>
   )
 }

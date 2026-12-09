@@ -7,8 +7,3 @@
 .header {
   margin-bottom: var(--space-16);
 }
-
-.yearbook {
-  max-width: 1200px;
-  margin-inline: auto;
-}

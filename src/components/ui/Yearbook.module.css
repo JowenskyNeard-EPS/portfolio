@@ -190,6 +190,7 @@
 .highlights {
   grid-row: 3;
   align-self: start;
+  max-width: 62ch;
   margin: 0;
   padding-left: var(--space-6);
   font-family: var(--font-sans);
@@ -232,18 +233,10 @@
 
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  min-height: 30rem;
   perspective: 2200px;
   gap: 0;
   overflow: clip;
-}
-
-/* 3/2 minimum height; the grid row grows if a spread is taller. */
-.yearbook[data-mode='book'] .book::before {
-  content: '';
-  grid-area: 1 / 1;
-  width: 100%;
-  padding-bottom: 66.666%;
-  pointer-events: none;
 }
 
 .yearbook[data-mode='book'] .spread {
@@ -379,9 +372,10 @@
 }
 
 .yearbook[data-mode='book'] .reducedLayer {
-  display: block;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-area: 1 / 1;
-  align-self: start;
+  align-self: stretch;
   min-height: 100%;
   z-index: 2;
 }
