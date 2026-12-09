@@ -1,12 +1,15 @@
-import styles from './SiteHeader.module.css'
+import Link from 'next/link'
 
 import { HeaderLink } from '@/components/core/layout/HeaderLink'
 import { personal } from '@/content/personal'
 
+import styles from './SiteHeader.module.css'
+
 const SECTION_LINKS = [
-  { href: '#about', label: 'About' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#experience', label: 'Experience' },
+  { href: '/#about', label: 'About' },
+  { href: '/#work', label: 'Work' },
+  { href: '/#skills', label: 'Skills' },
+  { href: '/#experience', label: 'Experience' },
 ] as const
 
 export const SiteHeader = () => (
@@ -16,9 +19,9 @@ export const SiteHeader = () => (
         <ul className={styles.sectionLinks}>
           {SECTION_LINKS.map((link) => (
             <li key={link.href}>
-              <a className={styles.sectionLink} href={link.href}>
+              <Link className={styles.sectionLink} href={link.href}>
                 {link.label}
-              </a>
+              </Link>
             </li>
           ))}
           <li>
