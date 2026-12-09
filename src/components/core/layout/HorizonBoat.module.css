@@ -1,10 +1,18 @@
-/* Anchored to the divider, whose line is the keel's resting edge. Never extends below the seam. */
+/* Anchored to the divider, whose line is the keel's resting edge. Never extends below the seam.
+   The center never comes closer than 8px past the ripples' right edge. */
 .boat {
   --boat-width: 120px;
+  --boat-line-width: calc(100% - 2 * var(--margin));
 
   position: absolute;
   bottom: 0.5px;
-  left: calc(var(--margin) + (100% - 2 * var(--margin)) * var(--boat-position));
+  left: max(
+    calc(var(--margin) + var(--boat-line-width) * var(--boat-position)),
+    calc(
+      var(--margin) + var(--boat-line-width) * var(--ripples-start) +
+        var(--ripples-width) + var(--boat-width) / 2 + 8px
+    )
+  );
   width: var(--boat-width);
   margin-inline-start: calc(var(--boat-width) / -2);
   aspect-ratio: var(--boat-aspect);
@@ -64,6 +72,12 @@
 }
 
 @media (max-width: 991px) {
+  .boat {
+    --boat-width: 96px;
+  }
+}
+
+@media (max-width: 767px) {
   .boat {
     display: none;
   }
