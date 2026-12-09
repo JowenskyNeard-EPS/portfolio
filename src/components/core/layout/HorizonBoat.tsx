@@ -2,11 +2,15 @@ import 'server-only'
 
 import type { CSSProperties } from 'react'
 
-import styles from './AboutBoat.module.css'
+import styles from './HorizonBoat.module.css'
 
 import { DrawOnSvg } from '@/components/ui/DrawOnSvg'
 import { createBoatPath } from '@/lib/motifs/motifPaths'
 import { formatPathNumber } from '@/lib/motifs/segmentsToPathData'
+
+interface HorizonBoatProps {
+  position?: number
+}
 
 const FRAME_WIDTH = 270
 const HULL_SUBPATH_COUNT = 3
@@ -47,21 +51,26 @@ const getCroppedViewBox = (subpaths: string[], frameHeight: string): string => {
   return `${format(minX)} 0 ${format(maxX - minX)} ${frameHeight}`
 }
 
-export const AboutBoat = () => {
+export const HorizonBoat = ({ position = 0.775 }: HorizonBoatProps) => {
   const { viewBox, paths } = createBoatPath(FRAME_WIDTH)
   const subpaths = splitSubpaths(paths[0])
   const frameHeight = viewBox.split(' ')[3]
   const croppedViewBox = getCroppedViewBox(subpaths, frameHeight)
   const [, , width, height] = croppedViewBox.split(' ')
-  const boxStyle = { '--boat-aspect': `${width} / ${height}` } as CSSProperties
+  const boxStyle = {
+    '--boat-aspect': `${width} / ${height}`,
+    '--boat-position': position,
+  } as CSSProperties
 
   return (
     <div className={styles.boat} style={boxStyle} aria-hidden="true">
-      <DrawOnSvg viewBox={croppedViewBox}>
-        <path d={subpaths.slice(0, HULL_SUBPATH_COUNT).join('')} pathLength="1" />
-        <path d={subpaths.slice(HULL_SUBPATH_COUNT).join('')} pathLength="1" />
-        <path d={getLanternPath(subpaths[subpaths.length - 1])} pathLength="1" />
-      </DrawOnSvg>
+      <div className={styles.bob}>
+        <DrawOnSvg viewBox={croppedViewBox}>
+          <path d={subpaths.slice(0, HULL_SUBPATH_COUNT).join('')} pathLength="1" />
+          <path d={subpaths.slice(HULL_SUBPATH_COUNT).join('')} pathLength="1" />
+          <path d={getLanternPath(subpaths[subpaths.length - 1])} pathLength="1" />
+        </DrawOnSvg>
+      </div>
     </div>
   )
 }

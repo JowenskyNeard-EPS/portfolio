@@ -1,0 +1,70 @@
+/* Anchored to the divider, whose line is the keel's resting edge. Never extends below the seam. */
+.boat {
+  --boat-width: 120px;
+
+  position: absolute;
+  bottom: 0.5px;
+  left: calc(var(--margin) + (100% - 2 * var(--margin)) * var(--boat-position));
+  width: var(--boat-width);
+  margin-inline-start: calc(var(--boat-width) / -2);
+  aspect-ratio: var(--boat-aspect);
+  pointer-events: none;
+}
+
+.bob {
+  --boat-lantern-start: 1.32;
+  --boat-lantern-span: 0.05;
+
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+}
+
+/* The ripples finish at 1.02 of the divider draw, so the hull starts there, then the oar and post, then the lantern. */
+.boat path:nth-of-type(1) {
+  --draw-start: 1.02;
+  --draw-span: 0.2;
+}
+
+.boat path:nth-of-type(2) {
+  --draw-start: 1.22;
+  --draw-span: 0.1;
+}
+
+.boat path:nth-of-type(3) {
+  --draw-start: var(--boat-lantern-start);
+  --draw-span: var(--boat-lantern-span);
+}
+
+/* Lift (3px, 4px) always exceeds half-width * sin(1.2deg) ≈ 1.26px, so the keel stays at or above the seam. The sideways drift does not change the keel height. */
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+  }
+
+  35% {
+    transform: translateY(-3px) translateX(-2px) rotate(-1.2deg);
+  }
+
+  70% {
+    transform: translateY(-4px) translateX(2px) rotate(1.2deg);
+  }
+}
+
+/* Starts when the lantern finishes drawing; the 0% frame is the rest pose, so there is no jump. */
+@media (prefers-reduced-motion: no-preference) {
+  .bob:has(> svg[data-draw='drawn']) {
+    animation: bob 6s ease-in-out infinite;
+    animation-delay: calc(
+      var(--duration-draw) *
+        (var(--boat-lantern-start) + var(--boat-lantern-span))
+    );
+  }
+}
+
+@media (max-width: 991px) {
+  .boat {
+    display: none;
+  }
+}
