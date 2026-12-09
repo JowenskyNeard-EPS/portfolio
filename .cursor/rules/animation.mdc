@@ -66,6 +66,12 @@ export const staggerContainer = {
 - Reveals use opacity and y under 24px, 600ms or less
 - Motif draw-on: a single stroke is 1800ms or less (--duration-draw); only the horizon divider line may use --duration-draw-long (2400ms). Once, CSS transition.
 
+## Skills graph exception
+See docs/skills-graph.md.
+- Entrance <= 600ms ease-out, <= 24px offset, no elastic ease
+- Hover dimming is an opacity change <= 200ms
+- Drag reheats with alpha target <= 0.3 and settles within 2s
+
 ## Visibility
 - Text is visible in CSS by default
 - If an element animates in, the animation must not hide text before JS runs

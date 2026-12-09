@@ -52,7 +52,8 @@ The 1Password Contentful-to-React work is a case study text only, not a rebuilt 
 - Allowed: Three.js via @react-three/fiber in the hero scene only. Lazy-loaded after first paint, static poster fallback, synchronous WebGL2 check (no network), render loop paused off-screen, single frame under reduced motion, skipped on mobile. No WebGL anywhere else. Decided: hybrid. Later sections use static SVG motifs; see docs/scene-expansion-concept.md.
 - Sections sit on void and carry aria-hidden SVG motifs and horizon dividers. No pointer glow. Motifs never use signal or sit inside the text measure.
 - Custom cursor: a dot with an 8-dot trail replaces the native cursor on fine pointers only. No cursor states, no hover growth, no sound. Touch and reduced motion keep the native cursor.
-- Removed, do not rebuild or extend: sound (Tone.js), page-transition curtain, Lenis smooth scroll, pinned sections, parallax, skills force graph, Konami, logo-hold, idle-trail, gyro and skills-node easter eggs, typed role headline and live time/weather DOM layer.
+- Removed, do not rebuild or extend: sound (Tone.js), page-transition curtain, Lenis smooth scroll, pinned sections, parallax, Konami, logo-hold, idle-trail, gyro and skills-node easter eggs, typed role headline and live time/weather DOM layer.
+- Skills: the grouped list is the content. A decorative, aria-hidden interactive force graph may sit above it (see base.mdc (Skills graph exception) and docs/skills-graph.md). Still removed: ratings/years display, tooltip, sound easter egg, custom cursor states.
 - Parallax is allowed only as camera movement inside the hero scene canvas (pointer and scroll dolly). Nowhere else in the DOM.
 - Keep the DevTools console message.
 
