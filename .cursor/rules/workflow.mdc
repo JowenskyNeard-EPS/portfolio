@@ -85,6 +85,14 @@ One sentence. What changed.
 - Concurrent Playwright docker runs are blocked (`--name portfolio-playwright` in `scripts/vrt/docker.mjs`). Stop with `docker stop portfolio-playwright` if needed.
 - When a task ends: `docker ps` empty, no background terminals left.
 
+## Token discipline
+- Prefer commands the owner runs in a separate terminal whenever no judgment is needed: Docker runs (a11y:docker, vrt:docker, vrt:update), full test suites, long builds, git add/commit/push.
+- Default for every task: the agent runs only `tsc`, `lint` and `eslint src --max-warnings 0`, plus targeted reads.
+- At the end of the report, list the exact commands for the owner in order, and say what output to paste back (pass count, failing test name and error line).
+- The agent runs Docker or Playwright itself only when the task prompt explicitly says so.
+- Never poll or wait on a long command; if a task needs one, stop and hand it to the owner.
+- Reports are 25 lines or fewer, tables and numbers, no recaps.
+
 ---
 
 # Branch naming
