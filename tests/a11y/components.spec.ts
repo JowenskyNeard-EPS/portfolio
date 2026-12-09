@@ -197,7 +197,7 @@ test.describe('Yearbook', () => {
   type LeafWindow = Window & { __yb?: LeafSnapshot }
 
   /**
-   * Records the turn state the moment the leaf mounts. The turn lasts 0.7s,
+   * Records the turn state the moment the leaf mounts. The turn lasts under 1s,
    * so a slow emulated runner can finish it between two polls.
    */
   const recordLeafOnMount = (root: Locator): Promise<void> =>
