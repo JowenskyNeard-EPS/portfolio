@@ -47,6 +47,9 @@ jobs:
       - name: Build
         run: npx next build
 
+      - name: Check skills SSR
+        run: npm run check:skills-ssr
+
   visual:
     name: Visual regression
     runs-on: ubuntu-latest

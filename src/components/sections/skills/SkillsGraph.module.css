@@ -1,0 +1,97 @@
+.graph {
+  max-width: 960px;
+  margin-bottom: var(--space-8);
+}
+
+.graph[data-draw='armed'] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.graph[data-draw='drawn'] {
+  transition-property: opacity, transform;
+  transition-duration: var(--duration-medium);
+  transition-timing-function: var(--ease-enter);
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 960 / 600;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.edges {
+  stroke: var(--motif-stroke);
+  stroke-width: 1;
+}
+
+.edges line {
+  transition: opacity var(--duration-micro) var(--ease-enter);
+}
+
+.node {
+  --category-opacity: 1;
+
+  transition: opacity var(--duration-micro) var(--ease-enter);
+}
+
+.node[data-step='1'] {
+  --category-opacity: 0.86;
+}
+
+.node[data-step='2'] {
+  --category-opacity: 0.72;
+}
+
+.node[data-step='3'] {
+  --category-opacity: 0.6;
+}
+
+.node[data-step='4'] {
+  --category-opacity: 0.5;
+}
+
+.node[data-step='5'] {
+  --category-opacity: 0.4;
+}
+
+.node circle {
+  fill: var(--color-on-surface-muted);
+  fill-opacity: var(--category-opacity);
+}
+
+.label {
+  display: none;
+  font-family: var(--font-sans);
+  text-anchor: middle;
+  fill: var(--color-on-surface-muted);
+  paint-order: stroke;
+  stroke: var(--color-surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.graph[data-live='true'] .node circle {
+  pointer-events: auto;
+}
+
+.dimmed {
+  opacity: 0.2;
+}
+
+@media (min-width: 768px) {
+  .label {
+    display: inline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .graph[data-draw] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
