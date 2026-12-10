@@ -3,11 +3,12 @@
 import { useLayoutEffect, useState, type RefObject } from 'react'
 
 /**
- * Book mode at this Yearbook width, so a 768px viewport opens the book:
- * 768 − 2 × --margin (6vw = 46.08) = 675.84; a 15px classic scrollbar leaves
- * ~661; rounded down to 640. Titles scale to two lines from here (Yearbook.module.css).
+ * Book mode at this Yearbook width, so a 360px phone opens the book:
+ * 360 − 2 × --margin (24px) = 312. At 280 each page still keeps a ~115px text
+ * column with the narrow-page padding; below it the stacked list reads better.
+ * Titles scale to two lines from here (Yearbook.module.css).
  */
-export const BOOK_MODE_MIN_WIDTH = 640
+export const BOOK_MODE_MIN_WIDTH = 280
 
 export const useBookMode = (
   elementRef: RefObject<HTMLElement | null>,
