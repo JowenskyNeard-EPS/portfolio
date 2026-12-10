@@ -1,0 +1,4 @@
+/* The hero always sits on void; its palette text does not flip with the theme. */
+.backdrop {
+  background-color: var(--color-void);
+}

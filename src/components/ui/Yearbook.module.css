@@ -1,5 +1,7 @@
 /* The query container for the title size, so cqw is the Yearbook width. */
 .yearbook {
+  --yearbook-page-padding: var(--space-6);
+
   position: relative;
   container-type: inline-size;
   color: var(--color-on-surface);
@@ -100,7 +102,7 @@
   row-gap: var(--space-4);
   min-width: 0;
   min-height: 0;
-  padding: var(--space-6);
+  padding: var(--yearbook-page-padding);
   background-color: color-mix(
     in srgb,
     var(--color-surface) 92%,
@@ -228,7 +230,7 @@
 .yearbook[data-mode='book'] .book {
   --yearbook-title-size: min(
     var(--text-section),
-    (50cqw - 2 * var(--space-6) - 1.5px) / 7
+    (50cqw - 2 * var(--yearbook-page-padding) - 1.5px) / 7
   );
 
   display: grid;
@@ -400,6 +402,43 @@
 
 .yearbook[data-mode='book'] .edgeNext {
   right: 0;
+}
+
+/* Phones get the book with half the page padding and one step smaller type.
+   Labels stay at 12px, the smallest text size. The row calcs read these
+   variables, so every row shrinks with them. */
+@media (max-width: 639px) {
+  .yearbook {
+    --yearbook-page-padding: var(--space-3);
+    --text-body: 14px;
+    --text-mono: 12px;
+  }
+
+  .controls {
+    margin-bottom: var(--space-4);
+  }
+
+  .book {
+    gap: var(--space-6);
+  }
+
+  .pageLeft,
+  .pageRight {
+    row-gap: var(--space-3);
+  }
+
+  .highlights {
+    padding-left: var(--space-4);
+  }
+
+  .yearbook[data-mode='book'] .book {
+    min-height: 0;
+  }
+
+  .yearbook[data-mode='book'] .edgePrevious,
+  .yearbook[data-mode='book'] .edgeNext {
+    min-width: 44px;
+  }
 }
 
 @media (hover: hover) {

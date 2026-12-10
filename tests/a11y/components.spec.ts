@@ -271,8 +271,8 @@ test.describe('Yearbook', () => {
       }),
     )
 
-  /** Tablet portrait and landscape, then desktop. All are book mode. */
-  const BOOK_WIDTHS = [768, 820, 1024, 1280, 1920]
+  /** Phones, tablet portrait and landscape, then desktop. All are book mode. */
+  const BOOK_WIDTHS = [360, 390, 768, 820, 1024, 1280, 1920]
 
   interface SpreadLayout {
     id: string
@@ -526,7 +526,7 @@ test.describe('Yearbook', () => {
     await expect(lastRoot.getByRole('button', { name: 'Next' })).toBeDisabled()
   })
 
-  test('stacked viewport shows every spread without inert', async ({
+  test('a Yearbook under the book-mode width shows every spread without inert', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 800 })
@@ -682,7 +682,7 @@ test.describe('Yearbook', () => {
       .toBe('Signal Yard, Junior Frontend Engineer')
   })
 
-  test('the mark stays inside its left page at tablet and desktop widths', async ({
+  test('the mark stays inside its left page at phone, tablet and desktop widths', async ({
     page,
   }) => {
     for (const width of BOOK_WIDTHS) {
@@ -699,10 +699,10 @@ test.describe('Yearbook', () => {
     }
   })
 
-  test('page rows and the mark line up on every spread at tablet and desktop widths', async ({
+  test('page rows and the mark line up on every spread at phone, tablet and desktop widths', async ({
     page,
   }) => {
-    test.setTimeout(120_000)
+    test.setTimeout(180_000)
     for (const width of BOOK_WIDTHS) {
       await page.setViewportSize({ width, height: 900 })
       const root = await openStoryByName(page, TITLE, 'Default')
@@ -819,6 +819,36 @@ test.describe('Yearbook', () => {
       'article[data-layer="turn-to"] [data-mark-state]',
     )
     await expect(incoming).toHaveAttribute('data-complete', 'true')
+  })
+})
+
+test.describe('Hero', () => {
+  /** Past the scene loader's idle timeout (2000ms) and its fallback delay. */
+  const SCENE_MOUNT_WINDOW_MS = 2500
+  /** CSS module class on the scene poster; posterHidden sits on the same element. */
+  const POSTER_SELECTOR = '[class*="poster"]'
+
+  test('no scene canvas mounts at 390px', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 })
+    const root = await openStoryByName(page, 'Sections/Hero', 'Default')
+    const hero = root.getByRole('region', { name: 'Introduction' })
+    await expect(hero).toHaveCount(1)
+    await expect(hero.locator(POSTER_SELECTOR)).toHaveCount(1)
+    await expect(hero.locator(POSTER_SELECTOR)).toBeHidden()
+
+    await page.waitForTimeout(SCENE_MOUNT_WINDOW_MS)
+    await expect(hero.locator('canvas')).toHaveCount(0)
+    await expect(hero.locator(POSTER_SELECTOR)).toBeHidden()
+
+    await page.setViewportSize({ width: 1280, height: 800 })
+    const desktopRoot = await openStoryByName(page, 'Sections/Hero', 'Default')
+    const desktopHero = desktopRoot.getByRole('region', {
+      name: 'Introduction',
+    })
+    await expect(desktopHero.locator(POSTER_SELECTOR)).not.toHaveCSS(
+      'display',
+      'none',
+    )
   })
 })
 

@@ -27,10 +27,7 @@
 
 @media (max-width: 767px) {
   .poster {
-    background-image: none;
-    background-color: var(--motif-stroke);
-    -webkit-mask: url('/hero/scene-poster.svg') center / cover no-repeat;
-    mask: url('/hero/scene-poster.svg') center / cover no-repeat;
+    display: none;
   }
 }
 
