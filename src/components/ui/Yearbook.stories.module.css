@@ -3,10 +3,16 @@
   padding: var(--space-8);
 }
 
+/* A 320px phone: 320 − 2 × 24px margin is under the book-mode minimum. */
 .narrow {
-  width: 390px;
+  width: 272px;
   max-width: 100%;
-  padding: var(--space-4);
+}
+
+@media (max-width: 639px) {
+  .frame {
+    padding: 0;
+  }
 }
 
 .art {
