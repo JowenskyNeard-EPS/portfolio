@@ -12,18 +12,19 @@ const LONG_VALUE_LENGTH = 6
 export const MetricValue = ({ value }: MetricValueProps) => {
   const valueParts = value.split(ARROW_CHARACTER)
   const isLongValue = value.length > LONG_VALUE_LENGTH
-  const className = isLongValue ? `${styles.root} ${styles.long}` : styles.root
 
   return (
-    <span className={className}>
-      {valueParts.map((part, partIndex) => (
-        <Fragment key={partIndex}>
-          {partIndex > 0 ? (
-            <span className={styles.arrow}>{ARROW_CHARACTER}</span>
-          ) : null}
-          {part}
-        </Fragment>
-      ))}
+    <span className={styles.root}>
+      <span className={isLongValue ? styles.long : undefined}>
+        {valueParts.map((part, partIndex) => (
+          <Fragment key={partIndex}>
+            {partIndex > 0 ? (
+              <span className={styles.arrow}>{ARROW_CHARACTER}</span>
+            ) : null}
+            {part}
+          </Fragment>
+        ))}
+      </span>
     </span>
   )
 }

@@ -1,9 +1,12 @@
 .root {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
   white-space: nowrap;
 }
 
 .long {
-  font-size: var(--text-body);
+  font-size: min(1em, 26cqi);
 }
 
 .arrow {
