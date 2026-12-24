@@ -1,5 +1,6 @@
 import NextLink from 'next/link'
 
+import { MetricValue } from '@/components/ui/MetricValue'
 import type { ProjectMetric } from '@/content/work'
 
 import styles from './WorkCard.module.css'
@@ -25,7 +26,9 @@ export const WorkCard = ({ title, summary, metrics, href }: WorkCardProps) => {
           {cardMetrics.map((metric) => (
             <div key={metric.label} className={styles.metric}>
               <dt className={styles.metricLabel}>{metric.label}</dt>
-              <dd className={styles.metricValue}>{metric.value}</dd>
+              <dd className={styles.metricValue}>
+                <MetricValue value={metric.value} />
+              </dd>
             </div>
           ))}
         </dl>

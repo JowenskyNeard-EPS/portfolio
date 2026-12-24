@@ -1,3 +1,4 @@
+import { MetricValue } from '@/components/ui/MetricValue'
 import type { ProjectMetric } from '@/content/work'
 
 import styles from './WorkDetailMetrics.module.css'
@@ -16,7 +17,9 @@ export const WorkDetailMetrics = ({ metrics }: WorkDetailMetricsProps) => {
       {metrics.map((metric) => (
         <div key={metric.label} className={styles.metric}>
           <dt className={styles.label}>{metric.label}</dt>
-          <dd className={styles.value}>{metric.value}</dd>
+          <dd className={styles.value}>
+            <MetricValue value={metric.value} />
+          </dd>
         </div>
       ))}
     </dl>

@@ -1,0 +1,15 @@
+.root {
+  white-space: nowrap;
+}
+
+.long {
+  font-size: var(--text-body);
+}
+
+.arrow {
+  font-family: var(--font-sans);
+  font-size: 0.6em;
+  margin-inline: 0.25em;
+  vertical-align: middle;
+  line-height: 1;
+}
