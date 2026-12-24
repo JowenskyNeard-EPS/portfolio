@@ -1,0 +1,18 @@
+.root {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  white-space: nowrap;
+}
+
+.long {
+  font-size: min(1em, 26cqi);
+}
+
+.arrow {
+  font-family: var(--font-sans);
+  font-size: 0.6em;
+  margin-inline: 0.25em;
+  vertical-align: middle;
+  line-height: 1;
+}
