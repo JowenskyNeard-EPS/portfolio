@@ -84,6 +84,11 @@ interface ProjectOgImageOptions {
   visualSrc?: string
 }
 
+const OG_IMAGE_EXTENSIONS = /\.(png|jpe?g|gif|svg)$/i
+
+const isOgImageSupported = (path: string): boolean =>
+  OG_IMAGE_EXTENSIONS.test(path)
+
 export const createProjectOgImage = async ({
   width,
   height,
@@ -91,29 +96,30 @@ export const createProjectOgImage = async ({
   description,
   visualSrc,
 }: ProjectOgImageOptions): Promise<ImageResponse> => {
-  const visualPanel = visualSrc
-    ? createElement(
-        D,
-        {
-          style: {
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            width: 420,
-            padding: '48px',
-            borderLeft: `1px solid ${paletteHex.mist}`,
-            backgroundColor: paletteHex.ink,
+  const visualPanel =
+    visualSrc && isOgImageSupported(visualSrc)
+      ? createElement(
+          D,
+          {
+            style: {
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: 420,
+              padding: '48px',
+              borderLeft: `1px solid ${paletteHex.mist}`,
+              backgroundColor: paletteHex.ink,
+            },
           },
-        },
-        createElement('img', {
-          src: getAbsoluteUrl(visualSrc),
-          alt: '',
-          width: 320,
-          height: 320,
-          style: { objectFit: 'contain' },
-        }),
-      )
-    : null
+          createElement('img', {
+            src: getAbsoluteUrl(visualSrc),
+            alt: '',
+            width: 320,
+            height: 320,
+            style: { objectFit: 'contain' },
+          }),
+        )
+      : null
 
   return new ImageResponse(
     createElement(
