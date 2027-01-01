@@ -6,7 +6,7 @@
 }
 
 .long {
-  font-size: min(1em, 26cqi);
+  font-size: min(1em, calc(220cqi / var(--value-length)));
 }
 
 .arrow {

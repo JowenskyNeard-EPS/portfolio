@@ -1,4 +1,4 @@
-import { Fragment } from 'react'
+import { Fragment, type CSSProperties } from 'react'
 
 import styles from './MetricValue.module.css'
 
@@ -14,7 +14,10 @@ export const MetricValue = ({ value }: MetricValueProps) => {
   const isLongValue = value.length > LONG_VALUE_LENGTH
 
   return (
-    <span className={styles.root}>
+    <span
+      className={styles.root}
+      style={{ '--value-length': value.length } as CSSProperties}
+    >
       <span className={isLongValue ? styles.long : undefined}>
         {valueParts.map((part, partIndex) => (
           <Fragment key={partIndex}>
